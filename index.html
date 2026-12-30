@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>行兵布陣</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100b; --bg2:#1d1710; --panel:#241c12; --panel2:#2c2214;
+  --ink:#ece0c4; --ink-dim:#b8a888; --gold:#c9a227; --gold-bright:#e8c95a;
+  --line:#4a3b22; --player:#3fb6c9; --player-dim:#1d5a66;
+  --enemy:#d64541; --enemy-dim:#6e2320;
+  --good:#7fc96b; --bad:#e0665a; --radius:12px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 50% -120px, #33270f 0%, transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+  color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  min-height:100vh;
+}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 110px}
+.hidden{display:none!important}
+
+/* ---------- weather banner ---------- */
+.weather-banner{
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+  background:linear-gradient(135deg,#2e2110,#1e170d 65%);
+  position:relative;overflow:hidden;
+}
+.weather-banner::before,.weather-banner::after{
+  content:"";position:absolute;top:0;bottom:0;width:6px;
+  background:repeating-linear-gradient(180deg,var(--gold) 0 14px,transparent 14px 26px);opacity:.55;
+}
+.weather-banner::before{left:0}.weather-banner::after{right:0}
+.wb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wb-label{font-size:12px;letter-spacing:.35em;color:var(--gold-bright)}
+.wb-name{font-size:40px;font-weight:900;line-height:1.1;margin:2px 0 4px}
+.wb-desc{color:var(--ink-dim);font-size:14px;line-height:1.55;max-width:640px}
+.wb-effects{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wb-effects span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.25)}
+.wb-effects .up{color:var(--good);border-color:#3f5a33}
+.wb-effects .down{color:var(--bad);border-color:#63302b}
+.wb-side{text-align:right}
+@media(max-width:640px){
+  .wb-side{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+  .wb-side .record br{display:none}
+  .wb-side .record b{margin:0 6px}
+  .help-btn{margin-top:0;white-space:nowrap}
+}
+.record{font-size:13px;color:var(--ink-dim);line-height:1.7}
+.record b{color:var(--gold-bright);font-size:16px}
+.help-btn{background:transparent;border:1px solid var(--gold);color:var(--gold-bright);border-radius:999px;padding:6px 16px;font-size:13.5px;margin-top:6px}
+
+/* difficulty */
+.diff-row{display:flex;align-items:center;gap:10px;margin:16px 2px 4px;flex-wrap:wrap}
+.diff-row .lbl{font-size:13.5px;color:var(--ink-dim);letter-spacing:.15em}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--ink-dim);padding:8px 20px;font-size:14.5px;min-height:40px}
+.seg button.on{background:var(--gold);color:#1c1508;font-weight:700}
+.diff-note{font-size:12.5px;color:var(--ink-dim)}
+
+/* filter chips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.filters button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
+.filters button.on{background:var(--gold);border-color:var(--gold);color:#1c1508;font-weight:700}
+.pick-hint{font-size:14px;color:var(--ink-dim);margin:0 2px 10px;line-height:1.6}
+.pick-hint b{color:var(--ink)}
+
+/* formation cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1020px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{
+  text-align:left;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);
+  padding:10px 11px 11px;display:flex;flex-direction:column;gap:5px;width:100%;
+}
+.card:active{transform:scale(.99)}
+.card.selected{border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold) inset,0 4px 18px rgba(201,162,39,.25)}
+.card .shape{display:flex;justify-content:center;padding:2px 0}
+.card .name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card .fname{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;letter-spacing:.06em}
+.type-tag{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid;font-weight:700}
+.t-突破{color:#f0a35e;border-color:#7a4d22}.t-防守{color:#8fc7e8;border-color:#33566e}
+.t-包圍{color:#c9a7e8;border-color:#543d75}.t-機動{color:#7fc96b;border-color:#3f5a33}
+.t-均衡{color:var(--gold-bright);border-color:#6e5a1e}
+.wx-badge{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:700}
+.wx-up{background:rgba(127,201,107,.16);color:var(--good)}
+.wx-down{background:rgba(224,102,90,.16);color:var(--bad)}
+.wx-flat{background:rgba(184,168,136,.14);color:var(--ink-dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11.5px;color:var(--ink-dim)}
+.stats .bar{height:5px;background:#171208;border-radius:3px;margin-top:3px;overflow:hidden}
+.stats .fill{height:100%;border-radius:3px}
+.f-atk{background:#e07a4a}.f-def{background:#5b9bc4}.f-mob{background:#7fc96b}
+.stats b{color:var(--ink);font-size:13px}
+.card .desc{font-size:12.5px;line-height:1.55;color:var(--ink-dim)}
+.card .counter{font-size:12px;color:var(--ink-dim)}
+.card .counter .k{color:var(--good)}.card .counter .w{color:var(--bad)}
+
+/* sticky start bar */
+.start-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:rgba(20,16,11,.94);border-top:1px solid var(--line);
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  backdrop-filter:blur(6px);
+}
+.start-bar .inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.start-bar .sel{flex:1;font-size:14px;color:var(--ink-dim);line-height:1.45;min-width:0}
+.start-bar .sel b{color:var(--ink);font-size:16px}
+.big-btn{
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1508;border:0;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;letter-spacing:.2em;
+  border-radius:12px;padding:12px 30px;min-height:52px;white-space:nowrap;
+}
+.big-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- battle ---------- */
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.hud .side{min-width:0}
+.hud .side.enemy{text-align:right}
+.hud .who{font-size:12px;letter-spacing:.25em}
+.hud .enemy .who{color:var(--enemy)}.hud .player .who{color:var(--player)}
+.hud .form-name{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .vs{font-family:"Noto Serif TC",serif;color:var(--gold);font-size:15px;text-align:center;line-height:1.5}
+.hud .vs .wx{font-size:13px;color:var(--ink-dim);letter-spacing:.1em}
+.bar-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:var(--ink-dim)}
+.hud .enemy .bar-row{flex-direction:row-reverse}
+.bar-track{flex:1;height:11px;background:#171208;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;transition:width .35s linear}
+.bf-troops-p{background:linear-gradient(90deg,var(--player-dim),var(--player))}
+.bf-troops-e{background:linear-gradient(90deg,var(--enemy),var(--enemy-dim))}
+.bf-morale{background:linear-gradient(90deg,#8a6d1c,var(--gold-bright))}
+.bar-num{min-width:44px;font-variant-numeric:tabular-nums}
+.hud .enemy .bar-num{text-align:left}.hud .player .bar-num{text-align:right}
+.vuln-tag{color:var(--bad);font-weight:700;font-size:12px}
+
+.field-wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#1a150d}
+canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
+.field-flag{
+  position:absolute;top:10px;left:12px;font-size:12.5px;color:var(--ink);
+  background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:999px;padding:4px 12px;pointer-events:none;
+}
+.controls{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;align-items:stretch}
+.controls button{
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:10px 16px;font-size:14.5px;min-height:46px;
+}
+.controls button.on{border-color:var(--gold);color:var(--gold-bright)}
+#changeBtn{
+  flex:1;background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1508;border:0;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.12em;min-width:170px;
+}
+#changeBtn:disabled{background:var(--panel);color:var(--ink-dim);border:1px solid var(--line);cursor:not-allowed}
+#surrenderBtn{color:var(--ink-dim)}
+#surrenderBtn.confirm{color:#fff;background:var(--enemy-dim);border-color:var(--enemy)}
+
+.log{
+  border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28);
+  padding:10px 14px;height:148px;overflow-y:auto;font-size:13.5px;line-height:1.75;
+}
+.log p{margin:0;color:var(--ink-dim)}
+.log p b{color:var(--ink)}
+.log p.good{color:var(--good)}.log p.bad{color:var(--bad)}
+.log p.gold{color:var(--gold-bright)}
+.log .t{color:#7d6f52;font-variant-numeric:tabular-nums;margin-right:6px}
+
+/* ---------- modals ---------- */
+.modal-back{
+  position:fixed;inset:0;background:rgba(8,6,3,.78);z-index:50;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+@media(min-width:720px){.modal-back{align-items:center;padding:20px}}
+.modal{
+  background:linear-gradient(180deg,#2a2012,#1d160c);border:1px solid var(--gold);
+  border-radius:18px 18px 0 0;width:100%;max-width:920px;max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+@media(min-width:720px){.modal{border-radius:18px}}
+.modal-head{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:0;font-size:24px;font-weight:900}
+.modal-head p{margin:5px 0 0;color:var(--ink-dim);font-size:13.5px;line-height:1.6}
+.modal-body{overflow-y:auto;padding:14px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal-foot{padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);display:flex;gap:10px}
+.modal-foot button{flex:1;border-radius:10px;padding:12px;font-size:15.5px;min-height:50px}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));border:0;color:#1c1508;font-weight:900;font-family:"Noto Serif TC",serif;letter-spacing:.15em}
+.pred-badge{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:700}
+.pred-up{background:rgba(127,201,107,.18);color:var(--good)}
+.pred-down{background:rgba(224,102,90,.18);color:var(--bad)}
+.pred-flat{background:rgba(184,168,136,.15);color:var(--ink-dim)}
+.card.current{opacity:.45}
+.help-body{font-size:14.5px;line-height:1.85;color:var(--ink)}
+.help-body h3{margin:16px 0 4px;font-size:17px;color:var(--gold-bright)}
+.help-body h3:first-child{margin-top:0}
+.help-body p,.help-body li{color:var(--ink-dim)}
+.help-body ul{margin:4px 0;padding-left:20px}
+.cycle{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.cycle span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;background:rgba(0,0,0,.25)}
+.cycle i{color:var(--gold);font-style:normal;font-weight:900}
+
+/* result */
+.result{text-align:center;padding:8px 4px 2px}
+.result .verdict{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;line-height:1.15}
+.result .verdict.win{color:var(--gold-bright)}
+.result .verdict.lose{color:var(--enemy)}
+.result .sub{color:var(--ink-dim);font-size:14.5px;line-height:1.8;margin-top:6px}
+.result-table{margin:16px auto 4px;max-width:460px;text-align:left;font-size:14.5px}
+.result-table div{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+.result-table span:first-child{color:var(--ink-dim)}
+.result-table span:last-child{font-weight:700;text-align:right}
+
+/* ---------- mode tabs / online ---------- */
+.mode-tabs{display:flex;gap:8px;margin:2px 0 14px}
+.mode-tabs button{
+  flex:1;background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);
+  border-radius:12px;padding:12px;font-size:16px;font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.15em;min-height:50px;
+}
+.mode-tabs button.on{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1508;border-color:var(--gold)}
+.online-panel{
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;
+  background:linear-gradient(135deg,#2e2110,#1e170d 65%);
+}
+.online-panel h2{margin:0 0 4px;font-size:21px;font-weight:900}
+.online-panel .op-sub{color:var(--ink-dim);font-size:13.5px;line-height:1.65;margin:0 0 12px}
+.op-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:10px}
+.op-row input{
+  flex:1;min-width:140px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);padding:11px 14px;font-size:16px;font-family:inherit;min-height:48px;
+}
+.op-row input::placeholder{color:#7d6f52}
+.op-row input:focus{outline:2px solid var(--gold);outline-offset:1px}
+#joinCode{text-transform:uppercase;letter-spacing:.35em;font-weight:700;text-align:center}
+.op-btn{
+  background:var(--panel2);border:1px solid var(--gold);color:var(--gold-bright);border-radius:10px;
+  padding:11px 22px;font-size:15.5px;font-weight:700;min-height:48px;white-space:nowrap;
+}
+.op-btn.primary{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1508;border:0;font-family:"Noto Serif TC",serif;letter-spacing:.12em}
+.op-btn:disabled{opacity:.4;cursor:not-allowed}
+.op-or{display:flex;align-items:center;gap:12px;color:var(--ink-dim);font-size:13px;margin:16px 0 2px}
+.op-or::before,.op-or::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.room-code-box{text-align:center;padding:8px 0 2px}
+.room-code-label{font-size:12.5px;letter-spacing:.35em;color:var(--gold-bright)}
+.room-code{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:900;letter-spacing:.28em;line-height:1.25;color:var(--ink);text-indent:.28em}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.player-slot{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.25);min-width:0}
+.player-slot .ps-role{font-size:11.5px;letter-spacing:.25em;color:var(--ink-dim)}
+.player-slot .ps-name{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0}
+.player-slot .ps-state{font-size:13px;color:var(--ink-dim)}
+.player-slot .ps-state.ready{color:var(--good);font-weight:700}
+.player-slot.empty{opacity:.55}
+.ol-status{margin-top:12px;font-size:14px;line-height:1.65;color:var(--ink-dim)}
+.ol-error{
+  margin-top:12px;border:1px solid #63302b;background:rgba(224,102,90,.12);color:#f0b8b1;
+  border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.7;
+}
+.disconnect-banner{
+  border:1px solid #63302b;background:rgba(224,102,90,.14);color:#f0b8b1;border-radius:12px;
+  padding:11px 16px;font-size:14.5px;line-height:1.6;margin-bottom:10px;text-align:center;font-weight:700;
+}
+.countdown-overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(8,6,3,.82);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;
+}
+.countdown-overlay .cd-label{font-size:15px;letter-spacing:.3em;color:var(--gold-bright)}
+.countdown-overlay .cd-num{font-family:"Noto Serif TC",serif;font-size:96px;font-weight:900;line-height:1;color:var(--ink)}
+.countdown-overlay .cd-sub{color:var(--ink-dim);font-size:14.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ SELECT ============ -->
+  <section id="selectScreen">
+    <div class="mode-tabs" role="group" aria-label="遊戲模式">
+      <button type="button" id="modeSingleBtn" class="on">單人對戰</button>
+      <button type="button" id="modeOnlineBtn">連線對戰</button>
+    </div>
+
+    <div class="online-panel hidden" id="onlinePanel">
+      <h2>連線對戰</h2>
+      <p class="op-sub">開房俾朋友入房號，或者入朋友嘅房號加入。雙方秘密揀陣、同時準備先開戰，中途各有一次變陣機會。</p>
+      <div id="olLobby">
+        <div class="op-row">
+          <input id="nickname" type="text" maxlength="12" placeholder="你嘅暱稱（可選）" autocomplete="off">
+        </div>
+        <div class="op-row">
+          <button type="button" class="op-btn primary" id="createRoomBtn" style="flex:1">開房對戰</button>
+        </div>
+        <div class="op-or">或加入朋友嘅房</div>
+        <div class="op-row">
+          <input id="joinCode" type="text" maxlength="6" placeholder="房號" autocomplete="off" autocapitalize="characters">
+          <button type="button" class="op-btn" id="joinRoomBtn">加入</button>
+        </div>
+      </div>
+      <div id="olRoom" class="hidden">
+        <div class="room-code-box">
+          <div class="room-code-label">房 號</div>
+          <div class="room-code" id="roomCodeText">------</div>
+          <button type="button" class="op-btn" id="copyCodeBtn">複製房號俾朋友</button>
+        </div>
+        <div class="players">
+          <div class="player-slot" id="hostSlot">
+            <div class="ps-role">房 主</div>
+            <div class="ps-name">—</div>
+            <div class="ps-state">等待中</div>
+          </div>
+          <div class="player-slot empty" id="guestSlot">
+            <div class="ps-role">挑 戰 者</div>
+            <div class="ps-name">等待加入…</div>
+            <div class="ps-state">未加入</div>
+          </div>
+        </div>
+        <div class="op-row">
+          <button type="button" class="op-btn" id="leaveRoomBtn" style="flex:1">離開房間</button>
+        </div>
+      </div>
+      <div class="ol-status" id="olStatus"></div>
+      <div class="ol-error hidden" id="olError" role="alert"></div>
+    </div>
+
+    <div class="weather-banner" id="weatherBanner">
+      <div class="wb-top">
+        <div>
+          <div class="wb-label">戰 場 天 氣</div>
+          <div class="wb-name serif" id="wxName">—</div>
+          <div class="wb-desc" id="wxDesc"></div>
+          <div class="wb-effects" id="wxEffects"></div>
+        </div>
+        <div class="wb-side">
+          <div class="record" id="recordBox">戰績<br><b>0 勝 · 0 負</b><br>連勝 0</div>
+          <button class="help-btn" id="helpBtn" type="button">玩法說明</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-row" id="diffRow">
+      <span class="lbl">難度</span>
+      <div class="seg" id="diffSeg" role="group" aria-label="難度">
+        <button type="button" data-diff="easy">簡單</button>
+        <button type="button" data-diff="normal" class="on">普通</button>
+        <button type="button" data-diff="hard">困難</button>
+      </div>
+      <span class="diff-note" id="diffNote">敵軍實力與我軍相當，選陣會看天氣。</span>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="按類型篩選"></div>
+    <p class="pick-hint" id="pickHint">敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途你有<b>一次變陣</b>機會扭轉戰局。</p>
+    <div class="grid" id="formationGrid"></div>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="battleScreen" class="hidden">
+    <div class="disconnect-banner hidden" id="disconnectBanner" role="alert"></div>
+    <div class="hud">
+      <div class="side player">
+        <div class="who" id="pWho">我 軍</div>
+        <div class="form-name" id="pFormName">—</div>
+        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-p" id="pTroopsBar" style="width:100%"></div></div><span class="bar-num" id="pTroopsNum">1000</span></div>
+        <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="pMoraleBar" style="width:100%"></div></div><span class="bar-num" id="pMoraleNum">100</span></div>
+        <div class="vuln-tag hidden" id="pVuln">變陣中 · 防禦大減</div>
+      </div>
+      <div class="vs"><div id="battleClock">00:00</div><div class="wx" id="battleWx">—</div></div>
+      <div class="side enemy">
+        <div class="who" id="eWho">敵 軍</div>
+        <div class="form-name" id="eFormName">—</div>
+        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-e" id="eTroopsBar" style="width:100%"></div></div><span class="bar-num" id="eTroopsNum">1000</span></div>
+        <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="eMoraleBar" style="width:100%"></div></div><span class="bar-num" id="eMoraleNum">100</span></div>
+        <div class="vuln-tag hidden" id="eVuln">變陣中 · 防禦大減</div>
+      </div>
+    </div>
+
+    <div class="field-wrap">
+      <canvas id="field"></canvas>
+      <div class="field-flag" id="fieldFlag">兩軍列陣</div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="pauseBtn">暫停</button>
+      <button type="button" id="changeBtn">變陣（剩 1 次）</button>
+      <button type="button" id="surrenderBtn">認輸</button>
+    </div>
+
+    <div class="log" id="battleLog" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- sticky start bar -->
+<div class="start-bar" id="startBar">
+  <div class="inner">
+    <div class="sel" id="selInfo">尚未選陣 — 撳上面任何一個陣法卡。</div>
+    <button class="big-btn" id="startBtn" type="button" disabled>開戰</button>
+  </div>
+</div>
+
+<!-- change formation modal -->
+<div class="modal-back hidden" id="changeModal" role="dialog" aria-modal="true" aria-label="變陣">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>變陣</h2>
+      <p id="changeHint">戰鬥已暫停。呢個係你全場<b>唯一一次</b>變陣機會——揀好新陣，部隊重整期間約 3 秒防禦大減。</p>
+    </div>
+    <div class="modal-body"><div class="grid" id="changeGrid"></div></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost" id="changeCancel">取消，繼續戰鬥</button>
+    </div>
+  </div>
+</div>
+
+<!-- help modal -->
+<div class="modal-back hidden" id="helpModal" role="dialog" aria-modal="true" aria-label="玩法說明">
+  <div class="modal">
+    <div class="modal-head"><h2>玩法說明</h2></div>
+    <div class="modal-body help-body">
+      <h3>點玩</h3>
+      <ul>
+        <li>開局先抽<b>戰場天氣</b>，再從 22 個陣法中選一個。敵方陣法保密，開戰先揭曉。</li>
+        <li>開戰後兩軍自動交鋒，你負責睇準時機用<b>唯一一次變陣</b>。</li>
+        <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
+      </ul>
+      <h3>陣法相剋（+25% 傷害）</h3>
+      <div class="cycle">
+        <span>突破陣</span><i>剋 →</i><span>機動陣</span><i>剋 →</i><span>包圍陣</span><i>剋 →</i><span>防守陣</span><i>剋 →</i><span>突破陣</span>
+      </div>
+      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、線形、斜線、風揚、鳥翔）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、虎翼、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣、地載）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。</p>
+      <h3>天氣影響</h3>
+      <ul id="helpWeather"></ul>
+      <h3>變陣</h3>
+      <ul>
+        <li>你全場只有<b>一次</b>變陣機會。撳「變陣」會暫停戰鬥，顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
+        <li>變陣後約 3 秒重整，期間防禦大減——唔好等兵力見底先變。</li>
+        <li>敵軍陷入明顯劣勢時亦會變陣一次，戰報會宣告。</li>
+      </ul>
+      <h3>連線對戰</h3>
+      <ul>
+        <li>撳「連線對戰」開房，將 6 位房號俾朋友；朋友入房號加入，雙方睇同一天氣秘密揀陣。</li>
+        <li>雙方都撳「準備好」先倒數同步開戰，開戰先揭曉對方陣法。</li>
+        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，揀好確認即時同步俾對方。</li>
+        <li>對方斷線 20 秒未返嚟，判對方棄權。</li>
+      </ul>
+      <p>無必勝陣：天氣適性、相剋關係同變陣時機，三樣加埋先決定勝負。</p>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-gold" id="helpClose">明白，返去選陣</button></div>
+  </div>
+</div>
+
+<!-- result modal -->
+<div class="modal-back hidden" id="resultModal" role="dialog" aria-modal="true" aria-label="戰果">
+  <div class="modal">
+    <div class="modal-body">
+      <div class="result">
+        <div class="verdict" id="resultVerdict">大捷</div>
+        <div class="sub" id="resultSub"></div>
+        <div class="result-table" id="resultTable"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost hidden" id="leaveResultBtn">離開房間</button>
+      <button type="button" class="btn-gold" id="againBtn">再戰一場</button>
+    </div>
+  </div>
+</div>
+
+<div class="countdown-overlay hidden" id="countdownOverlay" role="status">
+  <div class="cd-label">雙 方 已 準 備</div>
+  <div class="cd-num" id="countdownNum">3</div>
+  <div class="cd-sub" id="countdownSub">開戰在即，揭曉對方陣法…</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+"use strict";
+/* ================= data ================= */
+var BEATS = { "突破":"機動", "機動":"包圍", "包圍":"防守", "防守":"突破", "均衡":null };
+var BEATEN_BY = { "突破":"防守", "機動":"突破", "包圍":"機動", "防守":"包圍", "均衡":null };
+
+/* name, type, atk, def, mob, shape, desc */
+var FORMATIONS = [
+ ["魚鱗陣","防守",6,9,5,"scales","層層疊疊如魚鱗，中軍厚重，步步為營，難被衝散。"],
+ ["鶴翼陣","包圍",8,6,8,"crane","兩翼如鶴翼展開，中軍稍後，合圍夾擊之勢。"],
+ ["雁行陣","機動",7,5,9,"goose","如雁斜列而行，首尾呼應，轉向靈活，利於側擊。"],
+ ["彎月陣","包圍",8,6,7,"crescent","陣形如彎月，兩端前伸，誘敵入凹處再兩面夾攻。"],
+ ["鋒矢陣","突破",10,5,7,"arrow","前鋒如箭頭直指敵心，中央突破，勢不可擋，惟兩翼薄弱。"],
+ ["衡軛陣","均衡",7,7,6,"yoke","前後兩列如衡軛相連，攻守兼備，穩紮穩打。"],
+ ["長蛇陣","機動",9,4,9,"snake","一字長蛇，擊首尾應、擊尾首應，惟中段最弱，怕被截斷。"],
+ ["方圓陣","防守",5,10,4,"round","外圓內方，密不透風，專守不攻，耗盡敵軍銳氣。"],
+ ["斜線陣","機動",8,5,8,"diag","斜列一線，集中兵力攻敵一翼，以斜破正。"],
+ ["鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，逐漸撕開缺口，後勁綿長。"],
+ ["柱形陣","突破",9,6,5,"column","縱深如柱，波浪式輪番衝擊，衝擊力持久。"],
+ ["線形陣","機動",8,4,10,"line","橫列一線，火力面最廣、移動最快，惟一被突破即潰。"],
+ ["大方陣","防守",6,10,3,"bigsquare","大軍方陣，堂堂正正，以勢壓人，移動遲緩。"],
+ ["方陣","防守",7,9,4,"square","四面皆可迎敵，紀律嚴明，攻守一體。"],
+ ["天覆陣","均衡",7,7,6,"canopy","如天幕覆蓋，四面張網，變化多端，攻守兼備。"],
+ ["地載陣","防守",6,10,4,"earth","如大地承載，根基深厚，後勁十足，愈戰愈穩。"],
+ ["風揚陣","機動",8,5,9,"wind","如風揚塵，飄忽不定，忽聚忽散，令敵摸不著頭腦。"],
+ ["雲垂陣","包圍",7,7,7,"cloud","如雲垂壓，層層疊疊，四面包抄，壓迫感十足。"],
+ ["龍飛陣","突破",10,5,7,"dragon","如龍騰空，首尾翻騰，集中一點雷霆突破。"],
+ ["虎翼陣","包圍",9,6,7,"tiger","中軍如虎、兩翼如翼，撲擊與合圍並重，攻勢凌厲。"],
+ ["鳥翔陣","機動",7,5,10,"bird","如鳥翔空，兩翼高張，來去如風，專襲側翼。"],
+ ["蛇蟠陣","包圍",8,8,5,"coil","如蛇盤踞，首尾相連，內藏殺機，纏鬥不休。"]
+].map(function(r,i){ return {id:i,name:r[0],type:r[1],atk:r[2],def:r[3],mob:r[4],shape:r[5],desc:r[6]}; });
+
+var WEATHERS = [
+ {id:"sun",name:"晴空",desc:"萬里無雲，視野清晰，衝鋒與機動都暢通無阻。",
+  typeMod:{"突破":.15,"機動":.10,"包圍":.05,"防守":0,"均衡":.05},
+  nameMod:{"龍飛陣":.05,"鳥翔陣":.05},
+  effects:[["突破陣 +15%","up"],["機動陣 +10%","up"],["包圍陣 +5%","up"],["龍飛／鳥翔再 +5%","up"]]},
+ {id:"rain",name:"大雨",desc:"雨勢滂沱，地面泥濘，長陣首尾難顧，穩守者佔盡便宜。",
+  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.20},
+  nameMod:{"方圓陣":.10,"地載陣":.10,"長蛇陣":-.10,"線形陣":-.10,"鶴翼陣":-.05},
+  effects:[["防守陣 +20%","up"],["方圓／地載再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −20%","down"],["包圍陣 −5%","down"],["長蛇／線形再 −10%","down"],["突破陣 −10%","down"],["鶴翼再 −5%","down"]]},
+ {id:"wind",name:"狂風",desc:"狂風呼嘯，借風勢者如虎添翼，雁列與薄線卻被吹得七零八落。",
+  typeMod:{"機動":.15,"包圍":.10,"突破":.05,"均衡":0,"防守":-.05},
+  nameMod:{"風揚陣":.15,"鳥翔陣":.15,"鶴翼陣":.15,"雁行陣":-.15,"線形陣":-.15,"長蛇陣":-.05},
+  effects:[["風揚／鳥翔 +30%","up"],["鶴翼 +25%","up"],["機動陣 +15%","up"],["包圍陣 +10%","up"],["突破陣 +5%","up"],["雁行／線形再 −15%","down"],["長蛇再 −5%","down"],["防守陣 −5%","down"]]},
+ {id:"fog",name:"濃霧",desc:"濃霧鎖江，咫尺不辨。奇襲包圍如魚得水，直線衝鋒卻撞入迷陣。",
+  typeMod:{"包圍":.25,"均衡":.05,"防守":.05,"機動":-.10,"突破":-.20},
+  nameMod:{"蛇蟠陣":.10,"雲垂陣":.10,"彎月陣":.10,"鋒矢陣":-.10,"柱形陣":-.10},
+  effects:[["包圍陣 +25%","up"],["蛇蟠／雲垂／彎月再 +10%","up"],["均衡／防守陣 +5%","up"],["突破陣 −20%","down"],["鋒矢／柱形再 −10%","down"],["機動陣 −10%","down"]]},
+ {id:"snow",name:"飛雪",desc:"大雪紛飛，寒風刺骨，機動部隊寸步難行，厚重方陣巋然不動。",
+  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.25},
+  nameMod:{"方陣":.10,"大方陣":.10,"風揚陣":-.10,"鳥翔陣":-.10},
+  effects:[["防守陣 +20%","up"],["方陣／大方陣再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −25%","down"],["風揚／鳥翔再 −10%","down"],["突破陣 −10%","down"],["包圍陣 −5%","down"]]},
+ {id:"storm",name:"雷雨",desc:"雷聲隆隆，軍心浮動。士氣隨雷聲起伏，唯均衡穩重之陣不受驚擾。",
+  typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":-.05,"機動":-.10},
+  nameMod:{"天覆陣":.05,"地載陣":.05},
+  effects:[["均衡陣 +15%","up"],["天覆／地載再 +5%","up"],["包圍陣 +5%","up"],["每約 10 秒隨機一方士氣 ±6","down"],["機動陣 −10%","down"],["突破陣 −5%","down"]]}
+];
+
+var DIFFS = {
+ easy:  {label:"簡單", mult:0.88, note:"敵軍稍弱，選陣隨意，變陣亦較遲鈍。"},
+ normal:{label:"普通", mult:1.00, note:"敵軍實力與我軍相當，選陣會看天氣。"},
+ hard:  {label:"困難", mult:1.12, note:"敵軍精銳 +12%，專揀天氣適性最佳之陣，變陣果斷。"}
+};
+
+/* ================= shapes ================= */
+function shapePoints(kind){
+  var p=[],i,j,x,y,a,r;
+  switch(kind){
+    case "scales":
+      for(j=0;j<5;j++){ var n=5; for(i=0;i<n;i++) p.push([-0.72+0.36*i+(j%2?0.18:0), -0.72+j*0.34+Math.abs(i-2)*0.07]); }
+      break;
+    case "crane":
+      p.push([0,-0.75],[0,-0.35],[0,0.05],[0,0.45]);
+      for(i=1;i<=6;i++){ p.push([-0.14*i,-0.55+0.2*i]); p.push([0.14*i,-0.55+0.2*i]); }
+      break;
+    case "goose":
+      for(i=0;i<8;i++){ p.push([-0.85+0.22*i,0.72-0.19*i]); if(i<7)p.push([-0.72+0.22*i,0.88-0.19*i]); }
+      break;
+    case "crescent":
+      for(i=0;i<=10;i++){ a=Math.PI*(0.08+0.84*i/10); p.push([Math.cos(a)*0.92, -Math.sin(a)*0.95+0.55]); }
+      for(i=1;i<10;i++){ a=Math.PI*(0.14+0.72*i/10); p.push([Math.cos(a)*0.62, -Math.sin(a)*0.66+0.55]); }
+      break;
+    case "arrow":
+      for(j=0;j<6;j++){ var w=j*0.17; for(i=-j;i<=j;i+=2) p.push([i*0.17,-0.85+j*0.3]); }
+      p.push([0,0.85]);
+      break;
+    case "yoke":
+      for(i=0;i<7;i++){ x=-0.9+0.3*i; p.push([x,-0.5]); p.push([x,0.5]); }
+      p.push([-0.9,0],[0.9,0],[0,0]);
+      break;
+    case "snake":
+      for(i=0;i<13;i++){ x=-0.92+0.153*i; p.push([x,Math.sin(i*0.75)*0.3]); }
+      for(i=0;i<12;i++){ x=-0.84+0.153*i; p.push([x,Math.sin(i*0.75+0.4)*0.3+0.24]); }
+      break;
+    case "round":
+      for(i=0;i<16;i++){ a=i/16*Math.PI*2; p.push([Math.cos(a)*0.82,Math.sin(a)*0.82]); }
+      for(i=0;i<8;i++){ a=i/8*Math.PI*2+0.4; p.push([Math.cos(a)*0.42,Math.sin(a)*0.42]); }
+      p.push([0,0]);
+      break;
+    case "diag":
+      for(i=0;i<9;i++){ p.push([-0.85+0.21*i,-0.8+0.2*i]); if(i<8)p.push([-0.68+0.21*i,-0.92+0.2*i]); }
+      break;
+    case "wedge":
+      for(j=0;j<7;j++){ var ww=j*0.09; p.push([-ww,-0.88+j*0.27]); p.push([ww,-0.88+j*0.27]); if(j>1)p.push([0,-0.88+j*0.27]); }
+      break;
+    case "column":
+      [-0.45,0,0.45].forEach(function(cx,ci){
+        var rows = ci===1?8:6;
+        for(j=0;j<rows;j++) p.push([cx,-0.85+j*0.24+(ci===1?0:0.24)]);
+      });
+      break;
+    case "line":
+      for(i=0;i<11;i++){ x=-0.95+0.19*i; p.push([x,-0.16]); p.push([x,0.16]); }
+      break;
+    case "bigsquare":
+      for(j=0;j<5;j++) for(i=0;i<5;i++) p.push([-0.8+0.4*i,-0.8+0.4*j]);
+      break;
+    case "square":
+      for(i=0;i<6;i++){ x=-0.75+0.3*i; p.push([x,-0.75]); p.push([x,0.75]); }
+      for(j=1;j<5;j++){ y=-0.75+0.3*j; p.push([-0.75,y]); p.push([0.75,y]); }
+      p.push([0,0]);
+      break;
+    case "canopy":
+      for(j=0;j<4;j++){ var cw=0.35+j*0.2; for(i=0;i<5;i++) p.push([-cw+ (2*cw/4)*i, -0.8+j*0.3 - Math.abs(i-2)*-0.06]); }
+      p.push([0,0.45],[0,0.75],[-0.35,0.6],[0.35,0.6]);
+      break;
+    case "earth":
+      for(j=0;j<5;j++){ var ew=0.3+j*0.17, en=3+j; for(i=0;i<en;i++) p.push([en===1?0:-ew+2*ew*i/(en-1), -0.75+j*0.37]); }
+      break;
+    case "wind":
+      for(j=0;j<3;j++) for(i=0;i<7;i++){ x=-0.9+0.3*i; p.push([x, -0.6+j*0.55+Math.sin(i*1.1+j)*0.18]); }
+      break;
+    case "cloud":
+      [[-0.55,-0.45],[0.5,-0.55],[0,0.05],[-0.5,0.5],[0.55,0.45]].forEach(function(c){
+        p.push(c); p.push([c[0]+0.2,c[1]+0.12]); p.push([c[0]-0.2,c[1]+0.12]); p.push([c[0],c[1]-0.2]);
+      });
+      break;
+    case "dragon":
+      for(i=0;i<13;i++){ y=-0.9+0.15*i; p.push([Math.sin(i*0.85)*0.55,y]); }
+      p.push([0.28,-0.95],[-0.05,-1.0],[Math.sin(12*0.85)*0.55+0.25,0.92]);
+      break;
+    case "tiger":
+      for(j=0;j<6;j++) p.push([0,-0.8+j*0.3]);
+      for(i=1;i<=5;i++){ p.push([-0.18*i,-0.75+0.24*i]); p.push([0.18*i,-0.75+0.24*i]); p.push([-0.18*i,-0.45+0.24*i]); p.push([0.18*i,-0.45+0.24*i]); }
+      break;
+    case "bird":
+      for(j=0;j<5;j++) p.push([0,-0.85+j*0.32]);
+      for(i=1;i<=5;i++){ p.push([-0.18*i,-0.35-0.11*i+0.03*i*i]); p.push([0.18*i,-0.35-0.11*i+0.03*i*i]); }
+      break;
+    case "coil":
+      for(i=0;i<26;i++){ a=i*0.55; r=0.12+i*0.03; p.push([Math.cos(a)*r,Math.sin(a)*r]); }
+      break;
+    default:
+      for(j=0;j<5;j++) for(i=0;i<5;i++) p.push([-0.8+0.4*i,-0.8+0.4*j]);
+  }
+  return p;
+}
+FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
+
+function shapeSVG(f,color,size){
+  var circles = f.points.map(function(pt){
+    return '<circle cx="'+(30+pt[0]*24).toFixed(1)+'" cy="'+(30+pt[1]*24).toFixed(1)+'" r="3.1" fill="'+color+'"/>';
+  }).join("");
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 60 60" aria-hidden="true">'+circles+'</svg>';
+}
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(t){
+  return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function formationById(id){
+  return (typeof id==="number"&&id>=0&&id<FORMATIONS.length&&Math.floor(id)===id)?FORMATIONS[id]:null;
+}
+function weatherMod(f,w){
+  var m = (w.typeMod[f.type]||0) + (w.nameMod[f.name]||0);
+  return Math.max(-0.3, Math.min(0.3, m));
+}
+function counterFactor(att,def){
+  if(BEATS[att.type]===def.type) return 1.25;
+  if(BEATS[def.type]===att.type) return 0.8;
+  return 1;
+}
+function pct(m){ var v=Math.round(m*100); return (v>0?"+":"")+v+"%"; }
+function fmtTime(s){ var m=Math.floor(s/60), ss=Math.floor(s%60); return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss; }
+function mulberry32(seed){
+  var a=seed>>>0;
+  return function(){
+    a|=0; a=(a+0x6D2B79F5)|0;
+    var t=Math.imul(a^(a>>>15),1|a);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+/* battle RNG: seeded, so both online clients simulate identical battles */
+function brnd(){
+  var b=state.battle;
+  return (b&&b.rng)?b.rng():Math.random();
+}
+function rand(a,b){ return a+brnd()*(b-a); }
+function pick(arr){ return arr[Math.floor(brnd()*arr.length)]; }
+
+/* ================= state ================= */
+var state = {
+  weather:null, difficulty:"normal", selected:null, filter:"全部",
+  wins:0, losses:0, streak:0, bestStreak:0,
+  battle:null
+};
+
+function setWeather(w){
+  state.weather = w;
+  $("wxName").textContent = w.name;
+  $("wxDesc").textContent = w.desc;
+  $("wxEffects").innerHTML = w.effects.map(function(e){
+    return '<span class="'+e[1]+'">'+e[0]+'</span>';
+  }).join("");
+}
+function weatherById(id){
+  for(var i=0;i<WEATHERS.length;i++) if(WEATHERS[i].id===id) return WEATHERS[i];
+  return WEATHERS[0];
+}
+function newWeather(){
+  var w;
+  do{ w = WEATHERS[Math.floor(Math.random()*WEATHERS.length)]; }while(state.weather && w.id===state.weather.id && Math.random()<0.7);
+  setWeather(w);
+}
+
+function renderRecord(){
+  $("recordBox").innerHTML = "戰績<br><b>"+state.wins+" 勝 · "+state.losses+" 負</b><br>連勝 "+state.streak+(state.bestStreak>1?"（最高 "+state.bestStreak+"）":"");
+}
+
+/* ================= formation cards ================= */
+function statHTML(label,val,cls){
+  return '<div>'+label+' <b>'+val+'</b><div class="bar"><div class="fill '+cls+'" style="width:'+(val*10)+'%"></div></div></div>';
+}
+function cardHTML(f,opts){
+  opts = opts||{};
+  var m = weatherMod(f,state.weather);
+  var wxCls = m>0.005?"wx-up":(m<-0.005?"wx-down":"wx-flat");
+  var wxTxt = m>0.005?("天氣加成 "+pct(m)):(m<-0.005?("天氣不利 "+pct(m)):"天氣無影響");
+  var beats = BEATS[f.type], weak = BEATEN_BY[f.type];
+  var counterLine = beats
+    ? '剋 <span class="k">'+beats+'陣</span> · 懼 <span class="w">'+weak+'陣</span>'
+    : '無明顯剋制，亦無明顯弱點';
+  var pred = "";
+  if(opts.predictAgainst){
+    var cf = counterFactor(f,opts.predictAgainst);
+    if(cf>1) pred = '<span class="pred-badge pred-up">剋敵陣 +25%</span>';
+    else if(cf<1) pred = '<span class="pred-badge pred-down">被敵陣剋 −20%</span>';
+    else pred = '<span class="pred-badge pred-flat">與敵陣勢均</span>';
+  }
+  return '<div class="shape">'+shapeSVG(f,opts.color||"#3fb6c9",74)+'</div>'
+    + '<div class="name-row"><span class="fname">'+f.name+'</span>'
+    + '<span class="type-tag t-'+f.type+'">'+f.type+'</span>'
+    + '<span class="wx-badge '+wxCls+'">'+wxTxt+'</span>'+pred+'</div>'
+    + '<div class="stats">'+statHTML("攻",f.atk,"f-atk")+statHTML("守",f.def,"f-def")+statHTML("機動",f.mob,"f-mob")+'</div>'
+    + '<div class="desc">'+f.desc+'</div>'
+    + '<div class="counter">'+counterLine+'</div>';
+}
+
+function renderGrid(){
+  var grid = $("formationGrid");
+  grid.innerHTML = "";
+  FORMATIONS.filter(function(f){ return state.filter==="全部"||f.type===state.filter; })
+  .forEach(function(f){
+    var b = document.createElement("button");
+    b.type="button"; b.className="card"+(state.selected===f?" selected":"");
+    b.setAttribute("aria-pressed", state.selected===f?"true":"false");
+    b.innerHTML = cardHTML(f);
+    b.addEventListener("click",function(){
+      state.selected=f; renderGrid(); renderSelInfo();
+      if(OL.mode==="online"&&OL.code&&OL.ready) olSetReady(false);
+    });
+    grid.appendChild(b);
+  });
+}
+function renderSelInfo(){
+  var f=state.selected;
+  var btn=$("startBtn");
+  if(OL.mode==="online"){
+    btn.textContent=OL.ready?"取消準備":"準備好，開戰！";
+    var opp=olOpponent();
+    var oppTxt=!OL.code?"":(!opp?" · 等朋友加入":(opp.ready?" · 對方已準備":" · 對方未準備"));
+    if(!f){
+      $("selInfo").textContent=(OL.code?"揀一個陣，再撳「準備好」。":"開房或入房後先揀陣。")+oppTxt;
+      btn.disabled=true; return;
+    }
+    var mm=weatherMod(f,state.weather);
+    $("selInfo").innerHTML="已選 <b>"+f.name+"</b>（"+f.type+"）· "+state.weather.name+"適性 "+pct(mm)
+      +(OL.ready?" · <b>你已準備</b>，等對方":"")+oppTxt;
+    btn.disabled=!OL.code;
+    return;
+  }
+  btn.textContent="開戰";
+  if(!f){ $("selInfo").textContent="尚未選陣 — 撳上面任何一個陣法卡。"; btn.disabled=true; return; }
+  var m=weatherMod(f,state.weather);
+  $("selInfo").innerHTML = "已選 <b>"+f.name+"</b>（"+f.type+"）· "+state.weather.name+"適性 "+pct(m)+" · 攻 "+f.atk+" 守 "+f.def+" 機動 "+f.mob;
+  btn.disabled=false;
+}
+function renderFilters(){
+  var types=["全部","突破","防守","包圍","機動","均衡"];
+  var box=$("filters"); box.innerHTML="";
+  types.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=t==="全部"?"全部 22 陣":t+"陣";
+    if(state.filter===t)b.className="on";
+    b.addEventListener("click",function(){ state.filter=t; renderFilters(); renderGrid(); });
+    box.appendChild(b);
+  });
+}
+
+/* difficulty */
+$("diffSeg").addEventListener("click",function(e){
+  var btn=e.target.closest("button"); if(!btn)return;
+  state.difficulty=btn.getAttribute("data-diff");
+  Array.prototype.forEach.call(this.children,function(c){ c.classList.toggle("on",c===btn); });
+  $("diffNote").textContent=DIFFS[state.difficulty].note;
+});
+
+/* help */
+$("helpBtn").addEventListener("click",function(){ $("helpModal").classList.remove("hidden"); });
+$("helpClose").addEventListener("click",function(){ $("helpModal").classList.add("hidden"); });
+$("helpWeather").innerHTML = WEATHERS.map(function(w){
+  return "<li><b>"+w.name+"</b>："+w.effects.map(function(e){return e[0];}).join("；")+"</li>";
+}).join("");
+
+/* ================= battle ================= */
+var MAX_TROOPS=1000, UNITS=60;
+function makeSide(form,isPlayer){
+  return {
+    form:form, isPlayer:isPlayer, troops:MAX_TROOPS, morale:100,
+    vulnUntil:0, units:[], changed:false, startForm:form
+  };
+}
+function unitTargets(side,W,H,advance){
+  var cx=W/2, cy=H/2;
+  var gap=H*(0.30-0.17*advance);
+  var sx=Math.min(W*0.36,230), sy=H*0.20;
+  var pts=side.form.points;
+  var targets=[];
+  for(var i=0;i<UNITS;i++){
+    var pt=pts[i%pts.length];
+    var layer=Math.floor(i/pts.length);
+    var jx=((i*37)%13-6)*1.6, jy=((i*53)%11-5)*1.6;
+    var x=cx + (side.isPlayer? pt[0]:-pt[0])*sx + jx + layer*2;
+    var y= side.isPlayer ? (cy+gap+pt[1]*sy+jy) : (cy-gap-pt[1]*sy+jy);
+    targets.push({x:x,y:y});
+  }
+  return targets;
+}
+function initUnits(side,W,H){
+  var t=unitTargets(side,W,H,0);
+  side.units=t.map(function(p,i){ return {x:p.x,y:p.y,tx:p.x,ty:p.y,phase:i*1.7,alpha:1}; });
+}
+function retarget(side,W,H,advance){
+  var t=unitTargets(side,W,H,advance);
+  side.units.forEach(function(u,i){ u.tx=t[i].x; u.ty=t[i].y; });
+}
+
+function enemyPickInitial(){
+  if(state.difficulty==="easy") return pick(FORMATIONS);
+  var scored=FORMATIONS.map(function(f){
+    return {f:f,score:weatherMod(f,state.weather)*100+f.atk+f.def+f.mob+rand(0,state.difficulty==="hard"?6:16)};
+  }).sort(function(a,b){return b.score-a.score;});
+  var pool=scored.slice(0,state.difficulty==="hard"?5:11);
+  return pick(pool).f;
+}
+function enemyPickChange(b){
+  var playerForm=b.player.form;
+  if(state.difficulty==="easy"){
+    var opts=FORMATIONS.filter(function(f){return f!==b.enemy.form;});
+    return pick(opts);
+  }
+  var scored=FORMATIONS.filter(function(f){return f!==b.enemy.form;}).map(function(f){
+    var cf=counterFactor(f,playerForm);
+    return {f:f,score:(cf-1)*160+weatherMod(f,state.weather)*100+f.atk+f.def+f.mob+rand(0,state.difficulty==="hard"?4:12)};
+  }).sort(function(a,b2){return b2.score-a.score;});
+  return scored[0].f;
+}
+
+function logMsg(html,cls){
+  var b=state.battle; if(!b)return;
+  var p=document.createElement("p");
+  if(cls)p.className=cls;
+  p.innerHTML='<span class="t">'+fmtTime(b.time)+'</span>'+html;
+  var log=$("battleLog");
+  log.appendChild(p);
+  while(log.children.length>60) log.removeChild(log.firstChild);
+  log.scrollTop=log.scrollHeight;
+}
+
+function startBattle(opts){
+  opts=opts||{};
+  var online=!!opts.online;
+  if(opts.weather) setWeather(opts.weather);
+  var playerForm=opts.playerForm||state.selected;
+  var enemyForm=opts.enemyForm||enemyPickInitial();
+  var seed=(opts.seed!=null)?opts.seed:Math.floor(Math.random()*4294967296);
+  var b={
+    player:makeSide(playerForm,true),
+    enemy:makeSide(enemyForm,false),
+    time:0, speed:2, paused:false, over:false,
+    playerChanged:false, enemyChanged:false,
+    nextEventAt:10, lastFlavor:"", lastThunder:0, advance:0, flash:0,
+    surrenderArmed:false,
+    online:online, role:opts.role||null,
+    playerName:opts.playerName||"我軍", enemyName:opts.enemyName||"敵軍",
+    enemyMult:online?1:DIFFS[state.difficulty].mult,
+    rng:mulberry32(seed), pendingChanges:[], remoteChangeSeen:false
+  };
+  /* canonical sides: RNG must be consumed in host-then-guest order on BOTH
+     clients, otherwise the two simulations diverge (each client sees itself
+     as "player") */
+  b.hostSide=(online&&opts.role==="guest")?b.enemy:b.player;
+  b.guestSide=(b.hostSide===b.player)?b.enemy:b.player;
+  frameAcc=0;
+  state.battle=b;
+  $("selectScreen").classList.add("hidden");
+  $("startBar").classList.add("hidden");
+  $("battleScreen").classList.remove("hidden");
+  $("battleLog").innerHTML="";
+  $("battleWx").textContent=state.weather.name+" · "+(online?"連線對戰":DIFFS[state.difficulty].label);
+  $("pWho").textContent=online?("我軍 · "+b.playerName):"我 軍";
+  $("eWho").textContent=online?("對手 · "+b.enemyName):"敵 軍";
+  $("pauseBtn").classList.toggle("hidden",online);
+  $("leaveResultBtn").classList.add("hidden");
+  var againBtn=$("againBtn"); againBtn.disabled=false; againBtn.textContent="再戰一場";
+  $("disconnectBanner").classList.add("hidden");
+  $("fieldFlag").textContent=state.weather.name+"之下，兩軍列陣";
+  var cb=$("changeBtn"); cb.disabled=false; cb.textContent="變陣（剩 1 次）";
+  $("pauseBtn").textContent="暫停"; $("pauseBtn").classList.remove("on");
+  var sb=$("surrenderBtn"); sb.textContent="認輸"; sb.classList.remove("confirm");
+  resizeCanvas();
+  initUnits(b.player,canvasW,canvasH);
+  initUnits(b.enemy,canvasW,canvasH);
+  updateHUD();
+  logMsg((online?esc(b.enemyName)+" 陣法揭曉":"敵軍陣法揭曉")+"：<b>"+enemyForm.name+"</b>（"+enemyForm.type+"陣）！我軍以<b>"+playerForm.name+"</b>（"+playerForm.type+"陣）迎敵。","gold");
+  var cf=counterFactor(playerForm,enemyForm);
+  if(cf>1) logMsg(playerForm.name+"正剋"+enemyForm.name+"，我軍傷害 +25%！","good");
+  else if(cf<1) logMsg(enemyForm.name+"剋制"+playerForm.name+"，我軍傷害 −20%——諗定變陣時機。","bad");
+  else logMsg("兩陣勢均力敵，勝負看天氣與臨場變陣。");
+  var pm=weatherMod(playerForm,state.weather), em=weatherMod(enemyForm,state.weather);
+  logMsg(state.weather.name+"之下：我軍適性 "+pct(pm)+"，敵軍適性 "+pct(em)+"。", pm>=em?"good":"bad");
+  lastFrame=performance.now();
+  requestAnimationFrame(frame);
+}
+$("startBtn").addEventListener("click",function(){
+  if(OL.mode==="online"){ olToggleReady(); return; }
+  if(state.selected) startBattle();
+});
+
+function dps(att,def,b){
+  var effAtk=att.form.atk+att.form.mob*0.3;
+  var effDef=def.form.def+def.form.mob*0.15;
+  var d=11*(0.65+effAtk/13)/(0.65+effDef/13);
+  d*=counterFactor(att.form,def.form);
+  d*=(1+weatherMod(att.form,state.weather));
+  d*=(0.72+att.morale/320);
+  if(!att.isPlayer) d*=b.enemyMult;
+  if(b.time<def.vulnUntil) d*=1.45;
+  if(b.advance<1) d*=0.25+0.75*b.advance; /* closing in */
+  return d;
+}
+
+var FLAVOR={
+ "突破":["{f}前鋒如錐，狠狠鑿入對方陣中！","{f}中央突破，對方陣腳大亂！","{f}一點突破，缺口愈撕愈大！"],
+ "防守":["{f}巋然不動，對方攻勢如浪打礁石。","{f}層層卸力，對方銳氣漸消。","{f}守得密不透風，對方久攻不下。"],
+ "包圍":["{f}兩翼漸漸合攏，對方被壓縮在中央！","{f}四面收緊，對方首尾難顧。","{f}包圍圈愈收愈窄，對方退路漸斷。"],
+ "機動":["{f}游走側擊，令對方疲於奔命。","{f}忽左忽右，對方陣形被扯得七零八落。","{f}繞到側翼猛攻，對方陣腳大亂。"],
+ "均衡":["{f}攻守有序，穩步推進。","{f}前後呼應，不露破綻。","{f}進退有度，逐漸佔得上風。"]
+};
+var WX_FLAVOR={
+ rain:"大雨滂沱，泥濘拖慢了{f}的步伐。",
+ wind:"狂風捲起沙塵，{f}借勢猛攻！",
+ fog:"濃霧之中殺聲四起，{f}神出鬼沒。",
+ snow:"飛雪迷眼，{f}的士卒手腳漸僵。",
+ sun:"晴空之下，{f}旗幟鮮明，攻勢如潮。",
+ storm:"雷聲炸響，兩軍士卒皆是一驚。"
+};
+
+function applyPendingChanges(b){
+  for(var i=b.pendingChanges.length-1;i>=0;i--){
+    var pc=b.pendingChanges[i];
+    if(b.time*1000>=pc.atMs){
+      b.pendingChanges.splice(i,1);
+      applyFormationChange(pc.side,pc.form);
+    }
+  }
+}
+function applyFormationChange(side,form){
+  var b=state.battle; if(!b)return;
+  var old=side.form;
+  side.form=form; side.changed=true; side.vulnUntil=b.time+3;
+  retarget(side,canvasW,canvasH,b.advance);
+  var cf=counterFactor(form,(side.isPlayer?b.enemy:b.player).form);
+  if(side.isPlayer){
+    var cb=$("changeBtn"); cb.disabled=true; cb.textContent="變陣機會已用";
+    logMsg("我軍變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣）"+(cf>1?"，正剋對方陣法！":cf<1?"，惟仍被對方所剋。":"。")+"重整 3 秒，防禦大減！","gold");
+    $("fieldFlag").textContent="我軍變陣："+form.name;
+  }else{
+    logMsg((b.online?esc(b.enemyName)+" 變陣":"敵軍變陣")+"！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣），重整期間防禦大減——趁而家猛攻！","gold");
+    $("fieldFlag").textContent=(b.online?"對方":"敵軍")+"變陣："+form.name;
+  }
+  updateHUD();
+}
+function battleTick(dt){
+  var b=state.battle; if(!b||b.over)return;
+  applyPendingChanges(b);
+  b.time+=dt;
+  var mobAvg=(b.player.form.mob+b.enemy.form.mob)/2;
+  if(b.advance<1) b.advance=Math.min(1,b.advance+dt*(0.10+mobAvg*0.012));
+
+  var dHost=dps(b.hostSide,b.guestSide,b)*rand(0.92,1.08);
+  var dGuest=dps(b.guestSide,b.hostSide,b)*rand(0.92,1.08);
+  var dToEnemy=(b.player===b.hostSide)?dHost:dGuest;
+  var dToPlayer=(b.player===b.hostSide)?dGuest:dHost;
+  b.enemy.troops=Math.max(0,b.enemy.troops-dToEnemy*dt);
+  b.player.troops=Math.max(0,b.player.troops-dToPlayer*dt);
+
+  /* morale */
+  [ [b.player,b.enemy,dToPlayer],[b.enemy,b.player,dToEnemy] ].forEach(function(t){
+    var side=t[0], foe=t[1], taken=t[2];
+    var loss=taken/MAX_TROOPS*46;              /* casualties shake morale */
+    var diff=(foe.troops-side.troops)/MAX_TROOPS;
+    if(diff>0.15) loss+=(diff-0.15)*7;          /* being outnumbered */
+    if(counterFactor(foe.form,side.form)>1) loss+=0.25;
+    side.morale=Math.max(0,Math.min(100,side.morale-loss*dt+ (taken<6?0.35*dt:0)));
+  });
+
+  /* thunder morale swings */
+  if(state.weather.id==="storm" && b.time-b.lastThunder>10){
+    b.lastThunder=b.time; b.flash=1;
+    var victim=brnd()<0.5?b.hostSide:b.guestSide;
+    var swing=rand(-7,5);
+    victim.morale=Math.max(0,Math.min(100,victim.morale+swing));
+    logMsg("一道驚雷劈落，"+(victim.isPlayer?"我軍":"敵軍")+"士氣"+(swing>=0?"反而大振 +":"受驚 −")+Math.abs(Math.round(swing))+"。", victim.isPlayer?(swing>=0?"good":"bad"):(swing>=0?"bad":"good"));
+  }
+
+  /* flavour events */
+  if(b.time>=b.nextEventAt){
+    b.nextEventAt=b.time+rand(9,14);
+    var leader=b.player.troops>b.enemy.troops?b.player
+      :(b.enemy.troops>b.player.troops?b.enemy:b.hostSide);
+    var useWx=brnd()<0.3;
+    var tpl=useWx?WX_FLAVOR[state.weather.id]:pick(FLAVOR[leader.form.type]);
+    if(tpl===b.lastFlavor) tpl=pick(FLAVOR[leader.form.type]);
+    b.lastFlavor=tpl;
+    logMsg(tpl.replace("{f}",(leader.isPlayer?"我軍":"敵軍")+leader.form.name), leader.isPlayer?"good":"bad");
+    if(b.player.morale<32&&b.player.morale>5) logMsg("我軍士氣低落，再唔變陣恐要崩潰！","bad");
+    if(b.enemy.morale<32&&b.enemy.morale>5) logMsg("敵軍士氣搖搖欲墜，加把勁！","good");
+  }
+
+  /* enemy AI change (single player only) */
+  if(!b.online && !b.enemyChanged && b.time>14){
+    var threshold = state.difficulty==="hard"?0.68:(state.difficulty==="normal"?0.56:0.42);
+    var losing = b.enemy.troops < b.player.troops*threshold || b.enemy.morale<38;
+    if(losing && b.enemy.troops>120){
+      b.enemyChanged=true; b.enemy.changed=true;
+      var nf=enemyPickChange(b);
+      logMsg("敵軍變陣！由"+b.enemy.form.name+"轉為<b>"+nf.name+"</b>（"+nf.type+"陣），重整期間防禦大減——趁而家猛攻！","gold");
+      b.enemy.form=nf; b.enemy.vulnUntil=b.time+3;
+      retarget(b.enemy,canvasW,canvasH,b.advance);
+      $("fieldFlag").textContent="敵軍變陣："+nf.name;
+    }
+  }
+
+  updateHUD();
+
+  if(b.player.troops<=0||b.player.morale<=5) endBattle(false,b.player.morale<=5&&b.player.troops>0?"士氣崩潰":"兵力耗盡");
+  else if(b.enemy.troops<=0||b.enemy.morale<=5) endBattle(true,b.enemy.morale<=5&&b.enemy.troops>0?"敵軍士氣崩潰":"敵軍兵力耗盡");
+}
+
+function updateHUD(){
+  var b=state.battle; if(!b)return;
+  $("pFormName").textContent=b.player.form.name;
+  $("eFormName").textContent=b.enemy.form.name;
+  $("pTroopsBar").style.width=(b.player.troops/MAX_TROOPS*100)+"%";
+  $("eTroopsBar").style.width=(b.enemy.troops/MAX_TROOPS*100)+"%";
+  $("pTroopsNum").textContent=Math.ceil(b.player.troops);
+  $("eTroopsNum").textContent=Math.ceil(b.enemy.troops);
+  $("pMoraleBar").style.width=b.player.morale+"%";
+  $("eMoraleBar").style.width=b.enemy.morale+"%";
+  $("pMoraleNum").textContent=Math.round(b.player.morale);
+  $("eMoraleNum").textContent=Math.round(b.enemy.morale);
+  $("pVuln").classList.toggle("hidden",!(b.time<b.player.vulnUntil));
+  $("eVuln").classList.toggle("hidden",!(b.time<b.enemy.vulnUntil));
+  $("battleClock").textContent=fmtTime(b.time);
+}
+
+function endBattle(won,reason){
+  var b=state.battle; if(!b||b.over)return;
+  b.over=true;
+  $("changeModal").classList.add("hidden");
+  if(won){ state.wins++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); }
+  else{ state.losses++; state.streak=0; }
+  renderRecord();
+  logMsg(won?"敵軍潰敗，我軍大捷！":"我軍敗退，鳴金收兵。",won?"good":"bad");
+  $("fieldFlag").textContent=won?"大捷":"敗退";
+  var turn=[];
+  if(b.player.changed) turn.push("我軍中途變為"+b.player.form.name);
+  if(b.enemy.changed) turn.push((b.online?"對方":"敵軍")+"中途變為"+b.enemy.form.name);
+  if(!turn.length) turn.push("雙方皆未變陣，硬碰硬分勝負");
+  if(b.online) olOnBattleEnd(won,reason);
+  $("resultVerdict").textContent=won?"大 捷":"敗 北";
+  $("resultVerdict").className="verdict "+(won?"win":"lose");
+  $("resultSub").textContent=reason+" · 用時 "+fmtTime(b.time);
+  $("resultTable").innerHTML=
+    row("天氣",state.weather.name)+row("模式",b.online?("連線對戰 vs "+esc(b.enemyName)):("單人 · "+DIFFS[state.difficulty].label))
+    +row("我軍陣法",b.player.startForm.name+(b.player.changed?" → "+b.player.form.name:""))
+    +row((b.online?"對方":"敵軍")+"陣法",b.enemy.startForm.name+(b.enemy.changed?" → "+b.enemy.form.name:""))
+    +row("關鍵轉折",turn.join("；"))
+    +row("剩餘兵力","我軍 "+Math.ceil(b.player.troops)+" · 敵軍 "+Math.ceil(b.enemy.troops))
+    +row("戰績",state.wins+" 勝 "+state.losses+" 負 · 連勝 "+state.streak);
+  function row(k,v){ return "<div><span>"+k+"</span><span>"+v+"</span></div>"; }
+  setTimeout(function(){ $("resultModal").classList.remove("hidden"); },900);
+}
+$("againBtn").addEventListener("click",function(){
+  if(OL.mode==="online"&&OL.code){ olRematch(); return; }
+  $("resultModal").classList.add("hidden");
+  $("battleScreen").classList.add("hidden");
+  $("selectScreen").classList.remove("hidden");
+  $("startBar").classList.remove("hidden");
+  state.battle=null; state.selected=null;
+  newWeather(); renderGrid(); renderSelInfo();
+  window.scrollTo(0,0);
+});
+$("leaveResultBtn").addEventListener("click",function(){
+  $("resultModal").classList.add("hidden");
+  olLeaveRoom(true);
+});
+
+/* controls */
+$("pauseBtn").addEventListener("click",function(){
+  var b=state.battle; if(!b||b.over)return;
+  b.paused=!b.paused;
+  this.textContent=b.paused?"繼續":"暫停";
+  this.classList.toggle("on",b.paused);
+});
+$("surrenderBtn").addEventListener("click",function(){
+  var b=state.battle; if(!b||b.over)return;
+  if(!b.surrenderArmed){
+    b.surrenderArmed=true; this.textContent="確認認輸？"; this.classList.add("confirm");
+    var btn=this;
+    setTimeout(function(){ if(state.battle===b&&!b.over){ b.surrenderArmed=false; btn.textContent="認輸"; btn.classList.remove("confirm"); } },3000);
+    return;
+  }
+  logMsg("我軍鳴金收兵，主動撤退。","bad");
+  if(b.online) olWriteResult(olOtherRole(),"surrender");
+  endBattle(false,"主動認輸");
+});
+
+/* change formation */
+var wasPausedBeforeChange=false;
+$("changeBtn").addEventListener("click",function(){
+  var b=state.battle; if(!b||b.over||b.playerChanged)return;
+  wasPausedBeforeChange=b.paused;
+  if(!b.online) b.paused=true;
+  $("changeHint").innerHTML=(b.online
+    ? "<b>變陣期間戰鬥繼續進行，唔會暫停！</b>對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。揀好即刻確認，指令約 2 秒後生效並同步俾對方——變陣後約 3 秒防禦大減。"
+    : "戰鬥已暫停。敵軍現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。呢個係你全場<b>唯一一次</b>變陣機會——變陣後約 3 秒防禦大減。");
+  $("changeCancel").textContent=b.online?"取消，唔變住":"取消，繼續戰鬥";
+  var grid=$("changeGrid"); grid.innerHTML="";
+  FORMATIONS.forEach(function(f){
+    var btn=document.createElement("button");
+    btn.type="button";
+    var isCurrent=f===b.player.form;
+    btn.className="card"+(isCurrent?" current":"");
+    btn.disabled=isCurrent;
+    btn.innerHTML=cardHTML(f,{predictAgainst:b.enemy.form})+(isCurrent?'<div class="counter">現用陣法</div>':"");
+    btn.addEventListener("click",function(){ doPlayerChange(f); });
+    grid.appendChild(btn);
+  });
+  $("changeModal").classList.remove("hidden");
+});
+$("changeCancel").addEventListener("click",function(){
+  $("changeModal").classList.add("hidden");
+  var b=state.battle; if(b&&!b.over&&!b.online){ b.paused=wasPausedBeforeChange; syncPauseBtn(); }
+});
+function syncPauseBtn(){
+  var b=state.battle; if(!b)return;
+  $("pauseBtn").textContent=b.paused?"繼續":"暫停";
+  $("pauseBtn").classList.toggle("on",b.paused);
+}
+function doPlayerChange(f){
+  var b=state.battle; if(!b||b.playerChanged)return;
+  b.playerChanged=true;
+  $("changeModal").classList.add("hidden");
+  var cb=$("changeBtn"); cb.disabled=true;
+  if(b.online){
+    /* schedule ahead (4000 battle-ms = 2s real time at fixed 2x) so the
+       command reaches the opponent before it takes effect on either client */
+    var atMs=Math.round(b.time*1000)+4000;
+    b.pendingChanges.push({side:b.player,form:f,atMs:atMs});
+    cb.textContent="變陣指令已發出…";
+    logMsg("變陣指令已發出：即將轉為<b>"+f.name+"</b>，同步俾對方中…","gold");
+    olSendChange(f,atMs);
+    return;
+  }
+  cb.textContent="變陣機會已用";
+  b.paused=false; syncPauseBtn();
+  applyFormationChange(b.player,f);
+}
+
+/* ================= canvas ================= */
+var canvas=$("field"), ctx=canvas.getContext("2d");
+var canvasW=600, canvasH=440;
+function resizeCanvas(){
+  var rect=canvas.getBoundingClientRect();
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  canvasW=Math.max(300,rect.width); canvasH=Math.max(300,rect.height);
+  canvas.width=canvasW*dpr; canvas.height=canvasH*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var b=state.battle;
+  if(b){ retarget(b.player,canvasW,canvasH,b.advance); retarget(b.enemy,canvasW,canvasH,b.advance); }
+}
+window.addEventListener("resize",function(){ if(state.battle) resizeCanvas(); });
+
+/* weather particles */
+var particles=[];
+function initParticles(){
+  particles=[];
+  for(var i=0;i<130;i++) particles.push({x:Math.random(),y:Math.random(),s:rand(0.5,1.4),o:rand(0.15,0.6)});
+}
+initParticles();
+
+function drawField(now){
+  var b=state.battle; if(!b)return;
+  var W=canvasW,H=canvasH,w=state.weather;
+  /* ground */
+  var g=ctx.createLinearGradient(0,0,0,H);
+  if(w.id==="snow"){ g.addColorStop(0,"#3a3f45"); g.addColorStop(0.5,"#4a4a42"); g.addColorStop(1,"#3d3a33"); }
+  else if(w.id==="rain"||w.id==="storm"){ g.addColorStop(0,"#232a26"); g.addColorStop(0.5,"#2e2c20"); g.addColorStop(1,"#26241a"); }
+  else{ g.addColorStop(0,"#2b2417"); g.addColorStop(0.5,"#3a2f1c"); g.addColorStop(1,"#2e2517"); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  /* terrain contours */
+  ctx.strokeStyle="rgba(201,162,39,0.10)"; ctx.lineWidth=1;
+  for(var i=0;i<7;i++){
+    ctx.beginPath();
+    for(var x=0;x<=W;x+=24){
+      var y=H*(0.1+i*0.13)+Math.sin(x*0.012+i*1.7)*10;
+      if(x===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  /* clash line */
+  ctx.strokeStyle="rgba(236,224,196,0.18)"; ctx.setLineDash([6,7]);
+  ctx.beginPath(); ctx.moveTo(14,H/2); ctx.lineTo(W-14,H/2); ctx.stroke();
+  ctx.setLineDash([]);
+  /* flags */
+  drawFlag(26,H-58,"#3fb6c9","我");
+  drawFlag(W-26,16,"#d64541","敵");
+
+  /* keep targets following advance */
+  if(b.advance<1||b.time<1){ retarget(b.player,W,H,b.advance); retarget(b.enemy,W,H,b.advance); }
+
+  drawSide(b.enemy,now);
+  drawSide(b.player,now);
+
+  /* vulnerable rings */
+  [[b.player,"#3fb6c9"],[b.enemy,"#d64541"]].forEach(function(t){
+    if(b.time<t[0].vulnUntil){
+      ctx.strokeStyle="rgba(232,201,90,0.75)"; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+      ctx.beginPath();
+      ctx.ellipse(W/2, t[0].isPlayer?H*0.72:H*0.28, Math.min(W*0.42,270), H*0.2, 0,0,Math.PI*2);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+  });
+
+  drawWeather(now,W,H);
+  if(b.flash>0){
+    ctx.fillStyle="rgba(240,240,255,"+(b.flash*0.35)+")";
+    ctx.fillRect(0,0,W,H);
+    b.flash=Math.max(0,b.flash-0.04);
+  }
+}
+function drawFlag(x,y,color,ch){
+  ctx.strokeStyle="#8a7648"; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+42); ctx.stroke();
+  ctx.fillStyle=color;
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+30,y+8); ctx.lineTo(x,y+17); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#14100b"; ctx.font="700 11px 'Noto Serif TC',serif";
+  ctx.fillText(ch,x+5,y+13);
+}
+function drawSide(side,now){
+  var alive=Math.ceil(side.troops/MAX_TROOPS*UNITS);
+  var color=side.isPlayer?"#3fb6c9":"#d64541";
+  var dark=side.isPlayer?"#17525e":"#7c211d";
+  side.units.forEach(function(u,i){
+    u.x+=(u.tx-u.x)*0.045; u.y+=(u.ty-u.y)*0.045;
+    var isAlive=i<alive;
+    u.alpha+= ((isAlive?1:0)-u.alpha)*0.03;
+    if(u.alpha<0.03)return;
+    var clash=state.battle.advance>=1&&!state.battle.over;
+    var jx=clash?Math.sin(now*0.006+u.phase)*2.2:0;
+    var jy=clash?Math.cos(now*0.007+u.phase)*2.2:0;
+    var x=u.x+jx,y=u.y+jy;
+    ctx.globalAlpha=u.alpha;
+    /* spear */
+    ctx.strokeStyle="rgba(236,224,196,0.55)"; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(x,y);
+    ctx.lineTo(x+(side.isPlayer?3:-3), y+(side.isPlayer?-11:11)); ctx.stroke();
+    /* body */
+    ctx.fillStyle=isAlive?color:"#5a5348";
+    ctx.strokeStyle=dark; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.arc(x,y,5.2,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.35)";
+    ctx.beginPath(); ctx.arc(x-1.6,y-1.6,1.7,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+  });
+}
+function drawWeather(now,W,H){
+  var w=state.weather.id;
+  var t=now*0.001;
+  if(w==="rain"||w==="storm"){
+    ctx.strokeStyle="rgba(170,200,230,0.5)"; ctx.lineWidth=1.1;
+    ctx.beginPath();
+    particles.forEach(function(p){
+      var x=((p.x+t*0.06*p.s)%1)*W, y=((p.y+t*0.55*p.s)%1)*H;
+      ctx.moveTo(x,y); ctx.lineTo(x-3,y+13*p.s);
+    });
+    ctx.stroke();
+  }else if(w==="snow"){
+    ctx.fillStyle="rgba(245,248,255,0.85)";
+    particles.forEach(function(p){
+      var x=((p.x+Math.sin(t+p.o*9)*0.012)%1)*W, y=((p.y+t*0.05*p.s)%1)*H;
+      ctx.globalAlpha=p.o;
+      ctx.beginPath(); ctx.arc(x,y,1.6*p.s+0.8,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }else if(w==="fog"){
+    for(var i=0;i<7;i++){
+      var fx=((i*0.17+t*0.008*(i%2?1:-1))%1.3-0.15)*W;
+      var fy=H*(0.12+i*0.13);
+      var rg=ctx.createRadialGradient(fx,fy,0,fx,fy,W*0.34);
+      rg.addColorStop(0,"rgba(215,220,225,0.20)");
+      rg.addColorStop(1,"rgba(215,220,225,0)");
+      ctx.fillStyle=rg;
+      ctx.beginPath(); ctx.ellipse(fx,fy,W*0.34,H*0.11,0,0,Math.PI*2); ctx.fill();
+    }
+  }else if(w==="wind"){
+    ctx.strokeStyle="rgba(236,224,196,0.4)"; ctx.lineWidth=1.4;
+    for(var j=0;j<16;j++){
+      var wy=((j*0.073)%1)*H+Math.sin(t*2+j)*4;
+      var wx=((j*0.31+t*0.35)%1.3-0.15)*W;
+      ctx.beginPath();
+      ctx.moveTo(wx,wy);
+      ctx.quadraticCurveTo(wx+42,wy-7,wx+88,wy);
+      ctx.stroke();
+    }
+  }else if(w==="sun"){
+    var sg=ctx.createRadialGradient(W*0.85,H*0.08,0,W*0.85,H*0.08,W*0.55);
+    sg.addColorStop(0,"rgba(255,214,110,0.30)");
+    sg.addColorStop(1,"rgba(255,214,110,0)");
+    ctx.fillStyle=sg; ctx.fillRect(0,0,W,H);
+  }
+}
+
+/* main loop: fixed-timestep simulation (frame-rate independent,
+   so both online clients compute the identical battle) */
+var lastFrame=performance.now();
+var frameAcc=0;
+var SIM_STEP=1/30;
+function frame(now){
+  var b=state.battle;
+  if(!b)return;
+  var dt=Math.min(0.1,(now-lastFrame)/1000);
+  lastFrame=now;
+  if(!b.paused&&!b.over){
+    frameAcc+=dt*b.speed;
+    var n=0;
+    while(frameAcc>=SIM_STEP&&n<16){
+      battleTick(SIM_STEP);
+      frameAcc-=SIM_STEP; n++;
+      if(b.over){ frameAcc=0; break; }
+    }
+    if(n>=16) frameAcc=0;
+  }
+  drawField(now);
+  if(!$("battleScreen").classList.contains("hidden")) requestAnimationFrame(frame);
+}
+
+/* ================= online (Firebase) ================= */
+/* User-provided Firebase web config. apiKey is a public identifier, not a secret.
+   databaseURL confirmed by the user 2026-12-30 (asia-southeast1, empty DB);
+   anonymous auth + rooms rules verified end-to-end the same day. */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBf8WsKBbAOUMiSvTjYry_L7_9ce3KmFDs",
+  authDomain: "hb-battles.firebaseapp.com",
+  databaseURL: "https://hb-battles-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "hb-battles",
+  storageBucket: "hb-battles.firebasestorage.app",
+  messagingSenderId: "1047321193865",
+  appId: "1:1047321193865:web:bb36e8a3bb046f302f8558",
+  measurementId: "G-2KY0NZD2ZE"
+};
+
+var OL = {
+  mode:"single", db:null, uid:null, authPromise:null,
+  code:null, role:null, roomRef:null, room:null, ready:false,
+  leaving:false, starting:false, startedKey:null, resultWritten:false,
+  serverOffset:0, presenceRef:null, connectedWatched:false, queuedRemoteChange:null,
+  forfeitTimer:null, forfeitDeadline:0, countdownTimer:null, name:""
+};
+
+function olOtherRole(){ return OL.role==="host"?"guest":"host"; }
+function olOpponent(){
+  if(!OL.room||!OL.role) return null;
+  return OL.room[olOtherRole()]||null;
+}
+function olMe(){
+  if(!OL.room||!OL.role) return null;
+  return OL.room[OL.role]||null;
+}
+function serverNow(){ return Date.now()+OL.serverOffset; }
+
+function olStatus(msg){ $("olStatus").textContent=msg||""; }
+function olError(msg){
+  var box=$("olError");
+  if(!msg){ box.classList.add("hidden"); box.textContent=""; return; }
+  box.textContent=msg;
+  box.classList.remove("hidden");
+}
+function olDescribeError(e){
+  var code=(e&&e.code)||"";
+  var msg=(e&&e.message)||String(e||"");
+  var friendly;
+  if(code==="auth/operation-not-allowed"||/operation-not-allowed/.test(msg)){
+    friendly="匿名登入未開啟：請喺 Firebase Console → Authentication → Sign-in method，開啟「Anonymous」之後再試。";
+  }else if(code==="PERMISSION_DENIED"||/permission[_ ]denied/i.test(msg)){
+    friendly="資料庫權限不足：請檢查 Realtime Database 規則，rooms/$room 需要 auth != null 先可以讀寫。";
+  }else if(/not found|404|database.*does not exist|Failed to get/i.test(msg)){
+    friendly="連唔到即時資料庫：可能 Realtime Database 未建立，或者建立地區唔係 asia-southeast1。請喺 Firebase Console → Realtime Database 建立資料庫（地區揀 asia-southeast1）之後再試。";
+  }else if(code==="auth/network-request-failed"||/network/i.test(msg)){
+    friendly="網絡連線失敗，請檢查網絡之後再試。";
+  }else if(code==="ol/no-sdk"){
+    friendly="連線元件載入失敗（可能網絡封鎖咗 Firebase CDN）。單人模式不受影響，請檢查網絡後重新整理再試連線。";
+  }else if(code==="ol/timeout"){
+    friendly="連線逾時：可能 Realtime Database 未建立（地區 asia-southeast1），或者網絡有問題。請檢查 Firebase 設定後再試。";
+  }else{
+    friendly="連線出錯，請稍後再試。";
+  }
+  return friendly+(code?"（錯誤碼："+code+"）":"");
+}
+function olFail(e){
+  olError(olDescribeError(e));
+  olStatus("");
+}
+
+function olEnsureFirebase(){
+  if(OL.authPromise) return OL.authPromise;
+  OL.authPromise=new Promise(function(resolve,reject){
+    if(typeof firebase==="undefined"||!firebase.initializeApp){
+      var err=new Error("no sdk"); err.code="ol/no-sdk"; reject(err); return;
+    }
+    try{
+      if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      OL.db=firebase.database();
+    }catch(e){ reject(e); return; }
+    /* server clock offset for synchronised countdown */
+    try{
+      firebase.database().ref(".info/serverTimeOffset").on("value",function(snap){
+        OL.serverOffset=snap.val()||0;
+      });
+      firebase.database().ref(".info/connected").on("value",function(snap){
+        if(snap.val()===true&&OL.code&&OL.presenceRef){
+          OL.presenceRef.onDisconnect().set(false);
+          OL.presenceRef.set(true);
+        }
+      });
+    }catch(e){/* non-fatal */}
+    var done=false;
+    var timer=setTimeout(function(){
+      if(done)return; done=true;
+      OL.authPromise=null;
+      var err=new Error("timeout"); err.code="ol/timeout"; reject(err);
+    },15000);
+    firebase.auth().signInAnonymously().then(function(cred){
+      if(done)return; done=true; clearTimeout(timer);
+      OL.uid=cred.user.uid;
+      resolve(OL.uid);
+    }).catch(function(e){
+      if(done)return; done=true; clearTimeout(timer);
+      OL.authPromise=null;
+      reject(e);
+    });
+  });
+  return OL.authPromise;
+}
+
+function olNickname(){
+  var v=$("nickname").value.trim().slice(0,12);
+  OL.name=v||"無名主將";
+  return OL.name;
+}
+function olRandomCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", out="";
+  for(var i=0;i<6;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function olRandomWeatherId(){
+  return WEATHERS[Math.floor(Math.random()*WEATHERS.length)].id;
+}
+function olRandomSeed(){ return Math.floor(Math.random()*4294967296); }
+function olWithTimeout(promise){
+  return Promise.race([
+    promise,
+    new Promise(function(_,reject){
+      setTimeout(function(){
+        var err=new Error("timeout"); err.code="ol/timeout"; reject(err);
+      },12000);
+    })
+  ]);
+}
+function olOnce(ref){ return olWithTimeout(ref.once("value")); }
+function olSetBusy(busy){
+  $("createRoomBtn").disabled=busy;
+  $("joinRoomBtn").disabled=busy;
+}
+
+function olCreateRoom(){
+  olError(""); olSetBusy(true);
+  olStatus("連線中…");
+  olEnsureFirebase().then(function(){
+    var code=olRandomCode();
+    var ref=OL.db.ref("rooms/"+code);
+    return olOnce(ref).then(function(snap){
+      if(snap.exists()){ olSetBusy(false); olCreateRoom(); return null; }
+      var room={
+        createdAt:firebase.database.ServerValue.TIMESTAMP,
+        hostUid:OL.uid, guestUid:null,
+        weather:olRandomWeatherId(), seed:olRandomSeed(),
+        status:"waiting", startAt:null, result:null,
+        host:{name:olNickname(),formation:null,ready:false,change:null},
+        guest:null,
+        presence:{host:true,guest:false}
+      };
+      return olWithTimeout(ref.set(room)).then(function(){
+        olSetBusy(false);
+        olAttachRoom(code,"host");
+        olStatus("房已開好，將房號俾朋友，等佢加入。");
+      });
+    });
+  }).catch(function(e){ olSetBusy(false); olFail(e); });
+}
+
+function olJoinRoom(){
+  olError("");
+  var code=$("joinCode").value.trim().toUpperCase();
+  if(code.length!==6){ olError("請輸入 6 位房號。"); return; }
+  olSetBusy(true);
+  olStatus("連線中…");
+  olEnsureFirebase().then(function(){
+    var ref=OL.db.ref("rooms/"+code);
+    return olOnce(ref).then(function(snap){
+      var room=snap.val();
+      if(!room){
+        olSetBusy(false);
+        olError("搵唔到呢個房號，請確認朋友俾你嘅房號有無打錯，或者房已經關閉。");
+        olStatus(""); return null;
+      }
+      if(room.status!=="waiting"){
+        olSetBusy(false);
+        olError("呢間房已經開戰或者完咗，入唔到。請朋友重新開房。");
+        olStatus(""); return null;
+      }
+      if(room.guest&&room.guestUid!==OL.uid){
+        olSetBusy(false);
+        olError("呢間房已經滿咗（已有兩位玩家）。");
+        olStatus(""); return null;
+      }
+      if(room.hostUid===OL.uid){
+        olSetBusy(false);
+        olError("呢個係你自己開嘅房，唔使自己入自己。將房號俾朋友啦。");
+        olStatus(""); return null;
+      }
+      var name=olNickname();
+      return olWithTimeout(ref.transaction(function(cur){
+        if(!cur) return cur;
+        if(cur.status!=="waiting") return; /* abort */
+        if(cur.guest&&cur.guestUid!==OL.uid) return; /* abort: full */
+        cur.guestUid=OL.uid;
+        cur.guest={name:name,formation:null,ready:false,change:null};
+        if(!cur.presence) cur.presence={};
+        cur.presence.guest=true;
+        return cur;
+      })).then(function(res){
+        olSetBusy(false);
+        if(!res.committed||!res.snapshot.val()){
+          olError("入房失敗：間房可能啱啱滿咗或者已經開戰，請再試或者叫朋友重新開房。");
+          olStatus(""); return;
+        }
+        olAttachRoom(code,"guest");
+        olStatus("已加入房間，揀陣準備開戰。");
+      });
+    });
+  }).catch(function(e){ olSetBusy(false); olFail(e); });
+}
+
+function olAttachRoom(code,role){
+  OL.code=code; OL.role=role; OL.leaving=false;
+  OL.startedKey=null; OL.resultWritten=false; OL.ready=false; OL.queuedRemoteChange=null;
+  state.selected=null;
+  OL.roomRef=OL.db.ref("rooms/"+code);
+  OL.presenceRef=OL.roomRef.child("presence/"+role);
+  OL.presenceRef.onDisconnect().set(false);
+  OL.presenceRef.set(true);
+  OL.roomRef.on("value",olOnRoom,function(e){ olFail(e); });
+  renderMode();
+  renderGrid(); renderSelInfo();
+}
+
+function olDetachRoom(){
+  if(OL.roomRef) OL.roomRef.off();
+  if(OL.presenceRef){ try{ OL.presenceRef.onDisconnect().cancel(); }catch(e){} }
+  OL.code=null; OL.role=null; OL.roomRef=null; OL.room=null;
+  OL.presenceRef=null; OL.ready=false; OL.startedKey=null; OL.queuedRemoteChange=null;
+  OL.resultWritten=false; OL.starting=false;
+  olClearForfeit();
+}
+
+function olOnRoom(snap){
+  var room=snap.val();
+  if(!room){
+    if(OL.code&&!OL.leaving){
+      var wasGuest=OL.role==="guest";
+      olDetachRoom();
+      olBackToSelect();
+      olError(wasGuest?"房主已離開，房間已關閉。":"房間已被關閉。");
+      olStatus("");
+      renderMode(); renderGrid(); renderSelInfo();
+    }
+    return;
+  }
+  OL.room=room;
+  var me=olMe();
+  OL.ready=!!(me&&me.ready);
+  if(room.weather&&(!state.weather||state.weather.id!==room.weather)){
+    setWeather(weatherById(room.weather));
+    if($("battleScreen").classList.contains("hidden")) renderGrid();
+  }
+  renderOnlinePanel();
+  renderSelInfo();
+  olWatchOpponentPresence(room);
+
+  /* guest left while host was ready: reset so a new guest can't auto-start */
+  if(OL.role==="host"&&room.status==="waiting"&&!room.guest&&room.host&&room.host.ready&&!OL._readyResetting){
+    OL._readyResetting=true;
+    olSetReady(false).then(function(){ OL._readyResetting=false; });
+  }
+
+  /* host triggers battle start when both ready */
+  if(OL.role==="host"&&room.status==="waiting"&&room.host&&room.host.ready
+     &&room.guest&&room.guest.ready&&!OL.starting){
+    OL.starting=true;
+    olWithTimeout(OL.roomRef.update({status:"battling",startAt:serverNow()+3000}))
+      .catch(function(e){ OL.starting=false; olFail(e); });
+  }
+
+  if(room.status==="battling"){
+    var key=OL.code+":"+room.seed+":"+room.startAt;
+    if(OL.startedKey!==key){
+      OL.startedKey=key;
+      olScheduleBattleStart(room);
+    }
+    olMaybeQueueRemoteChange(room);
+  }
+
+  if(room.status==="finished"&&room.result){
+    OL.resultWritten=true;
+    var b=state.battle;
+    if(b&&b.online&&!b.over){
+      var won=room.result.winner===OL.role;
+      var reason=room.result.reason==="surrender"
+        ?(won?"對方認輸":"主動認輸")
+        :room.result.reason==="disconnect"
+          ?(won?"對方斷線棄權":"斷線判負")
+          :(won?"敵軍潰敗":"我軍潰敗");
+      endBattle(won,reason);
+    }
+  }
+
+  /* rematch reset: back to picking in same room */
+  if(room.status==="waiting"&&OL.startedKey){
+    OL.startedKey=null; OL.resultWritten=false; OL.starting=false; OL.queuedRemoteChange=null;
+    state.battle=null; state.selected=null;
+    $("resultModal").classList.add("hidden");
+    olBackToSelect();
+    renderMode(); renderGrid(); renderSelInfo(); renderOnlinePanel();
+    olStatus("新一場：天氣已重新抽，揀陣準備。");
+    window.scrollTo(0,0);
+  }
+}
+
+function olBackToSelect(){
+  $("resultModal").classList.add("hidden");
+  $("changeModal").classList.add("hidden");
+  $("battleScreen").classList.add("hidden");
+  $("selectScreen").classList.remove("hidden");
+  $("countdownOverlay").classList.add("hidden");
+  if(OL.countdownTimer){ clearInterval(OL.countdownTimer); OL.countdownTimer=null; }
+}
+
+function olScheduleBattleStart(room){
+  var startAt=room.startAt||serverNow();
+  var overlay=$("countdownOverlay");
+  overlay.classList.remove("hidden");
+  $("countdownSub").textContent="天氣："+weatherById(room.weather).name+" · 開戰先揭曉對方陣法";
+  function tick(){
+    var remain=startAt-serverNow();
+    if(remain<=0){
+      clearInterval(OL.countdownTimer); OL.countdownTimer=null;
+      overlay.classList.add("hidden");
+      olStartOnlineBattle(room);
+      return;
+    }
+    $("countdownNum").textContent=Math.ceil(remain/1000);
+  }
+  tick();
+  OL.countdownTimer=setInterval(tick,100);
+}
+
+function olStartOnlineBattle(room){
+  if(!OL.code) return;
+  var me=room[OL.role], opp=room[olOtherRole()];
+  if(!me||!opp||!formationById(me.formation)||!formationById(opp.formation)){
+    olError("開戰資料不齊（陣法未齊），請離開房間重新開房。");
+    return;
+  }
+  OL.resultWritten=false;
+  startBattle({
+    online:true, role:OL.role,
+    weather:weatherById(room.weather), seed:room.seed,
+    playerForm:formationById(me.formation),
+    enemyForm:formationById(opp.formation),
+    playerName:String(me.name||"我軍").slice(0,24), enemyName:String(opp.name||"對手").slice(0,24)
+  });
+  if(OL.queuedRemoteChange) olMaybeQueueRemoteChange(room);
+  /* opponent may have surrendered during our countdown */
+  if(OL.room&&OL.room.status==="finished"&&OL.room.result&&state.battle&&!state.battle.over){
+    var won=OL.room.result.winner===OL.role;
+    endBattle(won,OL.room.result.reason==="surrender"?(won?"對方認輸":"主動認輸"):(won?"敵軍潰敗":"我軍潰敗"));
+  }
+  window.scrollTo(0,0);
+}
+
+function olMaybeQueueRemoteChange(room){
+  var opp=room[olOtherRole()];
+  if(!opp||!opp.change||!formationById(opp.change.formation)) return;
+  var b=state.battle;
+  if(!b||!b.online){
+    /* arrived during countdown (opponent's clock started first):
+       hold it and apply when our battle starts, or it would be lost */
+    OL.queuedRemoteChange=opp.change;
+    return;
+  }
+  if(b.over||b.remoteChangeSeen) return;
+  b.remoteChangeSeen=true;
+  b.enemyChanged=true;
+  OL.queuedRemoteChange=null;
+  b.pendingChanges.push({
+    side:b.enemy,
+    form:formationById(opp.change.formation),
+    atMs:opp.change.atBattleMs||0
+  });
+}
+
+function olSendChange(form,atMs){
+  if(!OL.roomRef||!OL.role) return;
+  var upd={};
+  upd[OL.role+"/change"]={formation:form.id,atBattleMs:atMs};
+  OL.roomRef.update(upd).catch(function(e){
+    logMsg("變陣同步失敗，請檢查網絡。","bad");
+    olFail(e);
+  });
+}
+
+function olWriteResult(winnerRole,reason){
+  if(!OL.roomRef||OL.resultWritten) return;
+  OL.resultWritten=true;
+  OL.roomRef.update({
+    status:"finished",
+    result:{winner:winnerRole,reason:reason,by:OL.role,at:firebase.database.ServerValue.TIMESTAMP}
+  }).catch(function(e){ olFail(e); });
+}
+
+function olOnBattleEnd(won,reason){
+  olClearForfeit();
+  $("disconnectBanner").classList.add("hidden");
+  /* natural finish: host records the result; surrender/disconnect already written */
+  if(OL.role==="host"&&!OL.resultWritten){
+    olWriteResult(won?"host":"guest","natural");
+  }
+  var again=$("againBtn");
+  if(OL.role==="host"){
+    again.disabled=false;
+    again.textContent="再戰一場（同房）";
+  }else{
+    again.disabled=true;
+    again.textContent="等待房主再戰…";
+  }
+  $("leaveResultBtn").classList.remove("hidden");
+}
+
+function olRematch(){
+  if(OL.role!=="host"||!OL.roomRef) return;
+  var room=OL.room||{};
+  var upd={
+    weather:olRandomWeatherId(), seed:olRandomSeed(),
+    status:"waiting", startAt:null, result:null,
+    "host/formation":null,"host/ready":false,"host/change":null
+  };
+  if(room.guest){
+    upd["guest/formation"]=null; upd["guest/ready"]=false; upd["guest/change"]=null;
+  }
+  $("againBtn").disabled=true;
+  olWithTimeout(OL.roomRef.update(upd)).catch(function(e){
+    $("againBtn").disabled=false;
+    olFail(e);
+  });
+  /* transition happens in olOnRoom when status returns to waiting */
+}
+
+function olSetReady(ready){
+  if(!OL.roomRef||!OL.role) return Promise.resolve();
+  var upd={};
+  upd[OL.role+"/ready"]=ready;
+  if(ready&&state.selected) upd[OL.role+"/formation"]=state.selected.id;
+  return olWithTimeout(OL.roomRef.update(upd)).catch(function(e){ olFail(e); });
+}
+function olToggleReady(){
+  if(!OL.code) return;
+  var opp=olOpponent();
+  if(!opp){ olError("朋友未加入，唔可以準備住。將房號俾朋友先啦。"); return; }
+  olError("");
+  if(OL.ready){ olSetReady(false); return; }
+  if(!state.selected){ olError("請先揀一個陣法。"); return; }
+  olSetReady(true);
+}
+
+function olLeaveRoom(fromResult){
+  if(!OL.code){ olBackToSelect(); renderMode(); return; }
+  OL.leaving=true;
+  var ref=OL.roomRef, role=OL.role;
+  var presenceRef=OL.presenceRef;
+  olDetachRoom();
+  state.battle=null; state.selected=null;
+  olBackToSelect();
+  if(ref){
+    if(role==="host"){
+      ref.remove().catch(function(){});
+    }else{
+      var upd={guest:null,guestUid:null};
+      upd["presence/guest"]=false;
+      if(fromResult){ /* keep status finished for host result screen */ }
+      else upd.status="waiting";
+      ref.update(upd).catch(function(){});
+    }
+  }
+  if(presenceRef){ try{ presenceRef.onDisconnect().cancel(); }catch(e){} }
+  olError("");
+  olStatus("已離開房間。可以重新開房或入其他房。");
+  renderMode(); renderGrid(); renderSelInfo();
+  window.scrollTo(0,0);
+}
+
+/* presence / forfeit */
+function olClearForfeit(){
+  if(OL.forfeitTimer){ clearInterval(OL.forfeitTimer); OL.forfeitTimer=null; }
+}
+function olWatchOpponentPresence(room){
+  var other=olOtherRole();
+  var present=room.presence?room.presence[other]:undefined;
+  var b=state.battle;
+  var inBattle=b&&b.online&&!b.over&&room.status==="battling";
+  if(present===false&&room[other]){
+    if(inBattle){
+      if(!OL.forfeitTimer){
+        OL.forfeitDeadline=Date.now()+20000;
+        var banner=$("disconnectBanner");
+        banner.classList.remove("hidden");
+        var update=function(){
+          var remain=Math.ceil((OL.forfeitDeadline-Date.now())/1000);
+          if(remain<=0){
+            olClearForfeit();
+            banner.classList.add("hidden");
+            if(state.battle&&state.battle.online&&!state.battle.over){
+              olWriteResult(OL.role,"disconnect");
+              endBattle(true,"對方斷線棄權");
+            }
+            return;
+          }
+          banner.textContent="對方已離線，"+remain+" 秒內未返嚟將判對方棄權，你自動獲勝。";
+        };
+        update();
+        OL.forfeitTimer=setInterval(update,250);
+      }
+    }else if(room.status==="waiting"){
+      olStatus("對方暫時離線，等待佢返嚟…");
+    }
+  }else if(present===true){
+    if(OL.forfeitTimer){
+      olClearForfeit();
+      $("disconnectBanner").classList.add("hidden");
+      if(inBattle) logMsg("對方已重新連線，戰鬥繼續。","good");
+    }
+  }
+}
+
+/* online panel rendering */
+function olSlotHTML(slotEl,player,isMe,roleLabel){
+  var nameEl=slotEl.querySelector(".ps-name");
+  var stateEl=slotEl.querySelector(".ps-state");
+  slotEl.querySelector(".ps-role").textContent=roleLabel+(isMe?"（你）":"");
+  if(!player){
+    slotEl.classList.add("empty");
+    nameEl.textContent="等待加入…";
+    stateEl.textContent="未加入";
+    stateEl.classList.remove("ready");
+    return;
+  }
+  slotEl.classList.remove("empty");
+  nameEl.textContent=player.name||"無名主將";
+  var offline=OL.room&&OL.room.presence&&OL.room.presence[isMe?OL.role:olOtherRole()]===false;
+  if(offline){
+    stateEl.textContent="離線中";
+    stateEl.classList.remove("ready");
+  }else if(player.ready){
+    stateEl.textContent="已準備 ✓（陣法保密）";
+    stateEl.classList.add("ready");
+  }else{
+    stateEl.textContent="揀陣中，未準備";
+    stateEl.classList.remove("ready");
+  }
+}
+function renderOnlinePanel(){
+  var inRoom=!!OL.code;
+  $("olLobby").classList.toggle("hidden",inRoom);
+  $("olRoom").classList.toggle("hidden",!inRoom);
+  if(!inRoom) return;
+  $("roomCodeText").textContent=OL.code;
+  var room=OL.room||{};
+  olSlotHTML($("hostSlot"),room.host,OL.role==="host","房 主");
+  olSlotHTML($("guestSlot"),room.guest,OL.role==="guest","挑 戰 者");
+  if(room.status==="waiting"){
+    if(!room.guest) olStatus("等朋友入房號加入…");
+    else if(room.host&&room.host.ready&&room.guest.ready) olStatus("雙方已準備，開戰！");
+    else if(OL.ready) olStatus("你已準備，等對方準備…");
+    else olStatus("揀好陣，撳下面「準備好，開戰！」。雙方都準備先開戰。");
+  }
+}
+
+/* mode switching */
+function renderMode(){
+  var online=OL.mode==="online";
+  $("modeSingleBtn").classList.toggle("on",!online);
+  $("modeOnlineBtn").classList.toggle("on",online);
+  $("onlinePanel").classList.toggle("hidden",!online);
+  $("diffRow").classList.toggle("hidden",online);
+  var showPick=!online||!!OL.code;
+  $("filters").classList.toggle("hidden",!showPick);
+  $("formationGrid").classList.toggle("hidden",!showPick);
+  $("pickHint").classList.toggle("hidden",!showPick);
+  $("weatherBanner").classList.toggle("hidden",online&&!OL.code);
+  if(!$("battleScreen").classList.contains("hidden")){
+    $("startBar").classList.add("hidden");
+  }else{
+    $("startBar").classList.toggle("hidden",online&&!OL.code);
+  }
+  $("pickHint").innerHTML=online
+    ? "雙方睇同一天氣，各自<b>秘密揀陣</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣。雙方都準備先倒數開戰，戰鬥中途各有<b>一次變陣</b>機會（變陣時戰鬥唔會暫停）。"
+    : "敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途你有<b>一次變陣</b>機會扭轉戰局。";
+  renderOnlinePanel();
+}
+function setMode(mode){
+  if(OL.mode===mode) return;
+  if(mode==="single"&&OL.code){
+    olError("你仲喺房入面，請先離開房間先轉返單人模式。");
+    return;
+  }
+  OL.mode=mode;
+  olError("");
+  if(mode==="online"){
+    olStatus("開房俾朋友，或者入朋友嘅房號。");
+    /* warm up connection so errors surface early */
+    olEnsureFirebase().catch(function(e){ olFail(e); });
+  }else{
+    newWeather();
+  }
+  state.selected=null;
+  renderMode(); renderGrid(); renderSelInfo();
+}
+$("modeSingleBtn").addEventListener("click",function(){ setMode("single"); });
+$("modeOnlineBtn").addEventListener("click",function(){ setMode("online"); });
+$("createRoomBtn").addEventListener("click",olCreateRoom);
+$("joinRoomBtn").addEventListener("click",olJoinRoom);
+$("joinCode").addEventListener("keydown",function(e){ if(e.key==="Enter") olJoinRoom(); });
+$("leaveRoomBtn").addEventListener("click",function(){ olLeaveRoom(false); });
+$("copyCodeBtn").addEventListener("click",function(){
+  var code=OL.code; if(!code)return;
+  var btn=this;
+  function done(){ btn.textContent="已複製房號 ✓"; setTimeout(function(){ btn.textContent="複製房號俾朋友"; },2000); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done).catch(function(){ fallback(); });
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=code; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ olStatus("複製唔到，請手動記低房號："+code); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* ================= init ================= */
+newWeather();
+renderFilters();
+renderMode();
+renderGrid();
+renderSelInfo();
+renderRecord();
+</script>
+</body>
+</html>
