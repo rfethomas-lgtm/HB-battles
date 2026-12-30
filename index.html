@@ -201,6 +201,7 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .bar-num{min-width:44px;font-variant-numeric:tabular-nums}
 .hud .enemy .bar-num{text-align:left}.hud .player .bar-num{text-align:right}
 .vuln-tag{color:var(--bad);font-weight:700;font-size:12px}
+.vuln-tag.cool{color:var(--gold-bright)}
 
 .field-wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#1a150d}
 canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
@@ -423,7 +424,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
 
     <div class="online-panel hidden" id="onlinePanel">
       <h2>連線對戰</h2>
-      <p class="op-sub">開房俾朋友入房號，或者入朋友嘅房號加入。雙方秘密揀陣配兵、同時準備先開戰，中途各有一次變陣機會（兵種不變）。</p>
+      <p class="op-sub">開房俾朋友入房號，或者入朋友嘅房號加入。雙方秘密揀陣配兵、同時準備先開戰，中途可以無限次變陣（每次冷卻 7 秒、停攻 1 秒，兵種不變）。</p>
       <div id="olLobby">
         <div class="op-row">
           <input id="nickname" type="text" maxlength="12" placeholder="你嘅暱稱（可選）" autocomplete="off">
@@ -516,7 +517,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
     </div>
 
     <div class="filters" id="filters" role="group" aria-label="按類型篩選"></div>
-    <p class="pick-hint" id="pickHint">敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途你有<b>一次變陣</b>機會扭轉戰局。</p>
+    <p class="pick-hint" id="pickHint">敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 7 秒、停攻 1 秒）。</p>
     <div class="grid" id="formationGrid"></div>
   </section>
 
@@ -530,7 +531,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
         <div class="gen-name" id="pGenName"></div>
         <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-p" id="pTroopsBar" style="width:100%"></div></div><span class="bar-num" id="pTroopsNum">1000</span></div>
         <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="pMoraleBar" style="width:100%"></div></div><span class="bar-num" id="pMoraleNum">100</span></div>
-        <div class="vuln-tag hidden" id="pVuln">變陣中 · 防禦大減</div>
+        <div class="vuln-tag hidden" id="pVuln">重整中 · 停攻</div>
       </div>
       <div class="vs"><div id="battleClock">00:00</div><div class="wx" id="battleWx">—</div></div>
       <div class="side enemy">
@@ -539,7 +540,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
         <div class="gen-name" id="eGenName"></div>
         <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-e" id="eTroopsBar" style="width:100%"></div></div><span class="bar-num" id="eTroopsNum">1000</span></div>
         <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="eMoraleBar" style="width:100%"></div></div><span class="bar-num" id="eMoraleNum">100</span></div>
-        <div class="vuln-tag hidden" id="eVuln">變陣中 · 防禦大減</div>
+        <div class="vuln-tag hidden" id="eVuln">重整中 · 停攻</div>
       </div>
     </div>
 
@@ -558,7 +559,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
     </div>
     <div class="controls">
       <button type="button" id="pauseBtn">暫停</button>
-      <button type="button" id="changeBtn">變陣（剩 1 次）</button>
+      <button type="button" id="changeBtn">變陣（無限次）</button>
       <button type="button" id="surrenderBtn">認輸</button>
     </div>
 
@@ -579,7 +580,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   <div class="modal">
     <div class="modal-head">
       <h2>變陣</h2>
-      <p id="changeHint">戰鬥已暫停。呢個係你全場<b>唯一一次</b>變陣機會——揀好新陣，部隊重整期間約 3 秒防禦大減。</p>
+      <p id="changeHint">戰鬥已暫停。變陣<b>無限次</b>——確認後全軍停攻 1 秒、冷卻 7 秒先可以再變；取消唔扣冷卻。</p>
     </div>
     <div class="modal-body"><div class="grid" id="changeGrid"></div></div>
     <div class="modal-foot">
@@ -610,7 +611,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       <h3>點玩</h3>
       <ul>
         <li>開局先抽<b>戰場天氣</b>，再從 22 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再揀一位抽蛋獲得嘅<b>將領</b>做主將（亦可唔帶）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
-        <li>開戰後兩軍自動交鋒，你負責睇準時機用<b>唯一一次變陣</b>。</li>
+        <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。</li>
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
       </ul>
       <h3>陣法相剋（+25% 傷害）</h3>
@@ -624,11 +625,13 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       <p>兵種相剋：長槍／長矛克騎兵；重騎克步兵、輕騎克遠程；刀盾／勾鑲抗箭；勾鑲克長兵器；弩手破甲；投石克密集陣但最脆弱。</p>
       <h3>天氣影響</h3>
       <ul id="helpWeather"></ul>
-      <h3>變陣</h3>
+      <h3>變陣（無限次 · 冷卻 7 秒 · 停攻 1 秒）</h3>
       <ul>
-        <li>你全場只有<b>一次</b>變陣機會。撳「變陣」會暫停戰鬥，顯示每個陣的天氣適性同對敵陣的相剋預測。變陣只換陣法，<b>前／中／後兵種配置不變</b>，士兵重新排陣。</li>
-        <li>變陣後約 3 秒重整，期間防禦大減——唔好等兵力見底先變。</li>
-        <li>敵軍陷入明顯劣勢時亦會變陣一次，戰報會宣告。</li>
+        <li>變陣<b>無限次</b>，開戰即可第一次變。每次確認變陣後<b>冷卻 7 秒</b>（真實時間），冷卻期間變陣掣停用並顯示剩餘秒數；單人模式撳「變陣」會暫停戰鬥俾你揀，<b>取消唔扣冷卻、唔停攻</b>。選單顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
+        <li>變陣確認後，全軍<b>停攻 1 秒</b>（真實時間）：近戰、遠程、投石、騎兵衝鋒同將領特技傷害全部暫停，但防守同士氣照常，<b>唔會額外受傷</b>。停攻 1 秒包含喺冷卻 7 秒之內，唔係 7+1。停攻期間該方棋子半透明，畫面顯示「重整中 · 停攻」。</li>
+        <li>變陣只換陣法，<b>前／中／後兵種同主將不變</b>，士兵重新排陣。被剋嗰陣變個剋制陣，約幾秒就賺返停攻損失；但對方冷卻好亦可以反剋，唔好亂變。</li>
+        <li>敵軍 AI 跟同一規則：被剋、天氣不利或者明顯劣勢先會評估變陣，難度愈高反應愈快、判斷愈準，戰報會記錄每次變陣。</li>
+        <li>狡詐性格、諸葛亮、貝利撒留同高智謀主將可以縮短停攻時間（見將領說明）。</li>
       </ul>
       <h3>將領、金點與抽蛋</h3>
       <div id="helpGenerals"></div>
@@ -636,7 +639,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       <ul>
         <li>撳「連線對戰」開房，將 6 位房號俾朋友；朋友入房號加入，雙方睇同一天氣秘密揀陣。</li>
         <li>雙方都撳「準備好」先倒數同步開戰，開戰先揭曉對方陣法、三軍配兵同主將。</li>
-        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，揀好確認即時同步俾對方。</li>
+        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 7 秒、停攻 1 秒。如果對方係舊版本（只識一次變陣），該場雙方會跟舊規則（每人一次、變陣後防禦大減）以保戰況一致，建議對方更新到最新版。</li>
         <li>對方斷線 20 秒未返嚟，判對方棄權。</li>
       </ul>
       <p>無必勝陣：天氣適性、相剋關係同變陣時機，三樣加埋先決定勝負。</p>
@@ -1279,14 +1282,14 @@ RARITIES.forEach(function(r){ RARITY_BY_ID[r.id]=r; });
    formType/weather/troop situational attack bonus, charge attack bonus for
    6s after contact, afterChange attack bonus after own formation change,
    counterExtra extra damage when countering, dmgToRear vs enemy rear,
-   moraleLossMul/vulnMul multipliers, moraleRegen/moraleDrain per second,
+   moraleLossMul multiplier, vulnMul = stop-attack duration multiplier, moraleRegen/moraleDrain per second,
    lowHpDef damage-taken reduction below 40% troops, mobBonus advance speed. */
 var PERSONALITIES=[
  {id:"steady",name:"沉穩",desc:"受傷 −4% · 士氣流失 −15% · 傷害 −2%",
   mods:{defAll:0.04,moraleLossMul:0.85,dmgAll:-0.02}},
  {id:"aggressive",name:"激進",desc:"傷害 +6% · 受傷 +4%",
   mods:{dmgAll:0.06,defAll:-0.04}},
- {id:"cunning",name:"狡詐",desc:"機動 +1.5 · 變陣重整時間 −45% · 傷害 +2% · 受傷 +2%",
+ {id:"cunning",name:"狡詐",desc:"機動 +1.5 · 變陣停攻時間 −45%（約 0.55 秒）· 傷害 +2% · 受傷 +2%",
   mods:{mobBonus:1.5,vulnMul:0.55,dmgAll:0.02,defAll:-0.02}},
  {id:"benevolent",name:"仁厚",desc:"士氣回復 +0.25/秒 · 士氣流失 −10% · 傷害 −4%",
   mods:{moraleRegen:0.25,moraleLossMul:0.9,dmgAll:-0.04}},
@@ -1306,7 +1309,7 @@ PERSONALITIES.forEach(function(p){ PERSONALITY_BY_ID[p.id]=p; });
    統率： all-army damage + morale steadiness. 武力： melee. 智謀： ranged + faster re-form. */
 var GENERALS=[
  ["cao-cao","曹操","中國","legend",98,72,96,"奸雄","全軍傷害 +4%，士氣流失 −10%",{dmgAll:0.04,moraleLossMul:0.9}],
- ["zhuge-liang","諸葛亮","中國","legend",95,60,100,"神機妙算","遠程傷害 +9%，變陣重整時間 −40%",{dmgRanged:0.09,vulnMul:0.6}],
+ ["zhuge-liang","諸葛亮","中國","legend",95,60,100,"神機妙算","遠程傷害 +9%，變陣停攻時間 −40%（約 0.6 秒）",{dmgRanged:0.09,vulnMul:0.6}],
  ["alexander","亞歷山大大帝","希臘","legend",97,95,88,"馬其頓衝鋒","騎兵傷害 +10%，接戰頭 6 秒全軍傷害 +6%",{dmgCav:0.10,charge:0.06}],
  ["hannibal","漢尼拔·巴卡","迦太基","legend",96,85,97,"坎尼合圍","用包圍陣時傷害 +10%，打擊敵後軍 +6%",{formType:{"包圍":0.10},dmgToRear:0.06}],
  ["caesar","尤利烏斯·凱撒","羅馬","legend",98,88,94,"高盧征服者","步兵傷害 +8%，全軍機動 +1.5",{dmgInf:0.08,mobBonus:1.5}],
@@ -1320,7 +1323,7 @@ var GENERALS=[
  ["scipio","大西庇阿","羅馬","epic",94,84,92,"扎馬決戰","剋制敵陣時額外傷害 +6%，騎兵 +5%",{counterExtra:0.06,dmgCav:0.05}],
  ["augustus","奧古斯都","羅馬","epic",95,70,93,"元首","士氣流失 −15%，受傷 −4%，傷害 +2%",{moraleLossMul:0.85,defAll:0.04,dmgAll:0.02}],
  ["leonidas","列奧尼達一世","斯巴達","epic",90,96,72,"溫泉關死守","受傷 −6%，前軍再 −5%，士氣流失 −12%",{defAll:0.06,posDef:[0.05,0,0],moraleLossMul:0.88}],
- ["belisarius","貝利撒留","拜占庭","epic",95,86,94,"最後的羅馬人","傷害 +3%，變陣重整時間 −30%，受傷 −2%",{dmgAll:0.03,vulnMul:0.7,defAll:0.02}],
+ ["belisarius","貝利撒留","拜占庭","epic",95,86,94,"最後的羅馬人","傷害 +3%，變陣停攻時間 −30%（約 0.7 秒），受傷 −2%",{dmgAll:0.03,vulnMul:0.7,defAll:0.02}],
  ["richard","獅心王理查","英格蘭","epic",89,97,76,"獅心","近戰傷害 +7%，士氣回復 +0.2/秒",{dmgMelee:0.07,moraleRegen:0.2}],
  ["lu-xun","陸遜","中國","rare",90,68,94,"夷陵火燒","晴空時傷害 +7%，遠程 +5%",{weather:{sun:0.07},dmgRanged:0.05}],
  ["zhang-liao","張遼","中國","rare",90,92,80,"威震逍遙津","接戰頭 6 秒傷害 +7%，騎兵 +5%",{charge:0.07,dmgCav:0.05}],
@@ -1487,7 +1490,19 @@ function genDefenseFactor(mods,divIndex,troopsFrac){
   if(troopsFrac<0.4) f-=mods.lowHpDef;
   return f;
 }
-function vulnSeconds(side){ return 3*(side.genMods?side.genMods.vulnMul:1); }
+/* Formation-change rules (user-specified): unlimited changes, 7s cooldown
+   and 1s stop-attack, both in REAL seconds. Battle runs at fixed 2x, so
+   in battle-time that is 14s cooldown / 2s stop-attack. UI shows real s. */
+var BATTLE_SPEED=2;
+var CHANGE_COOLDOWN_REAL=7, STOP_ATTACK_REAL=1;
+var CHANGE_COOLDOWN_BATTLE=CHANGE_COOLDOWN_REAL*BATTLE_SPEED; /* 14 */
+var STOP_ATTACK_BATTLE=STOP_ATTACK_REAL*BATTLE_SPEED;         /* 2 */
+var ONLINE_CHANGE_LEAD_BATTLE=4; /* 4000 battle-ms = 2 real s sync lead */
+function stopAttackMul(mods){ return Math.max(0.25,Math.min(1.2,mods?mods.vulnMul:1)); }
+function stopAttackSeconds(side){ return STOP_ATTACK_BATTLE*stopAttackMul(side.genMods); }
+function stopAttackRealSeconds(mods){ return STOP_ATTACK_REAL*stopAttackMul(mods); }
+function legacyVulnSeconds(side){ return 3*(side.genMods?side.genMods.vulnMul:1); }
+function fmtRealSec(x){ return (Math.round(x*100)/100).toString(); }
 
 /* ---------- gacha ---------- */
 function rollGeneral(){
@@ -1574,6 +1589,7 @@ function generalPreviewText(gen){
   if(mods.moraleRegen>0) parts.push("士氣回復 +"+mods.moraleRegen.toFixed(2)+"/秒");
   if(mods.moraleDrain>0) parts.push("敵軍士氣流失 +"+mods.moraleDrain.toFixed(2)+"/秒");
   if(mods.mobBonus) parts.push("機動 "+(mods.mobBonus>0?"+":"")+mods.mobBonus);
+  if(Math.abs(stopAttackMul(mods)-1)>0.01) parts.push("變陣停攻約 "+fmtRealSec(stopAttackRealSeconds(mods))+" 秒");
   var conditional=(mods.charge||mods.afterChange||mods.lowHpDef||mods.dmgToRear||mods.counterExtra)
     ?"（另有條件式加成，見特技／性格）":"";
   return "主將總加成預覽"+(state.selected?"（按現選陣法、配兵、天氣）":"（揀陣後按陣法配兵再計）")
@@ -1813,7 +1829,7 @@ $("helpGenerals").innerHTML=
   +RARITIES.map(function(r){ return r.name+" "+Math.round(r.rate*100)+"%"; }).join("、")
   +"。稀有度愈高三圍總量愈高。</li>"
   +"<li>每次抽出隨機配一個<b>性格</b>，同一將領唔同性格係唔同收藏品、獨立升階；抽到完全相同將領＋性格會<b>升星</b>（最高 "+MAX_STARS+" 星，每星傷害 +0.8%、受傷 −0.5%），滿星重複返還 1 金點。</li>"
-  +"<li>開戰前喺圖鑑揀一位做<b>主將</b>（亦可唔帶）。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣重整速度；再加專屬特技同性格效果，總加成約 ±5–12%，主將面板有預覽。</li>"
+  +"<li>開戰前喺圖鑑揀一位做<b>主將</b>（亦可唔帶）。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技同性格效果，總加成約 ±5–12%，主將面板有預覽。</li>"
   +"<li>單人敵方會按難度帶將領（簡單多數唔帶，困難帶強將高星）；連線雙方主將保密，開戰先揭曉。</li>"
   +"<li>金點同收藏會自動保存喺呢個瀏覽器；換機前喺圖鑑<b>匯出存檔碼</b>備份。</li>"
   +"</ul><p>八種性格：</p><ul>"
@@ -1832,7 +1848,8 @@ function makeSide(form,isPlayer,troopsInput,general){
   });
   return {
     form:form, isPlayer:isPlayer, troops:MAX_TROOPS, morale:100,
-    vulnUntil:0, units:[], changed:false, startForm:form,
+    vulnUntil:0, stopAttackUntil:0, cooldownUntil:0, changeCount:0,
+    units:[], changed:false, startForm:form,
     troopsConfig:troops, divisions:divisions,
     general:general||null, genMods:general?buildGenMods(general):EMPTY_MODS,
     lowHpLogged:false
@@ -1887,17 +1904,38 @@ function enemyPickInitial(){
   var pool=scored.slice(0,state.difficulty==="hard"?5:11);
   return pick(pool).f;
 }
+function formationScore(f,foeForm){
+  return (counterFactor(f,foeForm)-1)*160+weatherMod(f,state.weather)*100+f.atk+f.def+f.mob;
+}
 function enemyPickChange(b){
   var playerForm=b.player.form;
-  if(state.difficulty==="easy"){
-    var opts=FORMATIONS.filter(function(f){return f!==b.enemy.form;});
-    return pick(opts);
-  }
   var scored=FORMATIONS.filter(function(f){return f!==b.enemy.form;}).map(function(f){
-    var cf=counterFactor(f,playerForm);
-    return {f:f,score:(cf-1)*160+weatherMod(f,state.weather)*100+f.atk+f.def+f.mob+rand(0,state.difficulty==="hard"?4:12)};
+    return {f:f,score:formationScore(f,playerForm)
+      +rand(0,state.difficulty==="hard"?4:(state.difficulty==="easy"?26:12))};
   }).sort(function(a,b2){return b2.score-a.score;});
+  if(state.difficulty==="easy") return pick(scored.slice(0,8)).f;
   return scored[0].f;
+}
+/* AI only changes when the best alternative is clearly better than the
+   current formation (countered / bad weather / losing); difficulty sets
+   reaction speed (check interval) and judgement (gain threshold). */
+function aiMaybeChange(b){
+  if(b.online||b.over) return;
+  var interval=state.difficulty==="hard"?5:(state.difficulty==="easy"?12:8);
+  if(b.time<b.aiNextCheckAt) return;
+  b.aiNextCheckAt=b.time+interval;
+  if(b.time<b.enemy.cooldownUntil||b.enemy.troops<=80) return;
+  var cur=formationScore(b.enemy.form,b.player.form);
+  var best=-Infinity;
+  FORMATIONS.forEach(function(f){
+    if(f!==b.enemy.form) best=Math.max(best,formationScore(f,b.player.form));
+  });
+  var threshold=state.difficulty==="hard"?24:(state.difficulty==="easy"?60:38);
+  var desperate=b.enemy.morale<38||b.enemy.troops<b.player.troops*0.62;
+  if(desperate) threshold*=0.55;
+  if(best-cur>threshold){
+    applyFormationChange(b.enemy,enemyPickChange(b),b.time,b.time+CHANGE_COOLDOWN_BATTLE);
+  }
 }
 
 function enemyPickTroops(form){
@@ -1948,14 +1986,16 @@ function startBattle(opts){
   var b={
     player:makeSide(playerForm,true,playerTroops,playerGeneral),
     enemy:makeSide(enemyForm,false,enemyTroops,enemyGeneral),
-    time:0, speed:2, paused:false, over:false,
-    playerChanged:false, enemyChanged:false,
+    time:0, speed:BATTLE_SPEED, paused:false, over:false,
+    legacyChange:!!opts.legacyChange,
+    playerChangeSeq:0, remoteSeqSeen:0, remoteLastChangeAtMs:-Infinity,
+    aiNextCheckAt:(state.difficulty==="hard"?9:(state.difficulty==="easy"?20:14)),
     nextEventAt:10, lastFlavor:"", lastThunder:0, advance:0, flash:0, volleyDone:false,
     surrenderArmed:false, goldAwarded:false,
     online:online, role:opts.role||null,
     playerName:opts.playerName||"我軍", enemyName:opts.enemyName||"敵軍",
     enemyMult:online?1:DIFFS[state.difficulty].mult,
-    rng:mulberry32(seed), pendingChanges:[], remoteChangeSeen:false
+    rng:mulberry32(seed), pendingChanges:[]
   };
   /* canonical sides: RNG must be consumed in host-then-guest order on BOTH
      clients, otherwise the two simulations diverge (each client sees itself
@@ -1978,7 +2018,7 @@ function startBattle(opts){
   var againBtn=$("againBtn"); againBtn.disabled=false; againBtn.textContent="再戰一場";
   $("disconnectBanner").classList.add("hidden");
   $("fieldFlag").textContent=state.weather.name+"之下，兩軍列陣";
-  var cb=$("changeBtn"); cb.disabled=false; cb.textContent="變陣（剩 1 次）";
+  updateChangeBtn(b);
   $("pauseBtn").textContent="暫停"; $("pauseBtn").classList.remove("on");
   var sb=$("surrenderBtn"); sb.textContent="認輸"; sb.classList.remove("confirm");
   resizeCanvas();
@@ -1990,6 +2030,8 @@ function startBattle(opts){
   logMsg("主將揭曉：我軍"+(playerGeneral?("<b>"+generalLabel(playerGeneral)+"</b>「"+playerGeneral.def.skill+"」— "+playerGeneral.def.skillDesc):"無主將")
     +"；"+(online?esc(b.enemyName):"敵軍")+(enemyGeneral?("<b>"+generalLabel(enemyGeneral)+"</b>「"+enemyGeneral.def.skill+"」— "+enemyGeneral.def.skillDesc):"無主將")+"。","gold");
   if(opts.generalsDisabledNote) logMsg(opts.generalsDisabledNote,"bad");
+  if(b.legacyChange) logMsg("對方版本較舊（只識一次變陣），今場雙方跟<b>舊規則</b>：每人一次變陣，變陣後防禦大減。請對方更新到最新版，先用到無限變陣。","bad");
+  else logMsg("變陣規則：<b>無限次</b>，每次確認後冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒（防守照常）。");
   var cf=counterFactor(playerForm,enemyForm);
   if(cf>1) logMsg(playerForm.name+"正剋"+enemyForm.name+"，我軍傷害 +25%！","good");
   else if(cf<1) logMsg(enemyForm.name+"剋制"+playerForm.name+"，我軍傷害 −20%——諗定變陣時機。","bad");
@@ -2060,9 +2102,10 @@ function targetSplit(attDiv,defSide){
    always called host-then-guest so both online clients stay identical */
 function divisionDamage(att,def,b){
   var out=[0,0,0];
+  var stopped=!b.legacyChange&&b.time<att.stopAttackUntil;
   att.divisions.forEach(function(div){
-    var jitter=rand(0.92,1.08);
-    if(div.troops<=0) return;
+    var jitter=rand(0.92,1.08); /* always consume RNG: online determinism */
+    if(stopped||div.troops<=0) return;
     var troop=div.troop;
     var frac=div.troops/div.max;
     var aliveScale=0.3+0.7*Math.sqrt(frac);
@@ -2089,7 +2132,7 @@ function divisionDamage(att,def,b){
       var since=b.time-b.contactAt;
       if(since<6) power*=1.3; else if(since<12) power*=1.15;
     }
-    if(b.time<def.vulnUntil) power*=1.45;
+    if(b.legacyChange&&b.time<def.vulnUntil) power*=1.45; /* legacy rules only */
     power*=clampGen(genAttackFactor(att.genMods,att.form,troop,div.index,{battle:b,side:att,defForm:def.form}),0.87,1.18);
     var split=targetSplit(div,def);
     split.forEach(function(share,i){
@@ -2158,32 +2201,70 @@ var WX_FLAVOR={
  storm:"雷聲炸響，兩軍士卒皆是一驚。"
 };
 
-function applyPendingChanges(b){
-  for(var i=b.pendingChanges.length-1;i>=0;i--){
-    var pc=b.pendingChanges[i];
-    if(b.time*1000>=pc.atMs){
-      b.pendingChanges.splice(i,1);
-      applyFormationChange(pc.side,pc.form);
-    }
-  }
+function pendingChangeCount(b,side){
+  return b.pendingChanges.filter(function(pc){return pc.side===side;}).length;
 }
-function applyFormationChange(side,form){
+function applyPendingChanges(b){
+  var due=[];
+  for(var i=b.pendingChanges.length-1;i>=0;i--){
+    if(b.time*1000>=b.pendingChanges[i].atMs) due.push(b.pendingChanges.splice(i,1)[0]);
+  }
+  /* deterministic order: by scheduled time, host side first on a tie */
+  due.sort(function(x,y){
+    if(x.atMs!==y.atMs) return x.atMs-y.atMs;
+    return (x.side===b.hostSide?0:1)-(y.side===b.hostSide?0:1);
+  });
+  due.forEach(function(pc){
+    applyFormationChange(pc.side,pc.form,pc.atMs/1000,pc.cooldownUntil);
+  });
+}
+/* effectTime/cooldownUntil are battle-time seconds. Cooldown runs from the
+   moment of confirmation (online: effect minus the sync lead); the 1s
+   stop-attack runs from when the new formation takes effect. */
+function applyFormationChange(side,form,effectTime,cooldownUntil){
   var b=state.battle; if(!b)return;
+  if(effectTime==null) effectTime=b.time;
   var old=side.form;
-  side.form=form; side.changed=true; side.vulnUntil=b.time+vulnSeconds(side);
+  side.form=form; side.changed=true; side.changeCount++;
+  if(b.legacyChange){
+    side.vulnUntil=effectTime+legacyVulnSeconds(side);
+  }else{
+    side.stopAttackUntil=effectTime+stopAttackSeconds(side);
+    side.cooldownUntil=Math.max(side.cooldownUntil||0,
+      cooldownUntil!=null?cooldownUntil:effectTime+CHANGE_COOLDOWN_BATTLE);
+  }
   retarget(side,canvasW,canvasH,b.advance);
   var cf=counterFactor(form,(side.isPlayer?b.enemy:b.player).form);
+  var stopReal=fmtRealSec(stopAttackRealSeconds(side.genMods));
   if(side.isPlayer){
-    var cb=$("changeBtn"); cb.disabled=true; cb.textContent="變陣機會已用";
-    logMsg("我軍變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣），三軍兵種不變重新排陣"+(cf>1?"，正剋對方陣法！":cf<1?"，惟仍被對方所剋。":"。")+"重整 3 秒，防禦大減！","gold");
+    logMsg("我軍第 "+side.changeCount+" 次變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣），三軍兵種同主將不變重新排陣"+(cf>1?"，正剋對方陣法！":cf<1?"，惟仍被對方所剋。":"。")
+      +(b.legacyChange?"重整期間防禦大減！":"全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+CHANGE_COOLDOWN_REAL+" 秒。"),"gold");
     $("fieldFlag").textContent="我軍變陣："+form.name;
   }else{
-    logMsg((b.online?esc(b.enemyName)+" 變陣":"敵軍變陣")+"！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣），重整期間防禦大減——趁而家猛攻！","gold");
+    logMsg((b.online?esc(b.enemyName):"敵軍")+"第 "+side.changeCount+" 次變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣）"
+      +(b.legacyChange?"，重整期間防禦大減——趁而家猛攻！":"，全軍停攻 "+stopReal+" 秒——趁而家猛攻！"),"gold");
     $("fieldFlag").textContent=(b.online?"對方":"敵軍")+"變陣："+form.name;
   }
-  if(side.general&&side.genMods.afterChange>0)
+  if(side.changeCount===1&&side.general&&side.genMods.afterChange>0)
     logMsg((side.isPlayer?"我軍":"敵軍")+"主將"+side.general.def.name+"「"+side.general.def.skill+"」後發制人，變陣後傷害提升！",side.isPlayer?"good":"bad");
   updateHUD();
+}
+/* change button: cooldown countdown in real seconds */
+function updateChangeBtn(b){
+  var cb=$("changeBtn"); if(!cb||!b) return;
+  var text,disabled;
+  if(b.over){ text="變陣"; disabled=true; }
+  else if(b.legacyChange){
+    var used=b.player.changeCount+pendingChangeCount(b,b.player);
+    if(used>=1){ text=pendingChangeCount(b,b.player)?"變陣指令已發出…":"變陣機會已用"; disabled=true; }
+    else{ text="變陣（剩 1 次）"; disabled=false; }
+  }else{
+    var remain=(b.player.cooldownUntil-b.time)/BATTLE_SPEED;
+    if(remain>0.05){ text="變陣冷卻 "+Math.ceil(remain)+" 秒"; disabled=true; }
+    else{ text="變陣（無限次）"; disabled=false; }
+  }
+  if(cb.textContent!==text) cb.textContent=text;
+  if(cb.disabled!==disabled) cb.disabled=disabled;
 }
 function battleTick(dt){
   var b=state.battle; if(!b||b.over)return;
@@ -2251,7 +2332,7 @@ function battleTick(dt){
     if(counterFactor(foe.form,side.form)>1) loss+=0.25;
     if(side.divisions.some(function(d){return d.troop.id==="lightInf"&&d.troops>d.max*0.3;})) loss*=0.82;
     loss*=side.genMods.moraleLossMul;
-    loss+=foe.genMods.moraleDrain;
+    if(b.legacyChange||b.time>=foe.stopAttackUntil) loss+=foe.genMods.moraleDrain;
     side.morale=Math.max(0,Math.min(100,side.morale-loss*dt+(taken<6?0.35*dt:0)+side.genMods.moraleRegen*dt));
   });
 
@@ -2284,21 +2365,8 @@ function battleTick(dt){
     if(b.enemy.morale<32&&b.enemy.morale>5) logMsg("敵軍士氣搖搖欲墜，加把勁！","good");
   }
 
-  /* enemy AI change (single player only) */
-  if(!b.online && !b.enemyChanged && b.time>14){
-    var threshold = state.difficulty==="hard"?0.68:(state.difficulty==="normal"?0.56:0.42);
-    var losing = b.enemy.troops < b.player.troops*threshold || b.enemy.morale<38;
-    if(losing && b.enemy.troops>120){
-      b.enemyChanged=true; b.enemy.changed=true;
-      var nf=enemyPickChange(b);
-      logMsg("敵軍變陣！由"+b.enemy.form.name+"轉為<b>"+nf.name+"</b>（"+nf.type+"陣），重整期間防禦大減——趁而家猛攻！","gold");
-      b.enemy.form=nf; b.enemy.vulnUntil=b.time+vulnSeconds(b.enemy);
-      retarget(b.enemy,canvasW,canvasH,b.advance);
-      $("fieldFlag").textContent="敵軍變陣："+nf.name;
-      if(b.enemy.general&&b.enemy.genMods.afterChange>0)
-        logMsg("敵軍主將"+b.enemy.general.def.name+"「"+b.enemy.general.def.skill+"」後發制人，變陣後傷害提升！","bad");
-    }
-  }
+  /* enemy AI formation change (single player; same cooldown/stop rules) */
+  aiMaybeChange(b);
 
   updateHUD();
 
@@ -2340,8 +2408,20 @@ function updateHUD(){
       row.classList.toggle("dead",d.troops<=0);
     });
   });
-  $("pVuln").classList.toggle("hidden",!(b.time<b.player.vulnUntil));
-  $("eVuln").classList.toggle("hidden",!(b.time<b.enemy.vulnUntil));
+  [["pVuln",b.player],["eVuln",b.enemy]].forEach(function(t){
+    var el=$(t[0]), side=t[1], text="", cool=false;
+    if(b.legacyChange){
+      if(b.time<side.vulnUntil) text="變陣中 · 防禦大減";
+    }else if(b.time<side.stopAttackUntil){
+      text="重整中 · 停攻";
+    }else if(b.time<side.cooldownUntil){
+      text="變陣冷卻 "+Math.ceil((side.cooldownUntil-b.time)/BATTLE_SPEED)+" 秒"; cool=true;
+    }
+    if(el.textContent!==text) el.textContent=text;
+    el.classList.toggle("hidden",!text);
+    el.classList.toggle("cool",cool);
+  });
+  updateChangeBtn(b);
   $("battleClock").textContent=fmtTime(b.time);
 }
 
@@ -2360,8 +2440,8 @@ function endBattle(won,reason){
   logMsg(won?"敵軍潰敗，我軍大捷！":"我軍敗退，鳴金收兵。",won?"good":"bad");
   $("fieldFlag").textContent=won?"大捷":"敗退";
   var turn=[];
-  if(b.player.changed) turn.push("我軍中途變為"+b.player.form.name);
-  if(b.enemy.changed) turn.push((b.online?"對方":"敵軍")+"中途變為"+b.enemy.form.name);
+  if(b.player.changeCount) turn.push("我軍變陣 "+b.player.changeCount+" 次（最後為"+b.player.form.name+"）");
+  if(b.enemy.changeCount) turn.push((b.online?"對方":"敵軍")+"變陣 "+b.enemy.changeCount+" 次（最後為"+b.enemy.form.name+"）");
   if(!turn.length) turn.push("雙方皆未變陣，硬碰硬分勝負");
   if(b.online) olOnBattleEnd(won,reason);
   $("resultVerdict").textContent=won?"大 捷":"敗 北";
@@ -2377,6 +2457,7 @@ function endBattle(won,reason){
     +row((b.online?"對方":"敵軍")+"主將",b.enemy.general?generalLabel(b.enemy.general):"無主將")
     +row("三軍餘部","我 前"+Math.ceil(Math.max(0,b.player.divisions[0].troops))+"/中"+Math.ceil(Math.max(0,b.player.divisions[1].troops))+"/後"+Math.ceil(Math.max(0,b.player.divisions[2].troops))
       +" · 敵 前"+Math.ceil(Math.max(0,b.enemy.divisions[0].troops))+"/中"+Math.ceil(Math.max(0,b.enemy.divisions[1].troops))+"/後"+Math.ceil(Math.max(0,b.enemy.divisions[2].troops)))
+    +row("變陣次數","我軍 "+b.player.changeCount+" 次 · "+(b.online?"對方":"敵軍")+" "+b.enemy.changeCount+" 次")
     +row("關鍵轉折",turn.join("；"))
     +row("剩餘兵力","我軍 "+Math.ceil(b.player.troops)+" · 敵軍 "+Math.ceil(b.enemy.troops))
     +(won?row("勝利獎勵","+1 金點（現有 "+SAVE.gold+" 點）"):"")
@@ -2422,13 +2503,21 @@ $("surrenderBtn").addEventListener("click",function(){
 
 /* change formation */
 var wasPausedBeforeChange=false;
+function canPlayerChange(b){
+  if(!b||b.over) return false;
+  if(b.legacyChange) return b.player.changeCount+pendingChangeCount(b,b.player)<1;
+  return b.time>=b.player.cooldownUntil;
+}
 $("changeBtn").addEventListener("click",function(){
-  var b=state.battle; if(!b||b.over||b.playerChanged)return;
+  var b=state.battle; if(!canPlayerChange(b))return;
   wasPausedBeforeChange=b.paused;
   if(!b.online) b.paused=true;
-  $("changeHint").innerHTML=(b.online
-    ? "<b>變陣期間戰鬥繼續進行，唔會暫停！</b>對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。揀好即刻確認，指令約 2 秒後生效並同步俾對方——變陣後約 3 秒防禦大減。"
-    : "戰鬥已暫停。敵軍現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。呢個係你全場<b>唯一一次</b>變陣機會——變陣後約 3 秒防禦大減。");
+  var stopReal=fmtRealSec(stopAttackRealSeconds(b.player.genMods));
+  $("changeHint").innerHTML=(b.legacyChange
+    ? "<b>舊規則（對方版本較舊）：</b>全場只可以變陣<b>一次</b>，變陣後重整期間防禦大減。對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。"+(b.online?"<b>變陣期間戰鬥繼續進行，唔會暫停！</b>確認後指令約 2 秒後生效並同步俾對方。":"")
+    : b.online
+    ? "<b>變陣期間戰鬥繼續進行，唔會暫停！</b>對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認一刻起計冷卻 "+CHANGE_COOLDOWN_REAL+" 秒，指令約 2 秒後生效並同步俾對方，生效後全軍停攻 "+stopReal+" 秒（防守照常）。取消唔扣冷卻。"
+    : "戰鬥已暫停。敵軍現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認後全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+CHANGE_COOLDOWN_REAL+" 秒先可以再變；取消唔扣冷卻、唔停攻。");
   $("changeCancel").textContent=b.online?"取消，唔變住":"取消，繼續戰鬥";
   var grid=$("changeGrid"); grid.innerHTML="";
   FORMATIONS.forEach(function(f){
@@ -2453,23 +2542,25 @@ function syncPauseBtn(){
   $("pauseBtn").classList.toggle("on",b.paused);
 }
 function doPlayerChange(f){
-  var b=state.battle; if(!b||b.playerChanged)return;
-  b.playerChanged=true;
+  var b=state.battle; if(!canPlayerChange(b))return;
   $("changeModal").classList.add("hidden");
-  var cb=$("changeBtn"); cb.disabled=true;
   if(b.online){
     /* schedule ahead (4000 battle-ms = 2s real time at fixed 2x) so the
-       command reaches the opponent before it takes effect on either client */
-    var atMs=Math.round(b.time*1000)+4000;
-    b.pendingChanges.push({side:b.player,form:f,atMs:atMs});
-    cb.textContent="變陣指令已發出…";
-    logMsg("變陣指令已發出：即將轉為<b>"+f.name+"</b>，同步俾對方中…","gold");
-    olSendChange(f,atMs);
+       command reaches the opponent before it takes effect on either client.
+       Cooldown starts at confirmation: cooldownUntil = confirm + 14 battle-s,
+       which the opponent derives identically from atMs. */
+    var atMs=Math.round(b.time*1000)+ONLINE_CHANGE_LEAD_BATTLE*1000;
+    var cooldownUntil=atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+CHANGE_COOLDOWN_BATTLE;
+    if(!b.legacyChange) b.player.cooldownUntil=cooldownUntil;
+    b.pendingChanges.push({side:b.player,form:f,atMs:atMs,cooldownUntil:cooldownUntil});
+    var seq=++b.playerChangeSeq;
+    logMsg("變陣指令已發出：即將轉為<b>"+f.name+"</b>，同步俾對方中…"+(b.legacyChange?"":"冷卻 "+CHANGE_COOLDOWN_REAL+" 秒由而家起計。"),"gold");
+    olSendChange(f,atMs,seq);
+    updateChangeBtn(b);
     return;
   }
-  cb.textContent="變陣機會已用";
   b.paused=false; syncPauseBtn();
-  applyFormationChange(b.player,f);
+  applyFormationChange(b.player,f,b.time,b.time+CHANGE_COOLDOWN_BATTLE);
 }
 
 /* ================= canvas ================= */
@@ -2527,13 +2618,28 @@ function drawField(now){
   drawSide(b.enemy,now);
   drawSide(b.player,now);
 
-  /* vulnerable rings */
+  /* stop-attack (re-forming) rings + label; legacy mode: defence-down */
   [[b.player,"#3fb6c9"],[b.enemy,"#d64541"]].forEach(function(t){
-    if(b.time<t[0].vulnUntil){
+    var side=t[0];
+    var stopped=b.legacyChange?(b.time<side.vulnUntil):(b.time<side.stopAttackUntil);
+    if(stopped){
+      var cy2=side.isPlayer?H*0.72:H*0.28;
       ctx.strokeStyle="rgba(232,201,90,0.75)"; ctx.lineWidth=2; ctx.setLineDash([8,6]);
       ctx.beginPath();
-      ctx.ellipse(W/2, t[0].isPlayer?H*0.72:H*0.28, Math.min(W*0.42,270), H*0.2, 0,0,Math.PI*2);
+      ctx.ellipse(W/2, cy2, Math.min(W*0.42,270), H*0.2, 0,0,Math.PI*2);
       ctx.stroke(); ctx.setLineDash([]);
+      var label=b.legacyChange?"變陣中 · 防禦大減":"重整中 · 停攻";
+      ctx.font="700 13px 'Noto Sans TC',sans-serif";
+      var tw=ctx.measureText(label).width;
+      ctx.fillStyle="rgba(0,0,0,0.55)";
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(W/2-tw/2-9,cy2-12,tw+18,24,12);
+      else ctx.rect(W/2-tw/2-9,cy2-12,tw+18,24);
+      ctx.fill();
+      ctx.strokeStyle="rgba(232,201,90,0.8)"; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle="#e8c95a"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(label,W/2,cy2+1);
+      ctx.textAlign="left"; ctx.textBaseline="alphabetic";
     }
   });
 
@@ -2553,6 +2659,8 @@ function drawFlag(x,y,color,ch){
   ctx.fillText(ch,x+5,y+13);
 }
 function drawSide(side,now){
+  var b=state.battle;
+  var stopped=b&&!b.legacyChange&&b.time<side.stopAttackUntil;
   var shades=side.isPlayer?["#57d7ea","#3fb6c9","#7f9fe8"]:["#f06a5e","#d64541","#b45a8a"];
   var dark=side.isPlayer?"#17525e":"#7c211d";
   side.units.forEach(function(u,i){
@@ -2568,7 +2676,7 @@ function drawSide(side,now){
     var x=u.x+jx,y=u.y+jy;
     var troop=div.troop;
     var dir=side.isPlayer?-1:1; /* toward enemy */
-    ctx.globalAlpha=u.alpha;
+    ctx.globalAlpha=u.alpha*(stopped?0.45:1);
     /* weapon line: polearms longest, ranged shortest */
     var wlen=isPole(troop)?15:(isRanged(troop)?6:11);
     ctx.strokeStyle="rgba(236,224,196,0.55)"; ctx.lineWidth=1.2;
@@ -2691,7 +2799,7 @@ var OL = {
   mode:"single", db:null, uid:null, authPromise:null,
   code:null, role:null, roomRef:null, room:null, ready:false,
   leaving:false, starting:false, startedKey:null, resultWritten:false,
-  serverOffset:0, presenceRef:null, connectedWatched:false, queuedRemoteChange:null,
+  serverOffset:0, presenceRef:null, connectedWatched:false, hasQueuedRemoteChange:false,
   forfeitTimer:null, forfeitDeadline:0, countdownTimer:null, name:""
 };
 
@@ -2823,7 +2931,7 @@ function olCreateRoom(){
         hostUid:OL.uid, guestUid:null,
         weather:olRandomWeatherId(), seed:olRandomSeed(),
         status:"waiting", startAt:null, result:null,
-        host:{name:olNickname(),formation:null,troops:null,ready:false,change:null,general:null},
+        host:{name:olNickname(),formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:2},
         guest:null,
         presence:{host:true,guest:false}
       };
@@ -2872,7 +2980,7 @@ function olJoinRoom(){
         if(cur.status!=="waiting") return; /* abort */
         if(cur.guest&&cur.guestUid!==OL.uid) return; /* abort: full */
         cur.guestUid=OL.uid;
-        cur.guest={name:name,formation:null,troops:null,ready:false,change:null,general:null};
+        cur.guest={name:name,formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:2};
         if(!cur.presence) cur.presence={};
         cur.presence.guest=true;
         return cur;
@@ -2891,7 +2999,7 @@ function olJoinRoom(){
 
 function olAttachRoom(code,role){
   OL.code=code; OL.role=role; OL.leaving=false;
-  OL.startedKey=null; OL.resultWritten=false; OL.ready=false; OL.queuedRemoteChange=null;
+  OL.startedKey=null; OL.resultWritten=false; OL.ready=false; OL.hasQueuedRemoteChange=false;
   state.selected=null; state.troopsCustom=false;
   state.selectedTroops={front:"shield",mid:"halberd",rear:"bow"};
   OL.roomRef=OL.db.ref("rooms/"+code);
@@ -2907,7 +3015,7 @@ function olDetachRoom(){
   if(OL.roomRef) OL.roomRef.off();
   if(OL.presenceRef){ try{ OL.presenceRef.onDisconnect().cancel(); }catch(e){} }
   OL.code=null; OL.role=null; OL.roomRef=null; OL.room=null;
-  OL.presenceRef=null; OL.ready=false; OL.startedKey=null; OL.queuedRemoteChange=null;
+  OL.presenceRef=null; OL.ready=false; OL.startedKey=null; OL.hasQueuedRemoteChange=false;
   OL.resultWritten=false; OL.starting=false;
   olClearForfeit();
 }
@@ -2975,7 +3083,7 @@ function olOnRoom(snap){
 
   /* rematch reset: back to picking in same room */
   if(room.status==="waiting"&&OL.startedKey){
-    OL.startedKey=null; OL.resultWritten=false; OL.starting=false; OL.queuedRemoteChange=null;
+    OL.startedKey=null; OL.resultWritten=false; OL.starting=false; OL.hasQueuedRemoteChange=false;
     state.battle=null; state.selected=null; state.troopsCustom=false;
     state.selectedTroops={front:"shield",mid:"halberd",rear:"bow"};
     $("resultModal").classList.add("hidden");
@@ -3028,6 +3136,10 @@ function olStartOnlineBattle(room){
      simulations still match. Old rooms without troops/general fall back
      to recommended deployment / no general. */
   var oppOldVersion=(opp.general===undefined);
+  /* Opponents without v:2 only understand one formation change with the old
+     defence-down penalty, and their damage model differs. Run the whole
+     battle under legacy change rules so both simulations stay identical. */
+  var oppLegacyChange=!(opp.v>=2);
   var playerGeneral=oppOldVersion?null:resolveGeneral(me.general);
   var enemyGeneral=oppOldVersion?null:resolveGeneral(opp.general);
   startBattle({
@@ -3035,6 +3147,7 @@ function olStartOnlineBattle(room){
     playerGeneral:playerGeneral, enemyGeneral:enemyGeneral,
     generalsDisabledNote:(oppOldVersion&&equippedGeneral())
       ?"對方版本較舊，未支援將領系統，今場雙方都不帶主將。請對方更新到最新版。":null,
+    legacyChange:oppLegacyChange,
     weather:weatherById(room.weather), seed:room.seed,
     playerForm:formationById(me.formation),
     enemyForm:formationById(opp.formation),
@@ -3043,7 +3156,7 @@ function olStartOnlineBattle(room){
     enemyTroops:normalizeTroops(opp.troops,formationById(opp.formation)),
     playerName:String(me.name||"我軍").slice(0,24), enemyName:String(opp.name||"對手").slice(0,24)
   });
-  if(OL.queuedRemoteChange) olMaybeQueueRemoteChange(room);
+  if(OL.room) olMaybeQueueRemoteChange(OL.room);
   /* opponent may have surrendered during our countdown */
   if(OL.room&&OL.room.status==="finished"&&OL.room.result&&state.battle&&!state.battle.over){
     var won=OL.room.result.winner===OL.role;
@@ -3052,31 +3165,63 @@ function olStartOnlineBattle(room){
   window.scrollTo(0,0);
 }
 
+/* Remote formation-change events. New protocol stores every event under
+   changes/<seq> so none is lost if snapshots coalesce; the legacy single
+   `change` field is still written so an old-version opponent can read it. */
+function olRemoteChangeEvents(opp){
+  var events=[];
+  if(opp.changes&&typeof opp.changes==="object"){
+    Object.keys(opp.changes).forEach(function(k){
+      var e=opp.changes[k];
+      if(e&&typeof e==="object")
+        events.push({seq:parseInt(k,10),formation:e.formation,atBattleMs:e.atBattleMs});
+    });
+  }
+  if(!events.length&&opp.change&&typeof opp.change==="object")
+    events.push({seq:(typeof opp.change.seq==="number"?opp.change.seq:1),
+                 formation:opp.change.formation,atBattleMs:opp.change.atBattleMs});
+  events.sort(function(x,y){return x.seq-y.seq;});
+  return events;
+}
 function olMaybeQueueRemoteChange(room){
   var opp=room[olOtherRole()];
-  if(!opp||!opp.change||!formationById(opp.change.formation)) return;
+  if(!opp) return;
+  var events=olRemoteChangeEvents(opp);
+  if(!events.length) return;
   var b=state.battle;
   if(!b||!b.online){
-    /* arrived during countdown (opponent's clock started first):
-       hold it and apply when our battle starts, or it would be lost */
-    OL.queuedRemoteChange=opp.change;
+    /* arrived during countdown (opponent's clock started first): events
+       persist in the room, so just flag and process at battle start */
+    OL.hasQueuedRemoteChange=true;
     return;
   }
-  if(b.over||b.remoteChangeSeen) return;
-  b.remoteChangeSeen=true;
-  b.enemyChanged=true;
-  OL.queuedRemoteChange=null;
-  b.pendingChanges.push({
-    side:b.enemy,
-    form:formationById(opp.change.formation),
-    atMs:opp.change.atBattleMs||0
+  if(b.over) return;
+  OL.hasQueuedRemoteChange=false;
+  events.forEach(function(e){
+    if(!isFinite(e.seq)||e.seq<=b.remoteSeqSeen||e.seq>500) return;
+    b.remoteSeqSeen=e.seq; /* consume even if invalid: never reprocess */
+    var form=formationById(e.formation);
+    var atMs=(typeof e.atBattleMs==="number"&&isFinite(e.atBattleMs))?e.atBattleMs:-1;
+    if(!form||atMs<0||atMs>b.time*1000+120000) return;
+    if(b.legacyChange){
+      if(b.enemy.changeCount+pendingChangeCount(b,b.enemy)>=1) return;
+    }else{
+      /* reject events that break the 7s real-time cooldown (anti-spam) */
+      if(atMs<b.remoteLastChangeAtMs+CHANGE_COOLDOWN_BATTLE*1000-500) return;
+    }
+    b.remoteLastChangeAtMs=atMs;
+    b.pendingChanges.push({
+      side:b.enemy, form:form, atMs:atMs,
+      cooldownUntil:atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+CHANGE_COOLDOWN_BATTLE
+    });
   });
 }
 
-function olSendChange(form,atMs){
+function olSendChange(form,atMs,seq){
   if(!OL.roomRef||!OL.role) return;
   var upd={};
-  upd[OL.role+"/change"]={formation:form.id,atBattleMs:atMs};
+  upd[OL.role+"/change"]={formation:form.id,atBattleMs:atMs,seq:seq};
+  upd[OL.role+"/changes/"+seq]={formation:form.id,atBattleMs:atMs};
   OL.roomRef.update(upd).catch(function(e){
     logMsg("變陣同步失敗，請檢查網絡。","bad");
     olFail(e);
@@ -3116,10 +3261,10 @@ function olRematch(){
   var upd={
     weather:olRandomWeatherId(), seed:olRandomSeed(),
     status:"waiting", startAt:null, result:null,
-    "host/formation":null,"host/troops":null,"host/ready":false,"host/change":null,"host/general":null
+    "host/formation":null,"host/troops":null,"host/ready":false,"host/change":null,"host/changes":null,"host/general":null
   };
   if(room.guest){
-    upd["guest/formation"]=null; upd["guest/troops"]=null; upd["guest/ready"]=false; upd["guest/change"]=null; upd["guest/general"]=null;
+    upd["guest/formation"]=null; upd["guest/troops"]=null; upd["guest/ready"]=false; upd["guest/change"]=null; upd["guest/changes"]=null; upd["guest/general"]=null;
   }
   $("againBtn").disabled=true;
   olWithTimeout(OL.roomRef.update(upd)).catch(function(e){
@@ -3133,6 +3278,7 @@ function olSetReady(ready){
   if(!OL.roomRef||!OL.role) return Promise.resolve();
   var upd={};
   upd[OL.role+"/ready"]=ready;
+  upd[OL.role+"/v"]=2;
   if(ready&&state.selected){
     upd[OL.role+"/formation"]=state.selected.id;
     upd[OL.role+"/troops"]=normalizeTroops(state.selectedTroops,state.selected);
@@ -3282,8 +3428,8 @@ function renderMode(){
     $("startBar").classList.toggle("hidden",online&&!OL.code);
   }
   $("pickHint").innerHTML=online
-    ? "雙方睇同一天氣，各自<b>秘密揀陣配兵</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣、配咩兵。雙方都準備先倒數開戰，戰鬥中途各有<b>一次變陣</b>機會（變陣時戰鬥唔會暫停，兵種配置不變）。"
-    : "敵方陣法同配兵<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，配好前／中／後三軍（有推薦配兵），撳「開戰」迎敵——戰鬥中途你有<b>一次變陣</b>機會扭轉戰局。";
+    ? "雙方睇同一天氣，各自<b>秘密揀陣配兵</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣、配咩兵。雙方都準備先倒數開戰，戰鬥中途可以<b>無限次變陣</b>（每次冷卻 7 秒、停攻 1 秒；變陣時戰鬥唔會暫停，兵種配置不變）。"
+    : "敵方陣法同配兵<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，配好前／中／後三軍（有推薦配兵），撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 7 秒、停攻 1 秒）。";
   renderOnlinePanel();
 }
 function setMode(mode){
