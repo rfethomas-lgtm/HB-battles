@@ -13,8 +13,8 @@
 :root{
   --bg:#14100b; --bg2:#1d1710; --panel:#241c12; --panel2:#2c2214;
   --ink:#ece0c4; --ink-dim:#b8a888; --gold:#c9a227; --gold-bright:#e8c95a;
-  --line:#4a3b22; --player:#3fb6c9; --player-dim:#1d5a66;
-  --enemy:#d64541; --enemy-dim:#6e2320;
+  --line:#4a3b22; --player:#45c8dc; --player-dim:#1d5a66;
+  --enemy:#e0524d; --enemy-dim:#6e2320;
   --good:#7fc96b; --bad:#e0665a; --radius:12px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,6 +62,16 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .record{font-size:13px;color:var(--ink-dim);line-height:1.7}
 .record b{color:var(--gold-bright);font-size:16px}
 .help-btn{background:transparent;border:1px solid var(--gold);color:var(--gold-bright);border-radius:999px;padding:6px 16px;font-size:13.5px;margin-top:6px}
+
+/* use last battle's choices */
+.last-battle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 2px 0}
+.last-battle-btn{
+  background:rgba(201,162,39,.12);border:1px solid var(--gold);color:var(--gold-bright);
+  border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;min-height:46px;white-space:nowrap;
+}
+.last-battle-btn:active{transform:scale(.98)}
+.last-battle-btn:disabled{opacity:.42;cursor:not-allowed;background:transparent}
+.last-battle-note{flex:1;min-width:200px;font-size:13px;color:var(--ink-dim);line-height:1.6}
 
 
 /* difficulty */
@@ -157,12 +167,18 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .div-side.enemy .div-num{text-align:left}
 .div-row.dead{opacity:.42}
 .div-row.dead .div-label{text-decoration:line-through}
-.bf-div-p0{background:#57d7ea}.bf-div-p1{background:#3fb6c9}.bf-div-p2{background:#7f9fe8}
-.bf-div-e0{background:#f06a5e}.bf-div-e1{background:#d64541}.bf-div-e2{background:#b45a8a}
-.field-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--ink-dim);margin:8px 2px 0;line-height:1.6}
+.bf-div-p0{background:#67e0f0}.bf-div-p1{background:#2fb9d4}.bf-div-p2{background:#6f9bf0}
+.bf-div-e0{background:#ff9078}.bf-div-e1{background:#ef4f47}.bf-div-e2{background:#e05f92}
+/* colour + troop-icon legend: bottom of the battle page, out of the way */
+.field-legend{
+  display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:#c4b28d;line-height:1.65;
+  border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28);
+  padding:11px 14px;margin:14px 0 0;
+}
 .field-legend b{color:var(--ink)}
-.legend-icons{display:flex;flex-wrap:wrap;gap:4px 10px;width:100%;margin-top:2px}
-.legend-item{display:inline-flex;align-items:center;gap:3px;font-size:11.5px}
+.legend-title{width:100%;font-family:"Noto Serif TC",serif;font-size:15px;font-weight:900;letter-spacing:.08em;color:var(--gold-bright)}
+.legend-icons{display:flex;flex-wrap:wrap;gap:4px 12px;width:100%;margin-top:2px}
+.legend-item{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--ink)}
 .legend-item canvas{width:26px;height:26px}
 .change-tabs{margin:10px 0 2px}
 .change-tabs button{flex:1;padding:9px 2px;font-size:13px;min-width:0;white-space:nowrap}
@@ -237,11 +253,11 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28);
   padding:10px 14px;height:148px;overflow-y:auto;font-size:13.5px;line-height:1.75;
 }
-.log p{margin:0;color:var(--ink-dim)}
+.log p{margin:0;color:#c4b28d}
 .log p b{color:var(--ink)}
-.log p.good{color:var(--good)}.log p.bad{color:var(--bad)}
+.log p.good{color:var(--good)}.log p.bad{color:#f08a7d}
 .log p.gold{color:var(--gold-bright)}
-.log .t{color:#7d6f52;font-variant-numeric:tabular-nums;margin-right:6px}
+.log .t{color:#a8915f;font-variant-numeric:tabular-nums;margin-right:6px}
 
 /* ---------- modals ---------- */
 .modal-back{
@@ -499,6 +515,11 @@ body.gen-picker-open{overflow:hidden}
       </div>
     </div>
 
+    <div class="last-battle-row" id="lastBattleRow">
+      <button type="button" class="last-battle-btn" id="lastBattleBtn" disabled>使用上一仗選擇</button>
+      <span class="last-battle-note" id="lastBattleNote">未有上一仗紀錄</span>
+    </div>
+
     <div class="diff-row" id="diffRow">
       <span class="lbl">難度</span>
       <div class="seg" id="diffSeg" role="group" aria-label="難度">
@@ -579,11 +600,6 @@ body.gen-picker-open{overflow:hidden}
       <div class="field-flag" id="fieldFlag">兩軍列陣</div>
     </div>
 
-    <div class="field-legend" aria-label="戰場圖例">
-      <span><b>顏色</b> 青色＝我軍 · 紅色＝敵軍；亮色＝前軍 · 主色＝中軍 · 紫色＝後軍</span>
-      <span><b>圖標</b> 兵種以武器／裝備圖像區分（下圖以我軍顏色示範）：</span>
-      <div class="legend-icons" id="legendIcons"></div>
-    </div>
     <div class="controls">
       <button type="button" id="pauseBtn">暫停</button>
       <button type="button" id="changeBtn">變陣（無限次）</button>
@@ -591,6 +607,13 @@ body.gen-picker-open{overflow:hidden}
     </div>
 
     <div class="log" id="battleLog" aria-live="polite"></div>
+
+    <div class="field-legend" aria-label="顏色與圖標兵種說明">
+      <span class="legend-title">顏色與圖標兵種說明</span>
+      <span><b>顏色</b> 青藍色＝我軍 · 紅色＝敵軍；前軍最亮 · 中軍主色 · 後軍我軍偏藍、敵軍偏粉紅</span>
+      <span><b>圖標</b> 兵種以武器／裝備圖像區分（下圖以我軍顏色示範，敵軍同圖標、紅色）：</span>
+      <div class="legend-icons" id="legendIcons"></div>
+    </div>
   </section>
 </main>
 
@@ -671,7 +694,8 @@ body.gen-picker-open{overflow:hidden}
       <h3>點玩</h3>
       <ul>
         <li>開局先抽<b>戰場天氣</b>，再從 18 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再撳「選擇主將」去第二頁，喺三國／歐洲／地中海三分頁揀一位<b>將領</b>同<b>性格</b>做主將，撳「確定」套用（亦可唔帶，返回唔會改原本選擇）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
-        <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。</li>
+        <li>天氣下面有<b>「使用上一仗選擇」</b>掣：一撳套用返上一仗嘅難度、主將同性格、陣形同三軍配兵（天氣每場重新抽，唔會套用），套用後可以再微調先開戰。未打過任何一場時個掣會停用。</li>
+        <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。對戰頁最底有顏色同圖標兵種說明，唔明邊個圖標係邊個兵種可以碌落去睇。</li>
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
       </ul>
       <h3>陣法相剋（+25% 傷害）</h3>
@@ -1306,11 +1330,17 @@ function openTroopPicker(posIndex){
 $("troopCancel").addEventListener("click",function(){ $("troopModal").classList.add("hidden"); });
 
 /* difficulty */
+function setDifficulty(d){
+  if(!DIFFS[d]) return;
+  state.difficulty=d;
+  Array.prototype.forEach.call($("diffSeg").children,function(c){
+    c.classList.toggle("on",c.getAttribute("data-diff")===d);
+  });
+  $("diffNote").textContent=DIFFS[d].note;
+}
 $("diffSeg").addEventListener("click",function(e){
   var btn=e.target.closest("button"); if(!btn)return;
-  state.difficulty=btn.getAttribute("data-diff");
-  Array.prototype.forEach.call(this.children,function(c){ c.classList.toggle("on",c===btn); });
-  $("diffNote").textContent=DIFFS[state.difficulty].note;
+  setDifficulty(btn.getAttribute("data-diff"));
 });
 
 /* help */
@@ -1781,6 +1811,90 @@ $("helpGenerals").innerHTML=
   +"</ul>";
 
 
+/* ================= last battle's choices ================= */
+/* Saved at every battle start (single + online share one record):
+   difficulty, general+personality (including no general), formation,
+   front/mid/rear troops. Weather is re-drawn each battle, never saved.
+   Applying validates every id: a deleted formation or other stale value
+   is skipped (that part keeps its current/default value), never an error. */
+var LAST_BATTLE_KEY="hb-last-battle-v1";
+function loadLastBattle(){
+  try{
+    var text=localStorage.getItem(LAST_BATTLE_KEY);
+    if(text){
+      var rec=JSON.parse(text);
+      if(rec&&typeof rec==="object") return rec;
+    }
+  }catch(e){ storageOK=false; }
+  return null;
+}
+var LAST_BATTLE=loadLastBattle();
+function lastBattleFormation(rec){
+  return (rec&&typeof rec.formation==="number"&&FORMATION_BY_ID[rec.formation])
+    ?FORMATION_BY_ID[rec.formation]:null;
+}
+function lastBattleSummary(rec){
+  var parts=[];
+  if(DIFFS[rec.difficulty]) parts.push(DIFFS[rec.difficulty].label);
+  if(rec.general&&typeof rec.general==="object"){
+    var gc=validChoice(rec.general);
+    parts.push(gc.id?("主將 "+GENERAL_BY_ID[gc.id].name+"（"+PERSONALITY_BY_ID[gc.p].name+"）"):"未帶主將");
+  }
+  var form=lastBattleFormation(rec);
+  if(form) parts.push(form.name);
+  else if(rec.formation!=null) parts.push("原陣法已刪除，套用時跳過");
+  if(rec.troops&&typeof rec.troops==="object")
+    parts.push(troopSummary(normalizeTroops(rec.troops,form)));
+  return parts.join(" · ");
+}
+function renderLastBattleBtn(){
+  var btn=$("lastBattleBtn"), note=$("lastBattleNote");
+  if(!btn||!note) return;
+  if(!LAST_BATTLE){
+    btn.disabled=true;
+    note.textContent="未有上一仗紀錄 — 打完一場，之後就可以一撳套用返難度、主將、陣形同配兵。";
+    return;
+  }
+  btn.disabled=false;
+  note.textContent="上一仗："+lastBattleSummary(LAST_BATTLE);
+}
+function saveLastBattle(playerForm,playerTroops){
+  LAST_BATTLE={
+    difficulty:DIFFS[state.difficulty]?state.difficulty:"normal",
+    general:{id:GEN_CHOICE.id,p:GEN_CHOICE.p},
+    formation:playerForm?playerForm.id:null,
+    troops:normalizeTroops(playerTroops,playerForm)
+  };
+  try{ localStorage.setItem(LAST_BATTLE_KEY,JSON.stringify(LAST_BATTLE)); }
+  catch(e){ storageOK=false; }
+  renderLastBattleBtn();
+}
+function applyLastBattle(){
+  var rec=LAST_BATTLE; if(!rec) return;
+  /* online has no difficulty row: apply the rest only */
+  if(OL.mode!=="online") setDifficulty(rec.difficulty);
+  if(rec.general&&typeof rec.general==="object"){
+    GEN_CHOICE=validChoice(rec.general);
+    persistGenChoice();
+    if(GEN_CHOICE.id&&GENERAL_BY_ID[GEN_CHOICE.id].region)
+      genRegionTab=GENERAL_BY_ID[GEN_CHOICE.id].region;
+  }
+  var form=lastBattleFormation(rec);
+  if(form){ state.selected=form; state.filter=form.type; }
+  if(rec.troops&&typeof rec.troops==="object"){
+    state.selectedTroops=normalizeTroops(rec.troops,form||state.selected);
+    state.troopsCustom=true; /* applied deployment survives formation tweaks */
+  }else if(form&&!state.troopsCustom){
+    state.selectedTroops=recommendedTroops(form);
+  }
+  renderFilters(); renderGrid(); renderTroopPanel(); renderGeneralPanel(); renderSelInfo();
+  if(OL.mode==="online"&&OL.code&&OL.ready) olSetReady(false);
+  var note=$("lastBattleNote");
+  note.textContent="已套用上一仗選擇，可以再微調先開戰。";
+  setTimeout(renderLastBattleBtn,4000);
+}
+$("lastBattleBtn").addEventListener("click",applyLastBattle);
+
 /* ================= battle ================= */
 var MAX_TROOPS=1000, UNITS=60;
 var DIV_UNITS=[24,21,15]; /* unit tokens per front/mid/rear */
@@ -1926,6 +2040,10 @@ function startBattle(opts){
   var enemyTroops=normalizeTroops(opts.enemyTroops||enemyPickTroops(enemyForm),enemyForm);
   var playerGeneral=(opts.playerGeneral!==undefined)?opts.playerGeneral:equippedGeneral();
   var enemyGeneral=(opts.enemyGeneral!==undefined)?opts.enemyGeneral:(online?null:aiGeneral());
+  /* remember this battle's choices for the 使用上一仗選擇 button
+     (general from GEN_CHOICE, so an old-version online opponent disabling
+     generals for one battle does not erase the player's pick) */
+  saveLastBattle(playerForm,playerTroops);
   var seed=(opts.seed!=null)?opts.seed:Math.floor(Math.random()*4294967296);
   var b={
     player:makeSide(playerForm,true,playerTroops,playerGeneral),
@@ -2557,12 +2675,16 @@ initParticles();
 function drawField(now){
   var b=state.battle; if(!b)return;
   var W=canvasW,H=canvasH,w=state.weather;
-  /* ground */
+  /* ground: kept dark so cyan (player) and red (enemy) icons and their
+     cream weapons stay clearly readable in every weather */
   var g=ctx.createLinearGradient(0,0,0,H);
-  if(w.id==="snow"){ g.addColorStop(0,"#3a3f45"); g.addColorStop(0.5,"#4a4a42"); g.addColorStop(1,"#3d3a33"); }
-  else if(w.id==="rain"||w.id==="storm"){ g.addColorStop(0,"#232a26"); g.addColorStop(0.5,"#2e2c20"); g.addColorStop(1,"#26241a"); }
-  else{ g.addColorStop(0,"#2b2417"); g.addColorStop(0.5,"#3a2f1c"); g.addColorStop(1,"#2e2517"); }
+  if(w.id==="snow"){ g.addColorStop(0,"#31363d"); g.addColorStop(0.5,"#3b3a33"); g.addColorStop(1,"#33302a"); }
+  else if(w.id==="rain"||w.id==="storm"){ g.addColorStop(0,"#1d231f"); g.addColorStop(0.5,"#27251b"); g.addColorStop(1,"#201e15"); }
+  else{ g.addColorStop(0,"#241c11"); g.addColorStop(0.5,"#312713"); g.addColorStop(1,"#271f12"); }
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  /* faint home-territory tints: enemy red up top, player cyan below */
+  ctx.fillStyle="rgba(224,82,77,0.055)"; ctx.fillRect(0,0,W,H/2);
+  ctx.fillStyle="rgba(69,200,220,0.055)"; ctx.fillRect(0,H/2,W,H/2);
   /* terrain contours */
   ctx.strokeStyle="rgba(201,162,39,0.10)"; ctx.lineWidth=1;
   for(var i=0;i<7;i++){
@@ -2574,12 +2696,12 @@ function drawField(now){
     ctx.stroke();
   }
   /* clash line */
-  ctx.strokeStyle="rgba(236,224,196,0.18)"; ctx.setLineDash([6,7]);
+  ctx.strokeStyle="rgba(236,224,196,0.30)"; ctx.setLineDash([6,7]);
   ctx.beginPath(); ctx.moveTo(14,H/2); ctx.lineTo(W-14,H/2); ctx.stroke();
   ctx.setLineDash([]);
   /* flags */
-  drawFlag(26,H-58,"#3fb6c9","我");
-  drawFlag(W-26,16,"#d64541","敵");
+  drawFlag(26,H-58,"#2fb9d4","我");
+  drawFlag(W-26,16,"#ef4f47","敵");
 
   /* keep targets following advance */
   if(b.advance<1||b.time<1){ retarget(b.player,W,H,b.advance); retarget(b.enemy,W,H,b.advance); }
@@ -2589,7 +2711,7 @@ function drawField(now){
   drawProjectiles(b,W,H);
 
   /* stop-attack (re-forming) rings + label; legacy mode: defence-down */
-  [[b.player,"#3fb6c9"],[b.enemy,"#d64541"]].forEach(function(t){
+  [[b.player,"#45c8dc"],[b.enemy,"#e0524d"]].forEach(function(t){
     var side=t[0];
     var stopped=b.legacyChange?(b.time<side.vulnUntil):(b.time<side.stopAttackUntil);
     if(stopped){
@@ -2876,8 +2998,10 @@ function drawProjectiles(b,W,H){
 function drawSide(side,now){
   var b=state.battle;
   var stopped=b&&!b.legacyChange&&b.time<side.stopAttackUntil;
-  var shades=side.isPlayer?["#57d7ea","#3fb6c9","#7f9fe8"]:["#f06a5e","#d64541","#b45a8a"];
-  var dark=side.isPlayer?"#0f3d47":"#5e1712";
+  /* front brightest, mid main colour, rear hue-shifted (player toward
+     blue, enemy toward pink) so side + division read at a glance */
+  var shades=side.isPlayer?["#67e0f0","#2fb9d4","#6f9bf0"]:["#ff9078","#ef4f47","#e05f92"];
+  var dark=side.isPlayer?"#0b3542":"#571410";
   var dir=side.isPlayer?-1:1; /* toward enemy */
   var H=canvasH;
   var losing=b.over&&((side.isPlayer&&!b.playerWon)||(!side.isPlayer&&b.playerWon));
@@ -2933,7 +3057,7 @@ function drawSide(side,now){
     /* ground shadow */
     ctx.fillStyle="rgba(0,0,0,0.32)";
     ctx.beginPath(); ctx.ellipse(x,y+7.5,7,2.6,0,0,Math.PI*2); ctx.fill();
-    var scale=(0.72+0.28*u.alpha)*(canvasW<520?0.92:1.05);
+    var scale=(0.72+0.28*u.alpha)*(canvasW<520?0.98:1.12);
     drawTroopIcon(ctx,troop.id,x,y,dir,isAlive?shades[u.div]:"#6b6257",dark,scale,flash);
     ctx.globalAlpha=1;
   });
@@ -3667,6 +3791,7 @@ function renderMode(){
   $("formationPanel").classList.toggle("hidden",!showPick);
   $("troopPanel").classList.toggle("hidden",!showPick);
   $("weatherBanner").classList.toggle("hidden",online&&!OL.code);
+  $("lastBattleRow").classList.toggle("hidden",online&&!OL.code);
   if(!$("battleScreen").classList.contains("hidden")){
     $("startBar").classList.add("hidden");
   }else{
@@ -3727,6 +3852,7 @@ renderGrid();
 renderTroopPanel();
 renderSelInfo();
 renderRecord();
+renderLastBattleBtn();
 (function buildLegend(){
   var box=$("legendIcons"); if(!box)return;
   TROOPS.forEach(function(t){
@@ -3736,7 +3862,7 @@ renderRecord();
     cv.width=52; cv.height=52;
     cv.setAttribute("aria-hidden","true");
     var c=cv.getContext("2d");
-    drawTroopIcon(c,t.id,26,27,-1,"#3fb6c9","#0f3d47",1.55,false);
+    drawTroopIcon(c,t.id,26,27,-1,"#2fb9d4","#0b3542",1.65,false);
     item.appendChild(cv);
     item.appendChild(document.createTextNode(t.name));
     box.appendChild(item);
