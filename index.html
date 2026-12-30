@@ -66,14 +66,19 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 
 /* difficulty */
 .diff-row{display:flex;align-items:center;gap:10px;margin:16px 2px 4px;flex-wrap:wrap}
-.diff-row .lbl{font-size:13.5px;color:var(--ink-dim);letter-spacing:.15em}
+.diff-row .lbl{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;color:var(--ink);letter-spacing:.08em}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{background:transparent;border:0;color:var(--ink-dim);padding:8px 20px;font-size:14.5px;min-height:40px}
 .seg button.on{background:var(--gold);color:#1c1508;font-weight:700}
 .diff-note{font-size:12.5px;color:var(--ink-dim)}
 
 /* filter chips */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.formation-panel{margin:14px 0 0}
+.fp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fp-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.08em}
+.fp-selected{font-size:13px;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.25);white-space:nowrap}
+.fp-selected.has{color:#1c1508;background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-color:var(--gold);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .filters button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
 .filters button.on{background:var(--gold);border-color:var(--gold);color:#1c1508;font-weight:700}
 .pick-hint{font-size:14px;color:var(--ink-dim);margin:0 2px 10px;line-height:1.6}
@@ -111,7 +116,7 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .card .counter .k{color:var(--good)}.card .counter .w{color:var(--bad)}
 
 /* troop deployment */
-.troop-panel{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;background:linear-gradient(180deg,#2a2012,#1e170d)}
+.troop-panel{border:1px solid var(--line);border-radius:16px;padding:14px;margin:16px 0 14px;background:linear-gradient(180deg,#2a2012,#1e170d)}
 .tp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tp-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.08em}
 .tp-note{color:var(--ink-dim);font-size:12.5px;line-height:1.6;margin:3px 0 0;max-width:680px}
@@ -156,6 +161,11 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .bf-div-e0{background:#f06a5e}.bf-div-e1{background:#d64541}.bf-div-e2{background:#b45a8a}
 .field-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:var(--ink-dim);margin:8px 2px 0;line-height:1.6}
 .field-legend b{color:var(--ink)}
+.legend-icons{display:flex;flex-wrap:wrap;gap:4px 10px;width:100%;margin-top:2px}
+.legend-item{display:inline-flex;align-items:center;gap:3px;font-size:11.5px}
+.legend-item canvas{width:26px;height:26px}
+.change-tabs{margin:10px 0 2px}
+.change-tabs button{flex:1;padding:9px 2px;font-size:13px;min-width:0;white-space:nowrap}
 .help-troops{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
 @media(min-width:720px){.help-troops{grid-template-columns:1fr 1fr}}
 .help-troops div{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:rgba(0,0,0,.22);font-size:13px;line-height:1.6;color:var(--ink-dim)}
@@ -334,23 +344,16 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
 .countdown-overlay .cd-num{font-family:"Noto Serif TC",serif;font-size:96px;font-weight:900;line-height:1;color:var(--ink)}
 .countdown-overlay .cd-sub{color:var(--ink-dim);font-size:14.5px;line-height:1.7}
 
-/* ---------- generals & gacha ---------- */
+/* ---------- generals (open roster, region tabs) ---------- */
 .general-panel{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:linear-gradient(180deg,#2a2012,#1e170d)}
 .gp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .gp-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.08em}
 .gp-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.gold-badge{font-size:14px;font-weight:900;color:#1c1508;background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-radius:999px;padding:5px 14px;white-space:nowrap}
 .gp-progress{font-size:13px;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .gen-summary{margin-top:10px;font-size:14px;line-height:1.65;color:var(--ink-dim)}
 .gen-summary .gen-big{font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;color:var(--ink)}
 .gen-summary b{color:var(--ink)}
-.rar-tag{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid;font-weight:900;vertical-align:2px}
-.rar-legend{color:#ffd24a;border-color:#8a6d1c;background:rgba(255,210,74,.12)}
-.rar-epic{color:#c9a7e8;border-color:#543d75;background:rgba(201,167,232,.12)}
-.rar-rare{color:#6fc3e8;border-color:#33566e;background:rgba(111,195,232,.12)}
-.rar-common{color:#b8a888;border-color:#5a4c33;background:rgba(184,168,136,.10)}
-.gen-stars{color:var(--gold-bright);letter-spacing:.12em}
-.gen-stats{font-size:13px;color:var(--ink-dim)}
+.gen-stats{font-size:12.5px;color:var(--ink-dim)}
 .gen-stats b{color:var(--ink)}
 .gen-preview{margin-top:6px;font-size:13px;line-height:1.65;color:var(--gold-bright)}
 .gen-preview:empty{display:none}
@@ -359,56 +362,24 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
 .gp-note{font-size:12.5px;color:var(--ink-dim);line-height:1.65;margin:10px 0 0}
 .gp-note.warn{color:#f0b8b1}
 .hud .gen-name{font-size:12px;color:var(--gold-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-.gacha-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.egg-stage{height:168px;display:flex;align-items:center;justify-content:center}
-.egg{position:relative;width:88px;height:112px}
-.egg-glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,74,.55),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
-.egg.cracked .egg-glow{opacity:1}
-.egg-half{position:absolute;left:0;top:0;width:88px;height:112px;background:radial-gradient(circle at 35% 28%,#f7e3a1,#c9a227 55%,#8a6d1c);transition:transform .55s ease,opacity .55s ease}
-.egg-top{clip-path:polygon(50% 0%,72% 4%,88% 14%,97% 30%,100% 46%,84% 40%,66% 54%,48% 42%,30% 55%,14% 43%,0% 52%,3% 30%,12% 14%,28% 4%)}
-.egg-bottom{clip-path:polygon(0% 52%,14% 43%,30% 55%,48% 42%,66% 54%,84% 40%,100% 46%,98% 68%,90% 86%,72% 97%,50% 100%,28% 97%,10% 86%,2% 68%)}
-.egg.shaking{animation:eggShake .13s ease-in-out infinite alternate}
-@keyframes eggShake{from{transform:rotate(-7deg) translateX(-2px)}to{transform:rotate(7deg) translateX(2px)}}
-.egg.cracked .egg-top{transform:translate(-16px,-32px) rotate(-18deg)}
-.egg.cracked .egg-bottom{transform:translate(12px,16px) rotate(10deg)}
-.reveal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
-.reveal-grid:empty{display:none}
-.reveal-card{border:1px solid var(--line);border-radius:12px;padding:11px;background:rgba(0,0,0,.3);animation:cardPop .45s both;line-height:1.6}
-@keyframes cardPop{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:none}}
-.reveal-card .rc-name{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:900;line-height:1.3}
-.reveal-card .rc-meta{font-size:12px;color:var(--ink-dim)}
-.reveal-card .rc-skill{font-size:12.5px;color:var(--ink-dim);margin-top:4px}
-.reveal-card .rc-skill b{color:var(--gold-bright)}
-.draw-badge{display:inline-block;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;margin-top:6px}
-.db-new{background:rgba(127,201,107,.2);color:var(--good)}
-.db-star{background:rgba(255,210,74,.18);color:var(--gold-bright)}
-.db-refund{background:rgba(111,195,232,.18);color:#6fc3e8}
-.gacha-hint{font-size:13px;color:var(--ink-dim);line-height:1.65;margin:12px 0 0}
-.rates{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
-.rates h3,.pool h3{margin:0 0 6px;font-size:15px;color:var(--gold-bright)}
-.rate-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:4px 0;color:var(--ink-dim)}
-.rate-row b{color:var(--ink)}
-.pool{margin-top:12px}
-.pool-line{font-size:12.5px;color:var(--ink-dim);line-height:1.75;margin:2px 0}
-.gacha-foot{flex-wrap:wrap}
-.gacha-foot button{flex:1 1 40%}
-@media(min-width:720px){.gacha-foot button{flex:1 1 0}}
-.coll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
-.coll-card{border:1px solid var(--line);border-radius:12px;padding:11px;background:rgba(0,0,0,.28);line-height:1.6;min-width:0}
-.coll-card.has-equipped{border-color:var(--gold-bright);box-shadow:0 0 0 1px var(--gold) inset}
-.coll-card.unowned{opacity:.6}
-.coll-silhouette{font-family:"Noto Serif TC",serif;font-size:42px;font-weight:900;text-align:center;color:#5a4c33;line-height:1.25}
-.variant-btn{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 9px;margin-top:7px;font-size:12.5px;line-height:1.55;min-height:40px}
-.variant-btn .v-head{font-weight:900;font-size:13.5px}
-.variant-btn .v-desc{color:var(--ink-dim);font-size:11.5px}
-.variant-btn.equipped{border-color:var(--gold-bright);background:rgba(201,162,39,.16)}
-.save-title{margin:18px 0 4px;font-size:16px;color:var(--gold-bright)}
-#saveCodeText{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:13px;font-family:monospace;resize:vertical;margin-top:8px}
-#saveCodeText:focus{outline:2px solid var(--gold);outline-offset:1px}
-@media (prefers-reduced-motion:reduce){
-  .egg.shaking{animation:none}
-  .reveal-card{animation:none}
-  .egg-half,.egg-glow{transition:none}
+.gen-tabs{margin-top:12px;flex-wrap:nowrap}
+.gen-tabs button{flex:1;padding:8px 4px;white-space:nowrap}
+.gen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px;margin-top:10px}
+.gen-card{text-align:left;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 11px;color:var(--ink);line-height:1.55;min-width:0;min-height:44px}
+.gen-card .gc-name{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;line-height:1.3}
+.gen-card .gc-meta{font-size:11.5px;color:var(--ink-dim)}
+.gen-card .gc-skill{font-size:12px;color:var(--ink-dim);margin-top:3px}
+.gen-card .gc-skill b{color:var(--gold-bright)}
+.gen-card.selected{border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold) inset,0 4px 18px rgba(201,162,39,.25)}
+.gen-subhead{margin:16px 0 0;font-size:15px;font-weight:900;letter-spacing:.06em;color:var(--gold-bright)}
+.pers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px;margin-top:10px}
+.pers-btn{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.55;min-height:44px;min-width:0}
+.pers-btn .v-head{font-weight:900;font-size:14px}
+.pers-btn .v-desc{color:var(--ink-dim);font-size:11.5px}
+.pers-btn.selected{border-color:var(--gold-bright);background:rgba(201,162,39,.16);box-shadow:0 0 0 1px var(--gold) inset}
+@media(max-width:430px){
+  .gen-grid,.pers-grid{grid-template-columns:1fr 1fr}
+  .gen-card .gc-name{font-size:16.5px}
 }
 </style>
 </head>
@@ -424,7 +395,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
 
     <div class="online-panel hidden" id="onlinePanel">
       <h2>連線對戰</h2>
-      <p class="op-sub">開房俾朋友入房號，或者入朋友嘅房號加入。雙方秘密揀陣配兵、同時準備先開戰，中途可以無限次變陣（每次冷卻 7 秒、停攻 1 秒，兵種不變）。</p>
+      <p class="op-sub">開房俾朋友入房號，或者入朋友嘅房號加入。雙方秘密揀陣配兵、同時準備先開戰，中途可以無限次變陣（每次冷卻 15 秒、停攻 1.5 秒，兵種不變）。</p>
       <div id="olLobby">
         <div class="op-row">
           <input id="nickname" type="text" maxlength="12" placeholder="你嘅暱稱（可選）" autocomplete="off">
@@ -479,6 +450,44 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       </div>
     </div>
 
+    <div class="diff-row" id="diffRow">
+      <span class="lbl">難度</span>
+      <div class="seg" id="diffSeg" role="group" aria-label="難度">
+        <button type="button" data-diff="easy">簡單</button>
+        <button type="button" data-diff="normal" class="on">普通</button>
+        <button type="button" data-diff="hard">困難</button>
+      </div>
+      <span class="diff-note" id="diffNote">敵軍實力與我軍相當，選陣會看天氣。</span>
+    </div>
+
+    <div class="general-panel" id="generalPanel">
+      <div class="gp-head">
+        <h2>主將選擇</h2>
+        <div class="gp-meta"><span class="gp-progress">33 位將領 · 8 種性格 · 全開放</span></div>
+      </div>
+      <div class="gen-summary" id="genSummary"></div>
+      <div class="gen-preview" id="genPreview"></div>
+      <div class="filters gen-tabs" id="genRegionTabs" role="group" aria-label="將領地區分頁"></div>
+      <div class="gen-grid" id="genGrid"></div>
+      <h3 class="gen-subhead">性格選擇</h3>
+      <div class="pers-grid" id="persGrid"></div>
+      <div class="gp-btns">
+        <button type="button" class="op-btn hidden" id="unequipBtn">不帶主將上陣</button>
+      </div>
+      <p class="gp-note">33 位將領全部開放，任何一位都可以自由配搭 8 種性格；主將嘅三圍、特技同性格會影響全軍屬性，亦可以不帶主將。選擇會保存，下次開頁記住。</p>
+      <p class="gp-note warn hidden" id="genStorageWarn">呢個瀏覽器唔俾儲存，主將選擇只會喺今次開頁有效。</p>
+    </div>
+
+    <div class="formation-panel" id="formationPanel">
+      <div class="fp-head">
+        <h2>陣形選擇</h2>
+        <span class="fp-selected" id="selectedFormationTag">未選陣</span>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="按類型篩選"></div>
+      <p class="pick-hint" id="pickHint">敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 15 秒、停攻 1.5 秒）。</p>
+      <div class="grid" id="formationGrid"></div>
+    </div>
+
     <div class="troop-panel" id="troopPanel">
       <div class="tp-head">
         <div>
@@ -490,35 +499,6 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       <div class="tp-slots" id="tpSlots"></div>
       <div class="tp-warn" id="tpWarn"></div>
     </div>
-    <div class="general-panel" id="generalPanel">
-      <div class="gp-head">
-        <h2>主將與抽蛋</h2>
-        <div class="gp-meta"><span class="gold-badge" id="genGold">金點 5</span><span class="gp-progress" id="genProgress">圖鑑 0/33</span></div>
-      </div>
-      <div class="gen-summary" id="genSummary"></div>
-      <div class="gen-preview" id="genPreview"></div>
-      <div class="gp-btns">
-        <button type="button" class="op-btn primary" id="drawOpenBtn">抽蛋請將（1金點）</button>
-        <button type="button" class="op-btn" id="collectionOpenBtn">將領圖鑑</button>
-        <button type="button" class="op-btn hidden" id="unequipBtn">卸下主將</button>
-      </div>
-      <p class="gp-note">首次免費送 5 金點；之後每贏一場對戰（單人或連線）+1 金點。抽蛋暫定 1 金點一次，抽到嘅將領會配一個隨機性格，揀一位做主將上陣影響全軍屬性。</p>
-      <p class="gp-note warn hidden" id="genStorageWarn">呢個瀏覽器唔俾儲存，金點同收藏只會喺今次開頁有效；建議去「將領圖鑑」用存檔碼備份。</p>
-    </div>
-
-    <div class="diff-row" id="diffRow">
-      <span class="lbl">難度</span>
-      <div class="seg" id="diffSeg" role="group" aria-label="難度">
-        <button type="button" data-diff="easy">簡單</button>
-        <button type="button" data-diff="normal" class="on">普通</button>
-        <button type="button" data-diff="hard">困難</button>
-      </div>
-      <span class="diff-note" id="diffNote">敵軍實力與我軍相當，選陣會看天氣。</span>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="按類型篩選"></div>
-    <p class="pick-hint" id="pickHint">敵方陣法<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 7 秒、停攻 1 秒）。</p>
-    <div class="grid" id="formationGrid"></div>
   </section>
 
   <!-- ============ BATTLE ============ -->
@@ -554,8 +534,9 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
     </div>
 
     <div class="field-legend" aria-label="戰場圖例">
-      <span><b>顏色</b> 亮色＝前軍 · 主色＝中軍 · 紫藍／紫紅＝後軍</span>
-      <span><b>形狀</b> ● 步兵 · ▲ 騎兵 · ◆ 遠程 · ■ 投石兵 · ◎ 盾／重裝</span>
+      <span><b>顏色</b> 青色＝我軍 · 紅色＝敵軍；亮色＝前軍 · 主色＝中軍 · 紫色＝後軍</span>
+      <span><b>圖標</b> 兵種以武器／裝備圖像區分（下圖以我軍顏色示範）：</span>
+      <div class="legend-icons" id="legendIcons"></div>
     </div>
     <div class="controls">
       <button type="button" id="pauseBtn">暫停</button>
@@ -580,7 +561,8 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   <div class="modal">
     <div class="modal-head">
       <h2>變陣</h2>
-      <p id="changeHint">戰鬥已暫停。變陣<b>無限次</b>——確認後全軍停攻 1 秒、冷卻 7 秒先可以再變；取消唔扣冷卻。</p>
+      <p id="changeHint">戰鬥已暫停。變陣<b>無限次</b>——確認後全軍停攻 1.5 秒、冷卻 15 秒先可以再變；取消唔扣冷卻。</p>
+      <div class="filters change-tabs" id="changeTabs" role="group" aria-label="變陣類型分頁"></div>
     </div>
     <div class="modal-body"><div class="grid" id="changeGrid"></div></div>
     <div class="modal-foot">
@@ -610,7 +592,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
     <div class="modal-body help-body">
       <h3>點玩</h3>
       <ul>
-        <li>開局先抽<b>戰場天氣</b>，再從 22 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再揀一位抽蛋獲得嘅<b>將領</b>做主將（亦可唔帶）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
+        <li>開局先抽<b>戰場天氣</b>，再從 18 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再喺三國／歐洲／地中海三分頁揀一位<b>將領</b>同<b>性格</b>做主將（亦可唔帶）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
         <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。</li>
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
       </ul>
@@ -618,30 +600,31 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
       <div class="cycle">
         <span>突破陣</span><i>剋 →</i><span>機動陣</span><i>剋 →</i><span>包圍陣</span><i>剋 →</i><span>防守陣</span><i>剋 →</i><span>突破陣</span>
       </div>
-      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、線形、斜線、風揚、鳥翔）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、虎翼、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣、地載）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。</p>
+      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。</p>
       <h3>三軍與兵種</h3>
       <p>前軍先接戰、承受最多傷害，適合刀盾兵、重裝步兵、長槍兵、勾鑲兵；中軍適合大戟士、長矛兵、輕步兵同騎兵衝鋒／繞襲；後軍適合弓兵、長弓兵、弩手、投石兵遠程先射。放啱位置有<b>適位加成</b>，遠程放前軍、騎兵放後軍等錯位會被削弱，配兵介面會即時標示。前軍潰敗後中軍接戰，後軍暴露、受傷加重。</p>
       <div class="help-troops" id="helpTroops"></div>
       <p>兵種相剋：長槍／長矛克騎兵；重騎克步兵、輕騎克遠程；刀盾／勾鑲抗箭；勾鑲克長兵器；弩手破甲；投石克密集陣但最脆弱。</p>
       <h3>天氣影響</h3>
       <ul id="helpWeather"></ul>
-      <h3>變陣（無限次 · 冷卻 7 秒 · 停攻 1 秒）</h3>
+      <h3>變陣（無限次 · 冷卻 15 秒 · 停攻 1.5 秒）</h3>
       <ul>
-        <li>變陣<b>無限次</b>，開戰即可第一次變。每次確認變陣後<b>冷卻 7 秒</b>（真實時間），冷卻期間變陣掣停用並顯示剩餘秒數；單人模式撳「變陣」會暫停戰鬥俾你揀，<b>取消唔扣冷卻、唔停攻</b>。選單顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
-        <li>變陣確認後，全軍<b>停攻 1 秒</b>（真實時間）：近戰、遠程、投石、騎兵衝鋒同將領特技傷害全部暫停，但防守同士氣照常，<b>唔會額外受傷</b>。停攻 1 秒包含喺冷卻 7 秒之內，唔係 7+1。停攻期間該方棋子半透明，畫面顯示「重整中 · 停攻」。</li>
-        <li>變陣只換陣法，<b>前／中／後兵種同主將不變</b>，士兵重新排陣。被剋嗰陣變個剋制陣，約幾秒就賺返停攻損失；但對方冷卻好亦可以反剋，唔好亂變。</li>
+        <li>變陣<b>無限次</b>，開戰即可第一次變。每次確認變陣後<b>冷卻 15 秒</b>（真實時間），冷卻期間變陣掣停用並顯示剩餘秒數；單人模式撳「變陣」會暫停戰鬥俾你揀，<b>取消唔扣冷卻、唔停攻</b>。選單顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
+        <li>變陣確認後，全軍<b>停攻 1.5 秒</b>（真實時間）：近戰、遠程、投石、騎兵衝鋒同將領特技傷害全部暫停，但防守同士氣照常，<b>唔會額外受傷</b>。停攻 1.5 秒包含喺冷卻 15 秒之內，唔係 15+1.5。停攻期間該方棋子半透明，畫面顯示「重整中 · 停攻」。</li>
+        <li>變陣只換陣法，<b>前／中／後兵種同主將不變</b>，士兵重新排陣。被剋嗰陣變個剋制陣，約六秒先賺返停攻損失；冷卻 15 秒期間變唔到第二次，對方亦可能趁機反剋，唔好亂變。</li>
         <li>敵軍 AI 跟同一規則：被剋、天氣不利或者明顯劣勢先會評估變陣，難度愈高反應愈快、判斷愈準，戰報會記錄每次變陣。</li>
         <li>狡詐性格、諸葛亮、貝利撒留同高智謀主將可以縮短停攻時間（見將領說明）。</li>
       </ul>
-      <h3>將領、金點與抽蛋</h3>
+      <h3>主將與性格</h3>
       <div id="helpGenerals"></div>
       <h3>連線對戰</h3>
       <ul>
         <li>撳「連線對戰」開房，將 6 位房號俾朋友；朋友入房號加入，雙方睇同一天氣秘密揀陣。</li>
         <li>雙方都撳「準備好」先倒數同步開戰，開戰先揭曉對方陣法、三軍配兵同主將。</li>
-        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 7 秒、停攻 1 秒。如果對方係舊版本（只識一次變陣），該場雙方會跟舊規則（每人一次、變陣後防禦大減）以保戰況一致，建議對方更新到最新版。</li>
+        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 15 秒、停攻 1.5 秒。如果對方係舊版本，該場雙方會跟返對方版本嘅舊變陣規則同舊陣法屬性（包括已刪除嘅陣法）以保戰況一致，畫面會有提示，建議對方更新到最新版先用到 18 陣新平衡同新變陣時間。</li>
         <li>對方斷線 20 秒未返嚟，判對方棄權。</li>
       </ul>
+      <p>18 陣攻／守／機動三圍總點數全部相等（各 21 點），分別在於分佈性格：突破攻高、防守守高、機動機動高、包圍均衡偏攻、均衡三圍平均。機動唔係齋睇：機動每高於 7 一點，全軍傷害 +1.7%（側擊迂迴），每低一點 −1.7%，所以機動陣嘅高機動同防守陣嘅高防禦價值相若。</p>
       <p>無必勝陣：天氣適性、相剋關係同變陣時機，三樣加埋先決定勝負。</p>
     </div>
     <div class="modal-foot"><button type="button" class="btn-gold" id="helpClose">明白，返去選陣</button></div>
@@ -665,54 +648,6 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   </div>
 </div>
 
-<!-- gacha modal -->
-<div class="modal-back hidden" id="gachaModal" role="dialog" aria-modal="true" aria-label="抽蛋請將">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>抽蛋請將</h2>
-      <p>1 金點抽一次。每次抽出一位將領並隨機配一個性格——同一將領可以抽到唔同性格，獨立收藏；抽到完全相同將領＋性格會升星（最高 5 星，滿星重複返還 1 金點）。</p>
-    </div>
-    <div class="modal-body">
-      <div class="gacha-top"><span class="gold-badge" id="gachaGold">金點 5</span><span class="gp-progress" id="gachaProgress">圖鑑 0/33</span></div>
-      <div class="egg-stage"><div class="egg" id="eggEl"><div class="egg-glow" id="eggGlow"></div><div class="egg-half egg-top"></div><div class="egg-half egg-bottom"></div></div></div>
-      <div class="reveal-grid" id="drawResults"></div>
-      <p class="gacha-hint" id="gachaHint"></p>
-      <div class="rates" id="gachaRates"></div>
-      <div class="pool" id="gachaPool"></div>
-    </div>
-    <div class="modal-foot gacha-foot">
-      <button type="button" class="btn-ghost" id="gachaClose">返去</button>
-      <button type="button" class="btn-ghost" id="draw5Btn">連抽五次（5 金點）</button>
-      <button type="button" class="btn-ghost" id="drawAllBtn">全部抽晒</button>
-      <button type="button" class="btn-gold" id="draw1Btn">抽一次（1 金點）</button>
-    </div>
-  </div>
-</div>
-
-<!-- collection modal -->
-<div class="modal-back hidden" id="collectionModal" role="dialog" aria-modal="true" aria-label="將領圖鑑">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>將領圖鑑</h2>
-      <p id="collectionProgress">已收集 0/33 位將領。撳已擁有嘅性格版本上陣做主將，再撳一次卸下。</p>
-    </div>
-    <div class="modal-body">
-      <div class="coll-grid" id="collectionGrid"></div>
-      <h3 class="save-title">存檔碼備份</h3>
-      <p class="gp-note">匯出存檔碼保存好，換手機或者清咗瀏覽器資料之後匯入，就可以還原金點同收藏。匯入會覆蓋現有金點同收藏。</p>
-      <textarea id="saveCodeText" rows="3" placeholder="存檔碼（HB1. 開頭）" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-      <div class="gp-btns">
-        <button type="button" class="op-btn" id="exportSaveBtn">匯出存檔碼</button>
-        <button type="button" class="op-btn" id="importSaveBtn">匯入存檔碼</button>
-      </div>
-      <p class="gp-note" id="saveCodeMsg"></p>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn-gold" id="collectionClose">返去選陣</button>
-    </div>
-  </div>
-</div>
-
 <div class="countdown-overlay hidden" id="countdownOverlay" role="status">
   <div class="cd-label">雙 方 已 準 備</div>
   <div class="cd-num" id="countdownNum">3</div>
@@ -728,57 +663,93 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
 var BEATS = { "突破":"機動", "機動":"包圍", "包圍":"防守", "防守":"突破", "均衡":null };
 var BEATEN_BY = { "突破":"防守", "機動":"突破", "包圍":"機動", "防守":"包圍", "均衡":null };
 
-/* name, type, atk, def, mob, shape, desc */
+/* 18 formations (鳥翔/地載/虎翼/線形 removed 2026-12-30).
+   id = stable legacy index so old-version online opponents still map to the
+   same formation; deleted ids 11/15/19/20 only occur in legacy battles.
+   Balance: every formation totals 21 (atk+def+mob), type averages equal;
+   character kept via distribution. Mob now deals damage too (see
+   divisionDamage), so a mob point is worth about an atk/def point. */
+/* id, name, type, atk, def, mob, shape, desc */
 var FORMATIONS = [
- ["魚鱗陣","防守",6,9,5,"scales","層層疊疊如魚鱗，中軍厚重，步步為營，難被衝散。"],
- ["鶴翼陣","包圍",8,6,8,"crane","兩翼如鶴翼展開，中軍稍後，合圍夾擊之勢。"],
- ["雁行陣","機動",7,5,9,"goose","如雁斜列而行，首尾呼應，轉向靈活，利於側擊。"],
- ["彎月陣","包圍",8,6,7,"crescent","陣形如彎月，兩端前伸，誘敵入凹處再兩面夾攻。"],
- ["鋒矢陣","突破",10,5,7,"arrow","前鋒如箭頭直指敵心，中央突破，勢不可擋，惟兩翼薄弱。"],
- ["衡軛陣","均衡",7,7,6,"yoke","前後兩列如衡軛相連，攻守兼備，穩紮穩打。"],
- ["長蛇陣","機動",9,4,9,"snake","一字長蛇，擊首尾應、擊尾首應，惟中段最弱，怕被截斷。"],
- ["方圓陣","防守",5,10,4,"round","外圓內方，密不透風，專守不攻，耗盡敵軍銳氣。"],
- ["斜線陣","機動",8,5,8,"diag","斜列一線，集中兵力攻敵一翼，以斜破正。"],
- ["鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，逐漸撕開缺口，後勁綿長。"],
- ["柱形陣","突破",9,6,5,"column","縱深如柱，波浪式輪番衝擊，衝擊力持久。"],
- ["線形陣","機動",8,4,10,"line","橫列一線，火力面最廣、移動最快，惟一被突破即潰。"],
- ["大方陣","防守",6,10,3,"bigsquare","大軍方陣，堂堂正正，以勢壓人，移動遲緩。"],
- ["方陣","防守",7,9,4,"square","四面皆可迎敵，紀律嚴明，攻守一體。"],
- ["天覆陣","均衡",7,7,6,"canopy","如天幕覆蓋，四面張網，變化多端，攻守兼備。"],
- ["地載陣","防守",6,10,4,"earth","如大地承載，根基深厚，後勁十足，愈戰愈穩。"],
- ["風揚陣","機動",8,5,9,"wind","如風揚塵，飄忽不定，忽聚忽散，令敵摸不著頭腦。"],
- ["雲垂陣","包圍",7,7,7,"cloud","如雲垂壓，層層疊疊，四面包抄，壓迫感十足。"],
- ["龍飛陣","突破",10,5,7,"dragon","如龍騰空，首尾翻騰，集中一點雷霆突破。"],
- ["虎翼陣","包圍",9,6,7,"tiger","中軍如虎、兩翼如翼，撲擊與合圍並重，攻勢凌厲。"],
- ["鳥翔陣","機動",7,5,10,"bird","如鳥翔空，兩翼高張，來去如風，專襲側翼。"],
- ["蛇蟠陣","包圍",8,8,5,"coil","如蛇盤踞，首尾相連，內藏殺機，纏鬥不休。"]
-].map(function(r,i){ return {id:i,name:r[0],type:r[1],atk:r[2],def:r[3],mob:r[4],shape:r[5],desc:r[6]}; });
+ [0,"魚鱗陣","防守",6,9,6,"scales","層層疊疊如魚鱗，中軍厚重，步步為營，難被衝散。"],
+ [1,"鶴翼陣","包圍",8,6,7,"crane","兩翼如鶴翼展開，中軍稍後，合圍夾擊之勢。"],
+ [2,"雁行陣","機動",7,6,8,"goose","如雁斜列而行，首尾呼應，轉向靈活，利於側擊。"],
+ [3,"彎月陣","包圍",8,7,6,"crescent","陣形如彎月，兩端前伸，誘敵入凹處再兩面夾攻。"],
+ [4,"鋒矢陣","突破",10,6,5,"arrow","前鋒如箭頭直指敵心，中央突破，勢不可擋，惟兩翼薄弱。"],
+ [5,"衡軛陣","均衡",7,7,7,"yoke","前後兩列如衡軛相連，攻守兼備，穩紮穩打。"],
+ [6,"長蛇陣","機動",9,5,7,"snake","一字長蛇，擊首尾應、擊尾首應，惟中段最弱，怕被截斷。"],
+ [7,"方圓陣","防守",6,10,5,"round","外圓內方，密不透風，專守不攻，耗盡敵軍銳氣。"],
+ [8,"斜線陣","機動",8,6,7,"diag","斜列一線，集中兵力攻敵一翼，以斜破正。"],
+ [9,"鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，逐漸撕開缺口，後勁綿長。"],
+ [10,"柱形陣","突破",9,7,5,"column","縱深如柱，波浪式輪番衝擊，衝擊力持久。"],
+ [12,"大方陣","防守",6,10,5,"bigsquare","大軍方陣，堂堂正正，以勢壓人，移動遲緩。"],
+ [13,"方陣","防守",7,9,5,"square","四面皆可迎敵，紀律嚴明，攻守一體。"],
+ [14,"天覆陣","均衡",7,7,7,"canopy","如天幕覆蓋，四面張網，變化多端，攻守兼備。"],
+ [16,"風揚陣","機動",8,5,8,"wind","如風揚塵，飄忽不定，忽聚忽散，令敵摸不著頭腦。"],
+ [17,"雲垂陣","包圍",7,7,7,"cloud","如雲垂壓，層層疊疊，四面包抄，壓迫感十足。"],
+ [18,"龍飛陣","突破",10,5,6,"dragon","如龍騰空，首尾翻騰，集中一點雷霆突破。"],
+ [21,"蛇蟠陣","包圍",8,8,5,"coil","如蛇盤踞，首尾相連，內藏殺機，纏鬥不休。"]
+].map(function(r){ return {id:r[0],name:r[1],type:r[2],atk:r[3],def:r[4],mob:r[5],shape:r[6],desc:r[7]}; });
+var FORMATION_BY_ID={};
+FORMATIONS.forEach(function(f){ FORMATION_BY_ID[f.id]=f; });
+/* deleted formation id -> same-type substitute (fallback only; legacy
+   battles use the real old formation via LEGACY_FORMATIONS below) */
+var DELETED_FORMATION_SUB={11:8,15:7,19:1,20:16};
+/* Pre-18-formation stats, used only when an online opponent is on the old
+   version (v<3) so both clients simulate the identical battle. */
+var LEGACY_FORMATIONS = [
+ [0,"魚鱗陣","防守",6,9,5,"scales"],[1,"鶴翼陣","包圍",8,6,8,"crane"],
+ [2,"雁行陣","機動",7,5,9,"goose"],[3,"彎月陣","包圍",8,6,7,"crescent"],
+ [4,"鋒矢陣","突破",10,5,7,"arrow"],[5,"衡軛陣","均衡",7,7,6,"yoke"],
+ [6,"長蛇陣","機動",9,4,9,"snake"],[7,"方圓陣","防守",5,10,4,"round"],
+ [8,"斜線陣","機動",8,5,8,"diag"],[9,"鍥形陣","突破",9,6,6,"wedge"],
+ [10,"柱形陣","突破",9,6,5,"column"],[11,"線形陣","機動",8,4,10,"line"],
+ [12,"大方陣","防守",6,10,3,"bigsquare"],[13,"方陣","防守",7,9,4,"square"],
+ [14,"天覆陣","均衡",7,7,6,"canopy"],[15,"地載陣","防守",6,10,4,"earth"],
+ [16,"風揚陣","機動",8,5,9,"wind"],[17,"雲垂陣","包圍",7,7,7,"cloud"],
+ [18,"龍飛陣","突破",10,5,7,"dragon"],[19,"虎翼陣","包圍",9,6,7,"tiger"],
+ [20,"鳥翔陣","機動",7,5,10,"bird"],[21,"蛇蟠陣","包圍",8,8,5,"coil"]
+].map(function(r){ return {id:r[0],name:r[1],type:r[2],atk:r[3],def:r[4],mob:r[5],shape:r[6],desc:""}; });
+var LEGACY_FORMATION_BY_ID={};
+LEGACY_FORMATIONS.forEach(function(f){ LEGACY_FORMATION_BY_ID[f.id]=f; });
+/* old weather suitability, paired with LEGACY_FORMATIONS in legacy battles */
+var LEGACY_WEATHER_MODS={
+ sun:{typeMod:{"突破":.15,"機動":.10,"包圍":.05,"防守":0,"均衡":.05},nameMod:{"龍飛陣":.05,"鳥翔陣":.05}},
+ rain:{typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.20},nameMod:{"方圓陣":.10,"地載陣":.10,"長蛇陣":-.10,"線形陣":-.10,"鶴翼陣":-.05}},
+ wind:{typeMod:{"機動":.15,"包圍":.10,"突破":.05,"均衡":0,"防守":-.05},nameMod:{"風揚陣":.15,"鳥翔陣":.15,"鶴翼陣":.15,"雁行陣":-.15,"線形陣":-.15,"長蛇陣":-.05}},
+ fog:{typeMod:{"包圍":.25,"均衡":.05,"防守":.05,"機動":-.10,"突破":-.20},nameMod:{"蛇蟠陣":.10,"雲垂陣":.10,"彎月陣":.10,"鋒矢陣":-.10,"柱形陣":-.10}},
+ snow:{typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.25},nameMod:{"方陣":.10,"大方陣":.10,"風揚陣":-.10,"鳥翔陣":-.10}},
+ storm:{typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":-.05,"機動":-.10},nameMod:{"天覆陣":.05,"地載陣":.05}}
+};
 
+/* Weather suitability averaged so each weather's mean modifier across the
+   18 formations is close to zero (roughly -2%..+1%): no weather is a
+   blanket buff or nerf, it only reshuffles which types are favoured. */
 var WEATHERS = [
- {id:"sun",name:"晴空",desc:"萬里無雲，視野清晰，衝鋒與機動都暢通無阻。",
-  typeMod:{"突破":.15,"機動":.10,"包圍":.05,"防守":0,"均衡":.05},
-  nameMod:{"龍飛陣":.05,"鳥翔陣":.05},
-  effects:[["突破陣 +15%","up"],["機動陣 +10%","up"],["包圍陣 +5%","up"],["龍飛／鳥翔再 +5%","up"]]},
+ {id:"sun",name:"晴空",desc:"萬里無雲，視野清晰，衝鋒與機動都暢通無阻，笨重陣形易被繞襲。",
+  typeMod:{"突破":.10,"機動":.05,"包圍":-.05,"防守":-.10,"均衡":0},
+  nameMod:{"龍飛陣":.05,"風揚陣":.05},
+  effects:[["突破陣 +10%","up"],["龍飛再 +5%","up"],["機動陣 +5%","up"],["風揚再 +5%","up"],["包圍陣 −5%","down"],["防守陣 −10%","down"]]},
  {id:"rain",name:"大雨",desc:"雨勢滂沱，地面泥濘，長陣首尾難顧，穩守者佔盡便宜。",
-  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.20},
-  nameMod:{"方圓陣":.10,"地載陣":.10,"長蛇陣":-.10,"線形陣":-.10,"鶴翼陣":-.05},
-  effects:[["防守陣 +20%","up"],["方圓／地載再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −20%","down"],["包圍陣 −5%","down"],["長蛇／線形再 −10%","down"],["突破陣 −10%","down"],["鶴翼再 −5%","down"]]},
+  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.15},
+  nameMod:{"方圓陣":.10,"大方陣":.10,"長蛇陣":-.10,"斜線陣":-.10,"鶴翼陣":-.05},
+  effects:[["防守陣 +20%","up"],["方圓／大方再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −15%","down"],["長蛇／斜線再 −10%","down"],["突破陣 −10%","down"],["包圍陣 −5%","down"],["鶴翼再 −5%","down"]]},
  {id:"wind",name:"狂風",desc:"狂風呼嘯，借風勢者如虎添翼，雁列與薄線卻被吹得七零八落。",
-  typeMod:{"機動":.15,"包圍":.10,"突破":.05,"均衡":0,"防守":-.05},
-  nameMod:{"風揚陣":.15,"鳥翔陣":.15,"鶴翼陣":.15,"雁行陣":-.15,"線形陣":-.15,"長蛇陣":-.05},
-  effects:[["風揚／鳥翔 +30%","up"],["鶴翼 +25%","up"],["機動陣 +15%","up"],["包圍陣 +10%","up"],["突破陣 +5%","up"],["雁行／線形再 −15%","down"],["長蛇再 −5%","down"],["防守陣 −5%","down"]]},
+  typeMod:{"機動":.10,"包圍":.05,"突破":0,"均衡":0,"防守":-.15},
+  nameMod:{"風揚陣":.15,"鶴翼陣":.15,"雁行陣":-.15,"斜線陣":-.10,"長蛇陣":-.05},
+  effects:[["風揚 +25%","up"],["鶴翼 +20%","up"],["機動陣 +10%","up"],["包圍陣 +5%","up"],["雁行再 −15%","down"],["斜線再 −10%","down"],["長蛇再 −5%","down"],["防守陣 −15%","down"]]},
  {id:"fog",name:"濃霧",desc:"濃霧鎖江，咫尺不辨。奇襲包圍如魚得水，直線衝鋒卻撞入迷陣。",
   typeMod:{"包圍":.25,"均衡":.05,"防守":.05,"機動":-.10,"突破":-.20},
   nameMod:{"蛇蟠陣":.10,"雲垂陣":.10,"彎月陣":.10,"鋒矢陣":-.10,"柱形陣":-.10},
   effects:[["包圍陣 +25%","up"],["蛇蟠／雲垂／彎月再 +10%","up"],["均衡／防守陣 +5%","up"],["突破陣 −20%","down"],["鋒矢／柱形再 −10%","down"],["機動陣 −10%","down"]]},
  {id:"snow",name:"飛雪",desc:"大雪紛飛，寒風刺骨，機動部隊寸步難行，厚重方陣巋然不動。",
-  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.25},
-  nameMod:{"方陣":.10,"大方陣":.10,"風揚陣":-.10,"鳥翔陣":-.10},
-  effects:[["防守陣 +20%","up"],["方陣／大方陣再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −25%","down"],["風揚／鳥翔再 −10%","down"],["突破陣 −10%","down"],["包圍陣 −5%","down"]]},
+  typeMod:{"防守":.20,"均衡":.05,"包圍":-.05,"突破":-.10,"機動":-.20},
+  nameMod:{"方陣":.10,"大方陣":.10,"風揚陣":-.10,"雁行陣":-.10},
+  effects:[["防守陣 +20%","up"],["方陣／大方陣再 +10%","up"],["均衡陣 +5%","up"],["機動陣 −20%","down"],["風揚／雁行再 −10%","down"],["突破陣 −10%","down"],["包圍陣 −5%","down"]]},
  {id:"storm",name:"雷雨",desc:"雷聲隆隆，軍心浮動。士氣隨雷聲起伏，唯均衡穩重之陣不受驚擾。",
   typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":-.05,"機動":-.10},
-  nameMod:{"天覆陣":.05,"地載陣":.05},
-  effects:[["均衡陣 +15%","up"],["天覆／地載再 +5%","up"],["包圍陣 +5%","up"],["每約 10 秒隨機一方士氣 ±6","down"],["機動陣 −10%","down"],["突破陣 −5%","down"]]}
+  nameMod:{"天覆陣":.05,"衡軛陣":.05},
+  effects:[["均衡陣 +15%","up"],["天覆／衡軛再 +5%","up"],["包圍陣 +5%","up"],["每約 10 秒隨機一方士氣 ±6","down"],["機動陣 −10%","down"],["突破陣 −5%","down"]]}
 ];
 
 
@@ -838,16 +809,12 @@ var RECOMMENDED = {
  "斜線陣":["spear","lightCav","longbow"],
  "鍥形陣":["heavyInf","heavyCav","bow"],
  "柱形陣":["shield","halberd","catapult"],
- "線形陣":["spear","lightInf","longbow"],
  "大方陣":["heavyInf","halberd","catapult"],
  "方陣":["shield","spear","crossbow"],
  "天覆陣":["hook","halberd","longbow"],
- "地載陣":["heavyInf","halberd","crossbow"],
  "風揚陣":["lightInf","lightCav","bow"],
  "雲垂陣":["shield","heavyInf","catapult"],
  "龍飛陣":["lightInf","heavyCav","longbow"],
- "虎翼陣":["hook","heavyCav","bow"],
- "鳥翔陣":["lightInf","lightCav","longbow"],
  "蛇蟠陣":["shield","halberd","catapult"]
 };
 function recommendedTroops(form){
@@ -1001,6 +968,7 @@ function shapePoints(kind){
   return p;
 }
 FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
+LEGACY_FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
 
 function shapeSVG(f,color,size){
   var zoneColors=["#e8c95a","#3fb6c9","#7f9fe8"];
@@ -1018,11 +986,16 @@ function esc(t){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
-function formationById(id){
-  return (typeof id==="number"&&id>=0&&id<FORMATIONS.length&&Math.floor(id)===id)?FORMATIONS[id]:null;
+function formationById(id,legacy){
+  if(typeof id!=="number"||Math.floor(id)!==id) return null;
+  if(legacy) return LEGACY_FORMATION_BY_ID[id]||null;
+  if(FORMATION_BY_ID[id]) return FORMATION_BY_ID[id];
+  var sub=DELETED_FORMATION_SUB[id];
+  return sub!=null?FORMATION_BY_ID[sub]:null;
 }
-function weatherMod(f,w){
-  var m = (w.typeMod[f.type]||0) + (w.nameMod[f.name]||0);
+function weatherMod(f,w,legacy){
+  var mods=legacy?(LEGACY_WEATHER_MODS[w.id]||w):w;
+  var m = (mods.typeMod[f.type]||0) + (mods.nameMod[f.name]||0);
   return Math.max(-0.3, Math.min(0.3, m));
 }
 function counterFactor(att,def){
@@ -1051,7 +1024,7 @@ function pick(arr){ return arr[Math.floor(brnd()*arr.length)]; }
 
 /* ================= state ================= */
 var state = {
-  weather:null, difficulty:"normal", selected:null, filter:"全部",
+  weather:null, difficulty:"normal", selected:null, filter:"突破",
   selectedTroops:{front:"shield",mid:"halberd",rear:"bow"}, troopsCustom:false, troopPickPos:0,
   wins:0, losses:0, streak:0, bestStreak:0,
   battle:null
@@ -1086,7 +1059,7 @@ function statHTML(label,val,cls){
 }
 function cardHTML(f,opts){
   opts = opts||{};
-  var m = weatherMod(f,state.weather);
+  var m = weatherMod(f,state.weather,opts.legacyStats);
   var wxCls = m>0.005?"wx-up":(m<-0.005?"wx-down":"wx-flat");
   var wxTxt = m>0.005?("天氣加成 "+pct(m)):(m<-0.005?("天氣不利 "+pct(m)):"天氣無影響");
   var beats = BEATS[f.type], weak = BEATEN_BY[f.type];
@@ -1110,10 +1083,18 @@ function cardHTML(f,opts){
     + '<div class="rec-line">推薦配兵：'+troopSummary(recommendedTroops(f))+'</div>';
 }
 
+function renderSelectedFormationTag(){
+  var tag=$("selectedFormationTag"); if(!tag) return;
+  var f=state.selected;
+  if(!f){ tag.textContent="未選陣"; tag.className="fp-selected"; return; }
+  tag.textContent="已選："+f.name+"（"+f.type+"陣）"+(f.type!==state.filter?" · 撳「"+f.type+"陣」查看":"");
+  tag.className="fp-selected has";
+}
 function renderGrid(){
+  renderSelectedFormationTag();
   var grid = $("formationGrid");
   grid.innerHTML = "";
-  FORMATIONS.filter(function(f){ return state.filter==="全部"||f.type===state.filter; })
+  FORMATIONS.filter(function(f){ return f.type===state.filter; })
   .forEach(function(f){
     var b = document.createElement("button");
     b.type="button"; b.className="card"+(state.selected===f?" selected":"");
@@ -1129,6 +1110,7 @@ function renderGrid(){
   });
 }
 function renderSelInfo(){
+  if(typeof updateGenPreview==="function"&&typeof GEN_CHOICE!=="undefined") updateGenPreview();
   var f=state.selected;
   var btn=$("startBtn");
   if(OL.mode==="online"){
@@ -1147,18 +1129,19 @@ function renderSelInfo(){
     return;
   }
   btn.textContent="開戰";
-  if(!f){ $("selInfo").textContent="尚未選陣 — 撳上面任何一個陣法卡。 · "+genSelText(); btn.disabled=true; return; }
+  if(!f){ $("selInfo").textContent="尚未選陣 — 喺「陣形選擇」撳一個陣法卡。 · "+genSelText(); btn.disabled=true; return; }
   var m=weatherMod(f,state.weather);
   $("selInfo").innerHTML = "已選 <b>"+f.name+"</b>（"+f.type+"）· "+state.weather.name+"適性 "+pct(m)+" · 攻 "+f.atk+" 守 "+f.def+" 機動 "+f.mob
     +'<br><span class="sel-troops">'+troopSummary(state.selectedTroops)+' · '+genSelText()+'</span>';
   btn.disabled=false;
 }
 function renderFilters(){
-  var types=["全部","突破","防守","包圍","機動","均衡"];
+  var types=["突破","機動","包圍","防守","均衡"];
   var box=$("filters"); box.innerHTML="";
   types.forEach(function(t){
     var b=document.createElement("button");
-    b.type="button"; b.textContent=t==="全部"?"全部 22 陣":t+"陣";
+    b.type="button"; b.textContent=t+"陣";
+    b.setAttribute("aria-pressed", state.filter===t?"true":"false");
     if(state.filter===t)b.className="on";
     b.addEventListener("click",function(){ state.filter=t; renderFilters(); renderGrid(); });
     box.appendChild(b);
@@ -1262,19 +1245,15 @@ $("helpWeather").innerHTML = WEATHERS.map(function(w){
   return "<li><b>"+w.name+"</b>："+w.effects.map(function(e){return e[0];}).join("；")+"</li>";
 }).join("");
 
-/* ================= generals & gacha ================= */
-/* Economy (user-specified): 5 free gold points once per player, +1 per battle
-   win, 1 point per draw (provisional price). Collection/gold persist in
-   localStorage; export/import save code for backup/transfer. */
-var DRAW_COST=1, FREE_GOLD=5, MAX_STARS=5;
-var RARITIES=[
- {id:"legend",name:"傳奇",rate:0.05,color:"#ffd24a"},
- {id:"epic",name:"史詩",rate:0.20,color:"#c9a7e8"},
- {id:"rare",name:"稀有",rate:0.35,color:"#6fc3e8"},
- {id:"common",name:"普通",rate:0.40,color:"#b8a888"}
-];
-var RARITY_BY_ID={};
-RARITIES.forEach(function(r){ RARITY_BY_ID[r.id]=r; });
+/* ================= generals (open roster) ================= */
+/* Gacha is temporarily removed (user, 2026-12-30): all 33 generals and all
+   8 personalities are freely selectable, no stars. The old gacha save
+   (localStorage "hb-generals-v1": gold/collection) is deliberately left
+   untouched in the background so it can be restored if gacha returns;
+   this code never writes it. Only the current general+personality choice
+   is persisted, under its own key. MAX_STARS only caps a legacy online
+   opponent's star value so both simulations stay identical. */
+var MAX_STARS=5;
 
 /* Effect mods (skill + personality share this shape; additive unless noted):
    dmgAll/dmgMelee/dmgRanged/dmgCav/dmgInf/dmgPole/dmgSiege attack bonus,
@@ -1289,7 +1268,7 @@ var PERSONALITIES=[
   mods:{defAll:0.04,moraleLossMul:0.85,dmgAll:-0.02}},
  {id:"aggressive",name:"激進",desc:"傷害 +6% · 受傷 +4%",
   mods:{dmgAll:0.06,defAll:-0.04}},
- {id:"cunning",name:"狡詐",desc:"機動 +1.5 · 變陣停攻時間 −45%（約 0.55 秒）· 傷害 +2% · 受傷 +2%",
+ {id:"cunning",name:"狡詐",desc:"機動 +1.5 · 變陣停攻時間 −45%（約 0.83 秒）· 傷害 +2% · 受傷 +2%",
   mods:{mobBonus:1.5,vulnMul:0.55,dmgAll:0.02,defAll:-0.02}},
  {id:"benevolent",name:"仁厚",desc:"士氣回復 +0.25/秒 · 士氣流失 −10% · 傷害 −4%",
   mods:{moraleRegen:0.25,moraleLossMul:0.9,dmgAll:-0.04}},
@@ -1309,7 +1288,7 @@ PERSONALITIES.forEach(function(p){ PERSONALITY_BY_ID[p.id]=p; });
    統率： all-army damage + morale steadiness. 武力： melee. 智謀： ranged + faster re-form. */
 var GENERALS=[
  ["cao-cao","曹操","中國","legend",98,72,96,"奸雄","全軍傷害 +4%，士氣流失 −10%",{dmgAll:0.04,moraleLossMul:0.9}],
- ["zhuge-liang","諸葛亮","中國","legend",95,60,100,"神機妙算","遠程傷害 +9%，變陣停攻時間 −40%（約 0.6 秒）",{dmgRanged:0.09,vulnMul:0.6}],
+ ["zhuge-liang","諸葛亮","中國","legend",95,60,100,"神機妙算","遠程傷害 +9%，變陣停攻時間 −40%（約 0.9 秒）",{dmgRanged:0.09,vulnMul:0.6}],
  ["alexander","亞歷山大大帝","希臘","legend",97,95,88,"馬其頓衝鋒","騎兵傷害 +10%，接戰頭 6 秒全軍傷害 +6%",{dmgCav:0.10,charge:0.06}],
  ["hannibal","漢尼拔·巴卡","迦太基","legend",96,85,97,"坎尼合圍","用包圍陣時傷害 +10%，打擊敵後軍 +6%",{formType:{"包圍":0.10},dmgToRear:0.06}],
  ["caesar","尤利烏斯·凱撒","羅馬","legend",98,88,94,"高盧征服者","步兵傷害 +8%，全軍機動 +1.5",{dmgInf:0.08,mobBonus:1.5}],
@@ -1323,7 +1302,7 @@ var GENERALS=[
  ["scipio","大西庇阿","羅馬","epic",94,84,92,"扎馬決戰","剋制敵陣時額外傷害 +6%，騎兵 +5%",{counterExtra:0.06,dmgCav:0.05}],
  ["augustus","奧古斯都","羅馬","epic",95,70,93,"元首","士氣流失 −15%，受傷 −4%，傷害 +2%",{moraleLossMul:0.85,defAll:0.04,dmgAll:0.02}],
  ["leonidas","列奧尼達一世","斯巴達","epic",90,96,72,"溫泉關死守","受傷 −6%，前軍再 −5%，士氣流失 −12%",{defAll:0.06,posDef:[0.05,0,0],moraleLossMul:0.88}],
- ["belisarius","貝利撒留","拜占庭","epic",95,86,94,"最後的羅馬人","傷害 +3%，變陣停攻時間 −30%（約 0.7 秒），受傷 −2%",{dmgAll:0.03,vulnMul:0.7,defAll:0.02}],
+ ["belisarius","貝利撒留","拜占庭","epic",95,86,94,"最後的羅馬人","傷害 +3%，變陣停攻時間 −30%（約 1.05 秒），受傷 −2%",{dmgAll:0.03,vulnMul:0.7,defAll:0.02}],
  ["richard","獅心王理查","英格蘭","epic",89,97,76,"獅心","近戰傷害 +7%，士氣回復 +0.2/秒",{dmgMelee:0.07,moraleRegen:0.2}],
  ["lu-xun","陸遜","中國","rare",90,68,94,"夷陵火燒","晴空時傷害 +7%，遠程 +5%",{weather:{sun:0.07},dmgRanged:0.05}],
  ["zhang-liao","張遼","中國","rare",90,92,80,"威震逍遙津","接戰頭 6 秒傷害 +7%，騎兵 +5%",{charge:0.07,dmgCav:0.05}],
@@ -1347,84 +1326,87 @@ var GENERALS=[
 });
 var GENERAL_BY_ID={};
 GENERALS.forEach(function(g){ GENERAL_BY_ID[g.id]=g; });
+/* Region tabs (user-specified split, 14 + 8 + 11 = 33). Order within each
+   tab follows the user's list. */
+var GENERAL_REGIONS=[
+ {id:"sanguo",name:"三國",ids:["cao-cao","zhuge-liang","sima-yi","zhou-yu","lu-xun","guan-yu","zhang-liao","lu-meng","deng-ai","jiang-wei","zhao-yun","zhang-fei","sun-ce","gan-ning"]},
+ {id:"europe",name:"歐洲",ids:["charlemagne","charles-martel","william","richard","edward-iii","black-prince","henry-v","joan"]},
+ {id:"mediterranean",name:"地中海",ids:["alexander","philip","hannibal","scipio","caesar","pompey","marius","augustus","leonidas","constantine","belisarius"]}
+];
+GENERAL_REGIONS.forEach(function(region){
+  region.ids.forEach(function(id){ if(GENERAL_BY_ID[id]) GENERAL_BY_ID[id].region=region.id; });
+});
 
-/* ---------- save (gold / collection / equipped) ---------- */
-var SAVE_KEY="hb-generals-v1";
+/* ---------- general choice (persisted) ---------- */
+var GEN_CHOICE_KEY="hb-general-choice-v1";
+var LEGACY_GACHA_KEY="hb-generals-v1"; /* read-only: never written/deleted */
 var storageOK=true;
-function defaultSave(){ return {v:1,gold:FREE_GOLD,free:true,coll:{},eq:null}; }
-function sanitizeSave(raw){
+function validChoice(raw){
   if(!raw||typeof raw!=="object") return null;
-  if(typeof raw.gold!=="number"||!isFinite(raw.gold)) return null;
-  if(!raw.coll||typeof raw.coll!=="object") return null;
-  var save={v:1,gold:Math.max(0,Math.min(99999,Math.floor(raw.gold))),free:true,coll:{},eq:null};
-  var keys=Object.keys(raw.coll);
-  if(keys.length>GENERALS.length*PERSONALITIES.length) return null;
-  keys.forEach(function(key){
-    var parts=String(key).split("|");
-    if(parts.length!==2) return;
-    if(!GENERAL_BY_ID[parts[0]]||!PERSONALITY_BY_ID[parts[1]]) return;
-    var stars=raw.coll[key];
-    if(typeof stars!=="number"||stars!==Math.floor(stars)) return;
-    save.coll[key]=Math.max(1,Math.min(MAX_STARS,stars));
-  });
-  if(typeof raw.eq==="string"&&save.coll[raw.eq]) save.eq=raw.eq;
-  return save;
+  var id=(typeof raw.id==="string"&&GENERAL_BY_ID[raw.id])?raw.id:null;
+  var p=(typeof raw.p==="string"&&PERSONALITY_BY_ID[raw.p])?raw.p:PERSONALITIES[0].id;
+  return {id:id,p:p};
 }
-function loadSave(){
+function loadGenChoice(){
   try{
-    var text=localStorage.getItem(SAVE_KEY);
+    var text=localStorage.getItem(GEN_CHOICE_KEY);
     if(text){
-      var parsed=null;
-      try{ parsed=sanitizeSave(JSON.parse(text)); }catch(e){ parsed=null; }
-      if(parsed) return parsed;
+      try{ var parsed=validChoice(JSON.parse(text)); if(parsed) return parsed; }catch(e){}
     }
-    var fresh=defaultSave(); /* free 5 points, granted once and persisted */
-    try{ localStorage.setItem(SAVE_KEY,JSON.stringify(fresh)); }
-    catch(e){ storageOK=false; }
-    return fresh;
-  }catch(e){
-    storageOK=false;
-    return defaultSave();
-  }
+    /* first run after gacha removal: carry over the previously equipped
+       general+personality from the legacy save, read-only */
+    var legacy=localStorage.getItem(LEGACY_GACHA_KEY);
+    if(legacy){
+      try{
+        var old=JSON.parse(legacy);
+        if(old&&typeof old.eq==="string"){
+          var parts=old.eq.split("|");
+          var carried=validChoice({id:parts[0],p:parts[1]});
+          if(carried&&carried.id) return carried;
+        }
+      }catch(e){}
+    }
+  }catch(e){ storageOK=false; }
+  return {id:null,p:PERSONALITIES[0].id};
 }
-var SAVE=loadSave();
-function persistSave(){
+var GEN_CHOICE=loadGenChoice();
+var genRegionTab=(GEN_CHOICE.id&&GENERAL_BY_ID[GEN_CHOICE.id].region)||GENERAL_REGIONS[0].id;
+function persistGenChoice(){
   if(!storageOK) return;
-  try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }
+  try{ localStorage.setItem(GEN_CHOICE_KEY,JSON.stringify(GEN_CHOICE)); }
   catch(e){ storageOK=false; renderGeneralPanel(); }
 }
 
 /* ---------- general resolution & effect mods ---------- */
-function resolveGeneral(data){
+/* Stars are cancelled: everyone fights at the same baseline (stars=1).
+   honorStars is only for a legacy (pre-v5) online opponent whose client
+   still applies its own star bonus; mirroring it keeps the deterministic
+   simulations identical. Values are always validated. */
+function resolveGeneral(data,honorStars){
   if(!data||typeof data!=="object") return null;
-  var def=GENERAL_BY_ID[data.id], pers=PERSONALITY_BY_ID[data.p], stars=data.s;
+  var def=GENERAL_BY_ID[data.id], pers=PERSONALITY_BY_ID[data.p];
   if(!def||!pers) return null;
-  if(typeof stars!=="number"||stars!==Math.floor(stars)||stars<1||stars>MAX_STARS) return null;
+  var stars=1;
+  if(honorStars){
+    if(typeof data.s!=="number"||data.s!==Math.floor(data.s)||data.s<1||data.s>MAX_STARS) return null;
+    stars=data.s;
+  }
   return {def:def,pers:pers,stars:stars,key:def.id+"|"+pers.id};
 }
 function equippedGeneral(){
-  if(!SAVE.eq||!SAVE.coll[SAVE.eq]) return null;
-  var parts=SAVE.eq.split("|");
-  return resolveGeneral({id:parts[0],p:parts[1],s:SAVE.coll[SAVE.eq]});
+  if(!GEN_CHOICE.id) return null;
+  return resolveGeneral({id:GEN_CHOICE.id,p:GEN_CHOICE.p});
 }
 function equippedGeneralData(){
   var gen=equippedGeneral();
-  return gen?{id:gen.def.id,p:gen.pers.id,s:gen.stars}:{id:"none"};
+  return gen?{id:gen.def.id,p:gen.pers.id,s:1}:{id:"none"};
 }
-function starsText(n){ return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,MAX_STARS-n); }
 function generalLabel(gen){
-  return gen.def.name+"（"+gen.pers.name+"）"+starsText(gen.stars);
+  return gen.def.name+"（"+gen.pers.name+"）";
 }
 function genSelText(){
   var gen=equippedGeneral();
   return gen?("主將 "+generalLabel(gen)):"未帶主將";
-}
-function collectionProgress(){
-  var seen={}, variants=0;
-  Object.keys(SAVE.coll).forEach(function(key){
-    seen[key.split("|")[0]]=true; variants++;
-  });
-  return {generals:Object.keys(seen).length,variants:variants};
 }
 
 function emptyMods(){
@@ -1460,7 +1442,7 @@ function buildGenMods(gen){
   mods.dmgRanged+=(gen.def.wisdom-80)*0.0014;
   mods.moraleLossMul*=1-(gen.def.lead-80)*0.004;
   mods.vulnMul*=1-(gen.def.wisdom-80)*0.006;
-  /* stars: +0.8% damage, +0.5% damage-taken reduction per star above 1 */
+  /* legacy stars only (old online opponent): normally stars=1, so zero */
   mods.dmgAll+=(gen.stars-1)*0.008;
   mods.defAll+=(gen.stars-1)*0.005;
   return mods;
@@ -1490,70 +1472,39 @@ function genDefenseFactor(mods,divIndex,troopsFrac){
   if(troopsFrac<0.4) f-=mods.lowHpDef;
   return f;
 }
-/* Formation-change rules (user-specified): unlimited changes, 7s cooldown
-   and 1s stop-attack, both in REAL seconds. Battle runs at fixed 2x, so
-   in battle-time that is 14s cooldown / 2s stop-attack. UI shows real s. */
+/* Formation-change rules (user-specified): unlimited changes, 15s cooldown
+   and 1.5s stop-attack, both in REAL seconds. Battle runs at fixed 2x, so
+   in battle-time that is 30s cooldown / 3s stop-attack (30000/3000
+   battle-ms). UI shows real seconds. Online opponents on v2/v3 still
+   simulate the old 7s/1s timing, so those battles run the old timing on
+   BOTH sides (b.oldChangeTiming) to keep the simulations identical. */
 var BATTLE_SPEED=2;
-var CHANGE_COOLDOWN_REAL=7, STOP_ATTACK_REAL=1;
-var CHANGE_COOLDOWN_BATTLE=CHANGE_COOLDOWN_REAL*BATTLE_SPEED; /* 14 */
-var STOP_ATTACK_BATTLE=STOP_ATTACK_REAL*BATTLE_SPEED;         /* 2 */
+var CHANGE_COOLDOWN_REAL=15, STOP_ATTACK_REAL=1.5;
+var CHANGE_COOLDOWN_BATTLE=CHANGE_COOLDOWN_REAL*BATTLE_SPEED; /* 30 */
+var STOP_ATTACK_BATTLE=STOP_ATTACK_REAL*BATTLE_SPEED;         /* 3 */
+var OLD_CHANGE_COOLDOWN_REAL=7, OLD_STOP_ATTACK_REAL=1;
+var OLD_CHANGE_COOLDOWN_BATTLE=OLD_CHANGE_COOLDOWN_REAL*BATTLE_SPEED; /* 14 */
+var OLD_STOP_ATTACK_BATTLE=OLD_STOP_ATTACK_REAL*BATTLE_SPEED;         /* 2 */
 var ONLINE_CHANGE_LEAD_BATTLE=4; /* 4000 battle-ms = 2 real s sync lead */
+function battleCooldownReal(b){ return (b&&b.oldChangeTiming)?OLD_CHANGE_COOLDOWN_REAL:CHANGE_COOLDOWN_REAL; }
+function battleCooldownBattle(b){ return (b&&b.oldChangeTiming)?OLD_CHANGE_COOLDOWN_BATTLE:CHANGE_COOLDOWN_BATTLE; }
 function stopAttackMul(mods){ return Math.max(0.25,Math.min(1.2,mods?mods.vulnMul:1)); }
-function stopAttackSeconds(side){ return STOP_ATTACK_BATTLE*stopAttackMul(side.genMods); }
-function stopAttackRealSeconds(mods){ return STOP_ATTACK_REAL*stopAttackMul(mods); }
+function stopAttackSeconds(side,b){ return ((b&&b.oldChangeTiming)?OLD_STOP_ATTACK_BATTLE:STOP_ATTACK_BATTLE)*stopAttackMul(side.genMods); }
+function stopAttackRealSeconds(mods,b){ return ((b&&b.oldChangeTiming)?OLD_STOP_ATTACK_REAL:STOP_ATTACK_REAL)*stopAttackMul(mods); }
 function legacyVulnSeconds(side){ return 3*(side.genMods?side.genMods.vulnMul:1); }
 function fmtRealSec(x){ return (Math.round(x*100)/100).toString(); }
 
-/* ---------- gacha ---------- */
-function rollGeneral(){
-  var r=Math.random(), rarity=RARITIES[RARITIES.length-1];
-  for(var i=0;i<RARITIES.length;i++){
-    if(r<RARITIES[i].rate){ rarity=RARITIES[i]; break; }
-    r-=RARITIES[i].rate;
-  }
-  var pool=GENERALS.filter(function(g){ return g.rarity===rarity.id; });
-  var def=pool[Math.floor(Math.random()*pool.length)];
-  var pers=PERSONALITIES[Math.floor(Math.random()*PERSONALITIES.length)];
-  return {def:def,pers:pers};
-}
-/* Deducts and applies immediately (before the egg animation) so closing the
-   modal mid-animation can't duplicate or lose a draw. Returns null if the
-   player cannot afford it. */
-function performDraws(count){
-  if(count<1||SAVE.gold<count*DRAW_COST) return null;
-  SAVE.gold-=count*DRAW_COST;
-  var results=[];
-  for(var i=0;i<count;i++){
-    var roll=rollGeneral();
-    var key=roll.def.id+"|"+roll.pers.id;
-    var existing=SAVE.coll[key];
-    var result={def:roll.def,pers:roll.pers,key:key,isNew:!existing,starUp:false,refunded:false,stars:1};
-    if(!existing){
-      SAVE.coll[key]=1; result.stars=1;
-    }else if(existing<MAX_STARS){
-      SAVE.coll[key]=existing+1; result.stars=existing+1; result.starUp=true;
-    }else{
-      result.stars=MAX_STARS; result.refunded=true;
-      SAVE.gold+=DRAW_COST; /* maxed duplicate converts back to 1 gold point */
-    }
-    results.push(result);
-  }
-  persistSave();
-  genChangedWhileReady();
-  return results;
-}
-
 /* single-player enemy general, by difficulty */
 function aiGeneral(){
-  var d=state.difficulty, r=Math.random(), table, starMin, starMax;
+  var d=state.difficulty, r=Math.random(), table;
   if(d==="easy"){
     if(r<0.7) return null;
-    table=[["common",0.7],["rare",0.3]]; starMin=1; starMax=1;
+    table=[["common",0.7],["rare",0.3]];
   }else if(d==="normal"){
     if(r<0.2) return null;
-    table=[["common",0.4],["rare",0.35],["epic",0.2],["legend",0.05]]; starMin=1; starMax=2;
+    table=[["common",0.4],["rare",0.35],["epic",0.2],["legend",0.05]];
   }else{
-    table=[["rare",0.25],["epic",0.45],["legend",0.3]]; starMin=2; starMax=4;
+    table=[["rare",0.25],["epic",0.45],["legend",0.3]];
   }
   var roll=Math.random(), rarityId=table[table.length-1][0];
   for(var i=0;i<table.length;i++){
@@ -1563,11 +1514,10 @@ function aiGeneral(){
   var pool=GENERALS.filter(function(g){ return g.rarity===rarityId; });
   var def=pool[Math.floor(Math.random()*pool.length)];
   var pers=PERSONALITIES[Math.floor(Math.random()*PERSONALITIES.length)];
-  var stars=starMin+Math.floor(Math.random()*(starMax-starMin+1));
-  return {def:def,pers:pers,stars:stars,key:def.id+"|"+pers.id};
+  return {def:def,pers:pers,stars:1,key:def.id+"|"+pers.id};
 }
 
-/* changing the equipped general (or its stars via a draw) while readied up
+/* changing the equipped general or personality while readied up
    online must un-ready, same as changing formation/troops */
 function genChangedWhileReady(){
   if(typeof OL!=="undefined"&&OL.mode==="online"&&OL.code&&OL.ready) olSetReady(false);
@@ -1598,240 +1548,85 @@ function generalPreviewText(gen){
 function genStatsHTML(def){
   return '<span class="gen-stats">統率 <b>'+def.lead+'</b> · 武力 <b>'+def.might+'</b> · 智謀 <b>'+def.wisdom+'</b></span>';
 }
+function regionName(id){
+  for(var i=0;i<GENERAL_REGIONS.length;i++) if(GENERAL_REGIONS[i].id===id) return GENERAL_REGIONS[i].name;
+  return "";
+}
+function updateGenPreview(){
+  var box=$("genPreview"); if(!box) return;
+  var gen=equippedGeneral();
+  box.textContent=gen?generalPreviewText(gen):"";
+}
 function renderGeneralPanel(){
   var box=$("genSummary"); if(!box) return;
-  var prog=collectionProgress();
-  $("genGold").textContent="金點 "+SAVE.gold;
-  $("genProgress").textContent="圖鑑 "+prog.generals+"/"+GENERALS.length;
   $("genStorageWarn").classList.toggle("hidden",storageOK);
   var gen=equippedGeneral();
   $("unequipBtn").classList.toggle("hidden",!gen);
   if(!gen){
-    box.innerHTML="未帶主將上陣。抽蛋請一位將領，喺圖鑑撳佢上陣——主將嘅三圍、特技同性格會影響全軍屬性。";
-    $("genPreview").textContent="";
-    return;
+    box.innerHTML="未帶主將上陣。喺下面三國／歐洲／地中海分頁揀一位將領，再配性格（已選性格：<b>"
+      +PERSONALITY_BY_ID[GEN_CHOICE.p].name+"</b>），或者不帶主將直接開戰。";
+  }else{
+    box.innerHTML='<span class="gen-big">'+gen.def.name+'</span> '
+      +'<span class="gen-stats">'+regionName(gen.def.region)+' · '+gen.def.faction+'</span><br>'
+      +'性格<b>'+gen.pers.name+'</b>（'+gen.pers.desc+'）<br>'
+      +genStatsHTML(gen.def)+'<br>'
+      +'特技「<b>'+gen.def.skill+'</b>」'+gen.def.skillDesc;
   }
-  var rar=RARITY_BY_ID[gen.def.rarity];
-  box.innerHTML='<span class="gen-big">'+gen.def.name+'</span> '
-    +'<span class="rar-tag rar-'+gen.def.rarity+'">'+rar.name+'</span> '
-    +'<span class="gen-stars">'+starsText(gen.stars)+'</span><br>'
-    +gen.def.faction+' · 性格<b>'+gen.pers.name+'</b>（'+gen.pers.desc+'）<br>'
-    +genStatsHTML(gen.def)+'<br>'
-    +'特技「<b>'+gen.def.skill+'</b>」'+gen.def.skillDesc;
-  $("genPreview").textContent=generalPreviewText(gen);
+  updateGenPreview();
+  $("genRegionTabs").innerHTML=GENERAL_REGIONS.map(function(region){
+    return '<button type="button" data-region="'+region.id+'"'
+      +(region.id===genRegionTab?' class="on" aria-pressed="true"':' aria-pressed="false"')
+      +'>'+region.name+'（'+region.ids.length+'）</button>';
+  }).join("");
+  var region=GENERAL_REGIONS.filter(function(r){return r.id===genRegionTab;})[0]||GENERAL_REGIONS[0];
+  $("genGrid").innerHTML=region.ids.map(function(id){
+    var def=GENERAL_BY_ID[id], selected=GEN_CHOICE.id===id;
+    return '<button type="button" class="gen-card'+(selected?" selected":"")+'" data-general="'+id+'" aria-pressed="'+selected+'">'
+      +'<div class="gc-name">'+def.name+(selected?" · 上陣中":"")+'</div>'
+      +'<div class="gc-meta">'+def.faction+'</div>'
+      +genStatsHTML(def)
+      +'<div class="gc-skill">「<b>'+def.skill+'</b>」'+def.skillDesc+'</div></button>';
+  }).join("");
+  $("persGrid").innerHTML=PERSONALITIES.map(function(p){
+    var selected=GEN_CHOICE.p===p.id;
+    return '<button type="button" class="pers-btn'+(selected?" selected":"")+'" data-personality="'+p.id+'" aria-pressed="'+selected+'">'
+      +'<span class="v-head">'+p.name+(selected?" · 已選":"")+'</span><br>'
+      +'<span class="v-desc">'+p.desc+'</span></button>';
+  }).join("");
 }
-function equipGeneral(key){
-  SAVE.eq=(SAVE.eq===key)?null:key;
-  persistSave();
+function setGenChoice(id,p){
+  GEN_CHOICE={id:id,p:p};
+  persistGenChoice();
   renderGeneralPanel();
-  renderCollection();
   renderSelInfo();
   genChangedWhileReady();
 }
-$("drawOpenBtn").addEventListener("click",function(){
-  resetEgg();
-  $("drawResults").innerHTML="";
-  renderGacha();
-  $("gachaModal").classList.remove("hidden");
+$("genRegionTabs").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-region]");
+  if(!btn) return;
+  genRegionTab=btn.getAttribute("data-region");
+  renderGeneralPanel();
 });
-$("collectionOpenBtn").addEventListener("click",function(){
-  renderCollection();
-  $("collectionModal").classList.remove("hidden");
+$("genGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-general]");
+  if(!btn) return;
+  setGenChoice(btn.getAttribute("data-general"),GEN_CHOICE.p);
+});
+$("persGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-personality]");
+  if(!btn) return;
+  setGenChoice(GEN_CHOICE.id,btn.getAttribute("data-personality"));
 });
 $("unequipBtn").addEventListener("click",function(){
-  if(SAVE.eq) equipGeneral(SAVE.eq);
-});
-
-/* ---------- gacha modal ---------- */
-var drawBusy=false;
-function resetEgg(){
-  var egg=$("eggEl");
-  egg.className="egg";
-  $("eggGlow").style.background="";
-}
-function renderGacha(){
-  var prog=collectionProgress();
-  $("gachaGold").textContent="金點 "+SAVE.gold;
-  $("gachaProgress").textContent="圖鑑 "+prog.generals+"/"+GENERALS.length+" · "+prog.variants+" 個版本";
-  var b1=$("draw1Btn"), b5=$("draw5Btn"), bAll=$("drawAllBtn");
-  b1.disabled=drawBusy||SAVE.gold<DRAW_COST;
-  b1.textContent="抽一次（"+DRAW_COST+" 金點）";
-  b5.disabled=drawBusy||SAVE.gold<5*DRAW_COST;
-  b5.textContent="連抽五次（"+(5*DRAW_COST)+" 金點）";
-  bAll.disabled=drawBusy||SAVE.gold<2*DRAW_COST;
-  bAll.textContent="全部抽晒（"+SAVE.gold+" 金點）";
-  $("gachaHint").textContent=SAVE.gold<DRAW_COST
-    ?"金點不足 — 贏一場對戰（單人或連線）即 +1 金點，再返嚟抽蛋請將。"
-    :"贏一場對戰 +1 金點。性格同特技嘅加成會喺開戰前嘅主將預覽度顯示。";
-  $("gachaRates").innerHTML="<h3>抽出機率</h3>"+RARITIES.map(function(r){
-    var count=GENERALS.filter(function(g){ return g.rarity===r.id; }).length;
-    return '<div class="rate-row"><span><span class="rar-tag rar-'+r.id+'">'+r.name+'</span> '+count+' 位將領</span><b>'+Math.round(r.rate*100)+'%</b></div>';
-  }).join("");
-  $("gachaPool").innerHTML="<h3>將領池（共 "+GENERALS.length+" 位）</h3>"+RARITIES.map(function(r){
-    var names=GENERALS.filter(function(g){ return g.rarity===r.id; })
-      .map(function(g){ return g.name; }).join("、");
-    return '<p class="pool-line"><b style="color:'+r.color+'">'+r.name+'</b>：'+names+'</p>';
-  }).join("");
-}
-function revealCardHTML(result,index){
-  var rar=RARITY_BY_ID[result.def.rarity];
-  var badge=result.isNew?'<span class="draw-badge db-new">新將領</span>'
-    :result.starUp?'<span class="draw-badge db-star">升階至 '+result.stars+' 星</span>'
-    :'<span class="draw-badge db-refund">已滿星 · 返還 1 金點</span>';
-  return '<div class="reveal-card" style="border-color:'+rar.color+';animation-delay:'+(index*0.12)+'s">'
-    +'<div class="rc-name">'+result.def.name+'</div>'
-    +'<div class="rc-meta"><span class="rar-tag rar-'+result.def.rarity+'">'+rar.name+'</span> '
-    +result.def.faction+' · 性格<b>'+result.pers.name+'</b></div>'
-    +'<div class="gen-stars">'+starsText(result.stars)+'</div>'
-    +genStatsHTML(result.def)
-    +'<div class="rc-skill">「<b>'+result.def.skill+'</b>」'+result.def.skillDesc+'</div>'
-    +'<div class="rc-skill">性格：'+result.pers.desc+'</div>'
-    +badge+'</div>';
-}
-function doDraw(count){
-  if(drawBusy) return;
-  var results=performDraws(count);
-  if(!results){ renderGacha(); return; }
-  drawBusy=true;
-  $("drawResults").innerHTML="";
-  var egg=$("eggEl");
-  egg.className="egg shaking";
-  var best=results.slice().sort(function(a,b){
-    return RARITIES.findIndex(function(r){return r.id===a.def.rarity;})
-         - RARITIES.findIndex(function(r){return r.id===b.def.rarity;});
-  })[0];
-  var glowColor=RARITY_BY_ID[best.def.rarity].color;
-  renderGacha();
-  renderGeneralPanel();
-  setTimeout(function(){
-    egg.classList.remove("shaking");
-    $("eggGlow").style.background="radial-gradient(circle,"+glowColor+"88,transparent 65%)";
-    egg.classList.add("cracked");
-  },850);
-  setTimeout(function(){
-    $("drawResults").innerHTML=results.map(revealCardHTML).join("");
-    drawBusy=false;
-    renderGacha();
-    renderGeneralPanel();
-    renderSelInfo();
-    if(!$("collectionModal").classList.contains("hidden")) renderCollection();
-  },1400);
-}
-$("draw1Btn").addEventListener("click",function(){ doDraw(1); });
-$("draw5Btn").addEventListener("click",function(){ doDraw(5); });
-$("drawAllBtn").addEventListener("click",function(){ doDraw(SAVE.gold); });
-$("gachaClose").addEventListener("click",function(){
-  $("gachaModal").classList.add("hidden");
-});
-
-/* ---------- collection modal ---------- */
-function renderCollection(){
-  var grid=$("collectionGrid"); if(!grid) return;
-  var prog=collectionProgress();
-  $("collectionProgress").textContent="已收集 "+prog.generals+"/"+GENERALS.length
-    +" 位將領 · "+prog.variants+" 個性格版本 · 金點 "+SAVE.gold
-    +"。撳已擁有嘅性格版本上陣做主將，再撳一次卸下。";
-  /* owned generals first so equipping doesn't mean scrolling past silhouettes */
-  var ordered=GENERALS.map(function(def,i){ return {def:def,i:i}; }).sort(function(a,b){
-    var ao=PERSONALITIES.some(function(p){ return SAVE.coll[a.def.id+"|"+p.id]; })?0:1;
-    var bo=PERSONALITIES.some(function(p){ return SAVE.coll[b.def.id+"|"+p.id]; })?0:1;
-    return (ao-bo)||(a.i-b.i);
-  }).map(function(x){ return x.def; });
-  grid.innerHTML=ordered.map(function(def){
-    var rar=RARITY_BY_ID[def.rarity];
-    var variants=PERSONALITIES.filter(function(p){ return SAVE.coll[def.id+"|"+p.id]; });
-    if(!variants.length){
-      return '<div class="coll-card unowned"><div class="coll-silhouette">？</div>'
-        +'<div class="rc-meta" style="text-align:center"><span class="rar-tag rar-'+def.rarity+'">'+rar.name+'</span> '
-        +def.faction+' · 未獲得</div></div>';
-    }
-    var hasEquipped=variants.some(function(p){ return SAVE.eq===def.id+"|"+p.id; });
-    var html='<div class="coll-card'+(hasEquipped?" has-equipped":"")+'" style="border-color:'+rar.color+'">'
-      +'<div class="rc-name" style="font-family:\'Noto Serif TC\',serif;font-size:19px;font-weight:900">'+def.name+'</div>'
-      +'<div class="rc-meta" style="font-size:12px;color:var(--ink-dim)"><span class="rar-tag rar-'+def.rarity+'">'+rar.name+'</span> '+def.faction+'</div>'
-      +genStatsHTML(def)
-      +'<div class="rc-skill" style="font-size:12.5px;color:var(--ink-dim)">「<b style="color:var(--gold-bright)">'+def.skill+'</b>」'+def.skillDesc+'</div>';
-    variants.forEach(function(p){
-      var key=def.id+"|"+p.id, stars=SAVE.coll[key], isEq=SAVE.eq===key;
-      html+='<button type="button" class="variant-btn'+(isEq?" equipped":"")+'" data-equip="'+key+'">'
-        +'<span class="v-head">'+p.name+' <span class="gen-stars">'+starsText(stars)+'</span>'
-        +(isEq?" · 上陣中":" · 撳上陣")+'</span><br>'
-        +'<span class="v-desc">'+p.desc+'</span></button>';
-    });
-    return html+"</div>";
-  }).join("");
-}
-$("collectionGrid").addEventListener("click",function(e){
-  var btn=e.target.closest("[data-equip]");
-  if(btn) equipGeneral(btn.getAttribute("data-equip"));
-});
-$("collectionClose").addEventListener("click",function(){
-  $("collectionModal").classList.add("hidden");
-});
-
-/* save code export / import */
-var importArmed=false;
-function resetImportArm(){
-  importArmed=false;
-  $("importSaveBtn").textContent="匯入存檔碼";
-}
-$("exportSaveBtn").addEventListener("click",function(){
-  var code="HB1."+btoa(JSON.stringify(SAVE));
-  var ta=$("saveCodeText");
-  ta.value=code;
-  resetImportArm();
-  function done(){ $("saveCodeMsg").textContent="存檔碼已產生並複製，保存好佢，換機或清資料後貼返嚟匯入。"; }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code).then(done).catch(function(){
-      ta.select();
-      $("saveCodeMsg").textContent="存檔碼已產生，請手動複製上面成段文字保存。";
-    });
-  }else{
-    ta.select();
-    $("saveCodeMsg").textContent="存檔碼已產生，請手動複製上面成段文字保存。";
-  }
-});
-$("saveCodeText").addEventListener("input",resetImportArm);
-$("importSaveBtn").addEventListener("click",function(){
-  var text=$("saveCodeText").value.trim();
-  if(!text){ $("saveCodeMsg").textContent="請先貼上存檔碼。"; return; }
-  if(!importArmed){
-    importArmed=true;
-    this.textContent="確認覆蓋匯入？";
-    $("saveCodeMsg").textContent="匯入會覆蓋現有金點同收藏，確認無誤再撳一次。";
-    return;
-  }
-  resetImportArm();
-  var parsed=null;
-  try{
-    var body=text.indexOf("HB1.")===0?text.slice(4):text;
-    parsed=sanitizeSave(JSON.parse(atob(body)));
-  }catch(e){ parsed=null; }
-  if(!parsed){
-    $("saveCodeMsg").textContent="存檔碼唔正確，匯入失敗，現有收藏無受影響。";
-    return;
-  }
-  SAVE=parsed;
-  persistSave();
-  renderGeneralPanel();
-  renderCollection();
-  renderSelInfo();
-  genChangedWhileReady();
-  var prog=collectionProgress();
-  $("saveCodeMsg").textContent="匯入成功：金點 "+SAVE.gold+"，圖鑑 "+prog.generals+"/"+GENERALS.length+"。";
+  setGenChoice(null,GEN_CHOICE.p);
 });
 
 /* help text */
 $("helpGenerals").innerHTML=
   "<ul>"
-  +"<li>每位玩家首次免費有 <b>5 金點</b>；之後<b>每贏一場對戰 +1 金點</b>（單人、連線都計，輸／認輸唔派）。抽蛋暫定 <b>1 金點一次</b>，金點唔夠時抽蛋掣會停用。</li>"
-  +"<li>將領池共 <b>"+GENERALS.length+" 位</b>，稀有度機率："
-  +RARITIES.map(function(r){ return r.name+" "+Math.round(r.rate*100)+"%"; }).join("、")
-  +"。稀有度愈高三圍總量愈高。</li>"
-  +"<li>每次抽出隨機配一個<b>性格</b>，同一將領唔同性格係唔同收藏品、獨立升階；抽到完全相同將領＋性格會<b>升星</b>（最高 "+MAX_STARS+" 星，每星傷害 +0.8%、受傷 −0.5%），滿星重複返還 1 金點。</li>"
-  +"<li>開戰前喺圖鑑揀一位做<b>主將</b>（亦可唔帶）。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技同性格效果，總加成約 ±5–12%，主將面板有預覽。</li>"
-  +"<li>單人敵方會按難度帶將領（簡單多數唔帶，困難帶強將高星）；連線雙方主將保密，開戰先揭曉。</li>"
-  +"<li>金點同收藏會自動保存喺呢個瀏覽器；換機前喺圖鑑<b>匯出存檔碼</b>備份。</li>"
+  +"<li>共 <b>"+GENERALS.length+" 位將領</b>全部開放，分三國（14 位）、歐洲（8 位）、地中海（11 位）三個分頁；任何一位都可以自由配搭 8 種性格，亦可以不帶主將。無星數，人人同一基準。</li>"
+  +"<li>開戰前揀一位做<b>主將</b>。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技同性格效果，總加成約 ±5–12%，主將面板有預覽，選擇會保存。</li>"
+  +"<li>單人敵方會按難度帶將領同性格（簡單多數唔帶，困難帶強將）；連線雙方主將同性格保密，開戰先揭曉。</li>"
   +"</ul><p>八種性格：</p><ul>"
   +PERSONALITIES.map(function(p){ return "<li><b>"+p.name+"</b>："+p.desc+"</li>"; }).join("")
   +"</ul>";
@@ -1934,7 +1729,7 @@ function aiMaybeChange(b){
   var desperate=b.enemy.morale<38||b.enemy.troops<b.player.troops*0.62;
   if(desperate) threshold*=0.55;
   if(best-cur>threshold){
-    applyFormationChange(b.enemy,enemyPickChange(b),b.time,b.time+CHANGE_COOLDOWN_BATTLE);
+    applyFormationChange(b.enemy,enemyPickChange(b),b.time,b.time+battleCooldownBattle(b));
   }
 }
 
@@ -1987,11 +1782,12 @@ function startBattle(opts){
     player:makeSide(playerForm,true,playerTroops,playerGeneral),
     enemy:makeSide(enemyForm,false,enemyTroops,enemyGeneral),
     time:0, speed:BATTLE_SPEED, paused:false, over:false,
-    legacyChange:!!opts.legacyChange,
+    legacyChange:!!opts.legacyChange, legacyStats:!!opts.legacyStats,
+    oldChangeTiming:!!opts.oldChangeTiming,
     playerChangeSeq:0, remoteSeqSeen:0, remoteLastChangeAtMs:-Infinity,
     aiNextCheckAt:(state.difficulty==="hard"?9:(state.difficulty==="easy"?20:14)),
     nextEventAt:10, lastFlavor:"", lastThunder:0, advance:0, flash:0, volleyDone:false,
-    surrenderArmed:false, goldAwarded:false,
+    surrenderArmed:false,
     online:online, role:opts.role||null,
     playerName:opts.playerName||"我軍", enemyName:opts.enemyName||"敵軍",
     enemyMult:online?1:DIFFS[state.difficulty].mult,
@@ -2011,8 +1807,8 @@ function startBattle(opts){
   $("battleWx").textContent=state.weather.name+" · "+(online?"連線對戰":DIFFS[state.difficulty].label);
   $("pWho").textContent=online?("我軍 · "+b.playerName):"我 軍";
   $("eWho").textContent=online?("對手 · "+b.enemyName):"敵 軍";
-  $("pGenName").textContent=playerGeneral?("主將 "+playerGeneral.def.name+"（"+playerGeneral.pers.name+"）★"+playerGeneral.stars):"無主將";
-  $("eGenName").textContent=enemyGeneral?("主將 "+enemyGeneral.def.name+"（"+enemyGeneral.pers.name+"）★"+enemyGeneral.stars):"無主將";
+  $("pGenName").textContent=playerGeneral?("主將 "+generalLabel(playerGeneral)):"無主將";
+  $("eGenName").textContent=enemyGeneral?("主將 "+generalLabel(enemyGeneral)):"無主將";
   $("pauseBtn").classList.toggle("hidden",online);
   $("leaveResultBtn").classList.add("hidden");
   var againBtn=$("againBtn"); againBtn.disabled=false; againBtn.textContent="再戰一場";
@@ -2030,13 +1826,16 @@ function startBattle(opts){
   logMsg("主將揭曉：我軍"+(playerGeneral?("<b>"+generalLabel(playerGeneral)+"</b>「"+playerGeneral.def.skill+"」— "+playerGeneral.def.skillDesc):"無主將")
     +"；"+(online?esc(b.enemyName):"敵軍")+(enemyGeneral?("<b>"+generalLabel(enemyGeneral)+"</b>「"+enemyGeneral.def.skill+"」— "+enemyGeneral.def.skillDesc):"無主將")+"。","gold");
   if(opts.generalsDisabledNote) logMsg(opts.generalsDisabledNote,"bad");
+  if(opts.oldGeneralStarsNote) logMsg(opts.oldGeneralStarsNote,"bad");
+  if(b.legacyStats) logMsg("對方版本較舊（18 陣更新之前），今場雙方用<b>舊陣法屬性同舊天氣適性</b>，確保兩邊戰況一致。請對方更新到最新版，先用到新平衡。","bad");
   if(b.legacyChange) logMsg("對方版本較舊（只識一次變陣），今場雙方跟<b>舊規則</b>：每人一次變陣，變陣後防禦大減。請對方更新到最新版，先用到無限變陣。","bad");
+  else if(b.oldChangeTiming) logMsg("對方版本較舊（15 秒冷卻更新之前），今場雙方跟<b>舊變陣時間</b>：無限次，每次確認後冷卻 "+OLD_CHANGE_COOLDOWN_REAL+" 秒、停攻 "+OLD_STOP_ATTACK_REAL+" 秒，確保兩邊戰況一致。請對方更新到最新版，先用到冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒。","bad");
   else logMsg("變陣規則：<b>無限次</b>，每次確認後冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒（防守照常）。");
   var cf=counterFactor(playerForm,enemyForm);
   if(cf>1) logMsg(playerForm.name+"正剋"+enemyForm.name+"，我軍傷害 +25%！","good");
   else if(cf<1) logMsg(enemyForm.name+"剋制"+playerForm.name+"，我軍傷害 −20%——諗定變陣時機。","bad");
   else logMsg("兩陣勢均力敵，勝負看天氣與臨場變陣。");
-  var pm=weatherMod(playerForm,state.weather), em=weatherMod(enemyForm,state.weather);
+  var pm=weatherMod(playerForm,state.weather,b.legacyStats), em=weatherMod(enemyForm,state.weather,b.legacyStats);
   logMsg(state.weather.name+"之下：我軍陣法適性 "+pct(pm)+"，敵軍 "+pct(em)+"。前軍先接戰，後軍遠程先射。", pm>=em?"good":"bad");
   [ [b.player,"我軍"],[b.enemy,"敵軍"] ].forEach(function(t){
     t[0].divisions.forEach(function(d){
@@ -2112,7 +1911,11 @@ function divisionDamage(att,def,b){
     var effAtk=troop.atk+att.form.atk*0.35+troop.mob*0.12;
     var power=4.0*(0.65+effAtk/15)*aliveScale*jitter;
     power*=counterFactor(att.form,def.form);
-    power*=(1+weatherMod(att.form,state.weather));
+    power*=(1+weatherMod(att.form,state.weather,b.legacyStats));
+    /* mobility deals damage (flanking): each mob point above/below 7 is
+       worth about an atk point, so equal-total formations stay balanced.
+       Legacy battles keep the old model (mob had no damage effect). */
+    if(!b.legacyStats) power*=(1+(att.form.mob-7)*0.017);
     power*=(1+positionMod(troop,div.index));
     power*=(1+troopWeatherMod(troop,state.weather));
     power*=(0.72+att.morale/320);
@@ -2138,7 +1941,7 @@ function divisionDamage(att,def,b){
     split.forEach(function(share,i){
       if(share<=0) return;
       var defDiv=def.divisions[i];
-      var effDef=defDiv.troop.def+def.form.def*0.35;
+      var effDef=defDiv.troop.def+def.form.def*(b.legacyStats?0.35:0.355);
       if(troop.id==="crossbow"&&isArmored(defDiv.troop)) effDef*=0.7; /* armour piercing */
       var dmg=power*share/(0.65+effDef/15);
       dmg*=troopMatchup(troop,defDiv.troop,att.form,def.form);
@@ -2219,7 +2022,7 @@ function applyPendingChanges(b){
   });
 }
 /* effectTime/cooldownUntil are battle-time seconds. Cooldown runs from the
-   moment of confirmation (online: effect minus the sync lead); the 1s
+   moment of confirmation (online: effect minus the sync lead); the
    stop-attack runs from when the new formation takes effect. */
 function applyFormationChange(side,form,effectTime,cooldownUntil){
   var b=state.battle; if(!b)return;
@@ -2229,16 +2032,16 @@ function applyFormationChange(side,form,effectTime,cooldownUntil){
   if(b.legacyChange){
     side.vulnUntil=effectTime+legacyVulnSeconds(side);
   }else{
-    side.stopAttackUntil=effectTime+stopAttackSeconds(side);
+    side.stopAttackUntil=effectTime+stopAttackSeconds(side,b);
     side.cooldownUntil=Math.max(side.cooldownUntil||0,
-      cooldownUntil!=null?cooldownUntil:effectTime+CHANGE_COOLDOWN_BATTLE);
+      cooldownUntil!=null?cooldownUntil:effectTime+battleCooldownBattle(b));
   }
   retarget(side,canvasW,canvasH,b.advance);
   var cf=counterFactor(form,(side.isPlayer?b.enemy:b.player).form);
-  var stopReal=fmtRealSec(stopAttackRealSeconds(side.genMods));
+  var stopReal=fmtRealSec(stopAttackRealSeconds(side.genMods,b));
   if(side.isPlayer){
     logMsg("我軍第 "+side.changeCount+" 次變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣），三軍兵種同主將不變重新排陣"+(cf>1?"，正剋對方陣法！":cf<1?"，惟仍被對方所剋。":"。")
-      +(b.legacyChange?"重整期間防禦大減！":"全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+CHANGE_COOLDOWN_REAL+" 秒。"),"gold");
+      +(b.legacyChange?"重整期間防禦大減！":"全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+battleCooldownReal(b)+" 秒。"),"gold");
     $("fieldFlag").textContent="我軍變陣："+form.name;
   }else{
     logMsg((b.online?esc(b.enemyName):"敵軍")+"第 "+side.changeCount+" 次變陣！由"+old.name+"轉為<b>"+form.name+"</b>（"+form.type+"陣）"
@@ -2427,15 +2230,10 @@ function updateHUD(){
 
 function endBattle(won,reason){
   var b=state.battle; if(!b||b.over)return;
-  b.over=true;
+  b.over=true; b.playerWon=won; b.overRealAt=performance.now();
   $("changeModal").classList.add("hidden");
   if(won){ state.wins++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); }
   else{ state.losses++; state.streak=0; }
-  if(won&&!b.goldAwarded){
-    b.goldAwarded=true;
-    SAVE.gold+=1; persistSave(); renderGeneralPanel();
-    logMsg("勝利獎勵：<b>+1 金點</b>（現有 "+SAVE.gold+" 點），可以去抽蛋請將領！","gold");
-  }
   renderRecord();
   logMsg(won?"敵軍潰敗，我軍大捷！":"我軍敗退，鳴金收兵。",won?"good":"bad");
   $("fieldFlag").textContent=won?"大捷":"敗退";
@@ -2460,7 +2258,6 @@ function endBattle(won,reason){
     +row("變陣次數","我軍 "+b.player.changeCount+" 次 · "+(b.online?"對方":"敵軍")+" "+b.enemy.changeCount+" 次")
     +row("關鍵轉折",turn.join("；"))
     +row("剩餘兵力","我軍 "+Math.ceil(b.player.troops)+" · 敵軍 "+Math.ceil(b.enemy.troops))
-    +(won?row("勝利獎勵","+1 金點（現有 "+SAVE.gold+" 點）"):"")
     +row("戰績",state.wins+" 勝 "+state.losses+" 負 · 連勝 "+state.streak);
   function row(k,v){ return "<div><span>"+k+"</span><span>"+v+"</span></div>"; }
   setTimeout(function(){ $("resultModal").classList.remove("hidden"); },900);
@@ -2503,6 +2300,35 @@ $("surrenderBtn").addEventListener("click",function(){
 
 /* change formation */
 var wasPausedBeforeChange=false;
+var changeTab="突破";
+function renderChangeTabs(){
+  var types=["突破","機動","包圍","防守","均衡"];
+  var box=$("changeTabs"); box.innerHTML="";
+  types.forEach(function(t){
+    var n=FORMATIONS.filter(function(f){return f.type===t;}).length;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.textContent=t+"（"+n+"）";
+    btn.setAttribute("aria-pressed", changeTab===t?"true":"false");
+    if(changeTab===t)btn.className="on";
+    btn.addEventListener("click",function(){ changeTab=t; renderChangeTabs(); renderChangeGrid(); });
+    box.appendChild(btn);
+  });
+}
+function renderChangeGrid(){
+  var b=state.battle; if(!b)return;
+  var grid=$("changeGrid"); grid.innerHTML="";
+  FORMATIONS.filter(function(f){return f.type===changeTab;}).forEach(function(f){
+    var btn=document.createElement("button");
+    btn.type="button";
+    var isCurrent=f.id===b.player.form.id;
+    btn.className="card"+(isCurrent?" current":"");
+    btn.disabled=isCurrent;
+    btn.innerHTML=cardHTML(f,{predictAgainst:b.enemy.form,legacyStats:b.legacyStats})
+      +(isCurrent?'<div class="counter">使用中</div>':"");
+    btn.addEventListener("click",function(){ doPlayerChange(f); });
+    grid.appendChild(btn);
+  });
+}
 function canPlayerChange(b){
   if(!b||b.over) return false;
   if(b.legacyChange) return b.player.changeCount+pendingChangeCount(b,b.player)<1;
@@ -2512,24 +2338,16 @@ $("changeBtn").addEventListener("click",function(){
   var b=state.battle; if(!canPlayerChange(b))return;
   wasPausedBeforeChange=b.paused;
   if(!b.online) b.paused=true;
-  var stopReal=fmtRealSec(stopAttackRealSeconds(b.player.genMods));
+  var stopReal=fmtRealSec(stopAttackRealSeconds(b.player.genMods,b));
   $("changeHint").innerHTML=(b.legacyChange
     ? "<b>舊規則（對方版本較舊）：</b>全場只可以變陣<b>一次</b>，變陣後重整期間防禦大減。對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。"+(b.online?"<b>變陣期間戰鬥繼續進行，唔會暫停！</b>確認後指令約 2 秒後生效並同步俾對方。":"")
     : b.online
-    ? "<b>變陣期間戰鬥繼續進行，唔會暫停！</b>對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認一刻起計冷卻 "+CHANGE_COOLDOWN_REAL+" 秒，指令約 2 秒後生效並同步俾對方，生效後全軍停攻 "+stopReal+" 秒（防守照常）。取消唔扣冷卻。"
-    : "戰鬥已暫停。敵軍現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認後全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+CHANGE_COOLDOWN_REAL+" 秒先可以再變；取消唔扣冷卻、唔停攻。");
+    ? "<b>變陣期間戰鬥繼續進行，唔會暫停！</b>對方現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認一刻起計冷卻 "+battleCooldownReal(b)+" 秒，指令約 2 秒後生效並同步俾對方，生效後全軍停攻 "+stopReal+" 秒（防守照常）。取消唔扣冷卻。"
+    : "戰鬥已暫停。敵軍現為<b>"+b.enemy.form.name+"</b>（"+b.enemy.form.type+"陣），天氣<b>"+state.weather.name+"</b>。變陣<b>無限次</b>：確認後全軍停攻 "+stopReal+" 秒（防守照常），冷卻 "+battleCooldownReal(b)+" 秒先可以再變；取消唔扣冷卻、唔停攻。");
   $("changeCancel").textContent=b.online?"取消，唔變住":"取消，繼續戰鬥";
-  var grid=$("changeGrid"); grid.innerHTML="";
-  FORMATIONS.forEach(function(f){
-    var btn=document.createElement("button");
-    btn.type="button";
-    var isCurrent=f===b.player.form;
-    btn.className="card"+(isCurrent?" current":"");
-    btn.disabled=isCurrent;
-    btn.innerHTML=cardHTML(f,{predictAgainst:b.enemy.form})+(isCurrent?'<div class="counter">現用陣法</div>':"");
-    btn.addEventListener("click",function(){ doPlayerChange(f); });
-    grid.appendChild(btn);
-  });
+  changeTab=b.player.form.type; /* default tab: current formation's type */
+  renderChangeTabs();
+  renderChangeGrid();
   $("changeModal").classList.remove("hidden");
 });
 $("changeCancel").addEventListener("click",function(){
@@ -2543,24 +2361,26 @@ function syncPauseBtn(){
 }
 function doPlayerChange(f){
   var b=state.battle; if(!canPlayerChange(b))return;
+  if(b.legacyStats) f=formationById(f.id,true)||f;
   $("changeModal").classList.add("hidden");
   if(b.online){
     /* schedule ahead (4000 battle-ms = 2s real time at fixed 2x) so the
        command reaches the opponent before it takes effect on either client.
-       Cooldown starts at confirmation: cooldownUntil = confirm + 14 battle-s,
-       which the opponent derives identically from atMs. */
+       Cooldown starts at confirmation: cooldownUntil = confirm + cooldown
+       (30 battle-s; 14 vs an old-timing opponent), which the opponent
+       derives identically from atMs. */
     var atMs=Math.round(b.time*1000)+ONLINE_CHANGE_LEAD_BATTLE*1000;
-    var cooldownUntil=atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+CHANGE_COOLDOWN_BATTLE;
+    var cooldownUntil=atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+battleCooldownBattle(b);
     if(!b.legacyChange) b.player.cooldownUntil=cooldownUntil;
     b.pendingChanges.push({side:b.player,form:f,atMs:atMs,cooldownUntil:cooldownUntil});
     var seq=++b.playerChangeSeq;
-    logMsg("變陣指令已發出：即將轉為<b>"+f.name+"</b>，同步俾對方中…"+(b.legacyChange?"":"冷卻 "+CHANGE_COOLDOWN_REAL+" 秒由而家起計。"),"gold");
+    logMsg("變陣指令已發出：即將轉為<b>"+f.name+"</b>，同步俾對方中…"+(b.legacyChange?"":"冷卻 "+battleCooldownReal(b)+" 秒由而家起計。"),"gold");
     olSendChange(f,atMs,seq);
     updateChangeBtn(b);
     return;
   }
   b.paused=false; syncPauseBtn();
-  applyFormationChange(b.player,f,b.time,b.time+CHANGE_COOLDOWN_BATTLE);
+  applyFormationChange(b.player,f,b.time,b.time+battleCooldownBattle(b));
 }
 
 /* ================= canvas ================= */
@@ -2617,6 +2437,7 @@ function drawField(now){
 
   drawSide(b.enemy,now);
   drawSide(b.player,now);
+  drawProjectiles(b,W,H);
 
   /* stop-attack (re-forming) rings + label; legacy mode: defence-down */
   [[b.player,"#3fb6c9"],[b.enemy,"#d64541"]].forEach(function(t){
@@ -2658,54 +2479,313 @@ function drawFlag(x,y,color,ch){
   ctx.fillStyle="#14100b"; ctx.font="700 11px 'Noto Serif TC',serif";
   ctx.fillText(ch,x+5,y+13);
 }
+/* ---- troop icons: drawn silhouettes, recognisable by weapon/gear shape,
+   not just colour. Local space: forward is -y, about 18px tall at scale 1. */
+function drawTroopIcon(c,troopId,x,y,dir,color,dark,scale,flash){
+  c.save();
+  c.translate(x,y);
+  c.scale(scale,scale*(dir===-1?1:-1));
+  c.lineJoin="round"; c.lineCap="round";
+  var cream="rgba(236,224,196,0.92)", gold="#e8c95a";
+  function body(w){
+    c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.3;
+    c.beginPath();
+    c.moveTo(-w/2,7); c.lineTo(-w/3,-2); c.lineTo(w/3,-2); c.lineTo(w/2,7); c.closePath();
+    c.fill(); c.stroke();
+    c.beginPath(); c.arc(0,-4.6,2.7,0,Math.PI*2); c.fill(); c.stroke();
+  }
+  function shaft(x1,y1,x2,y2,w){
+    c.strokeStyle=cream; c.lineWidth=w||1.7;
+    c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke();
+  }
+  function tip(x1,y1,len,ang){
+    c.fillStyle=cream;
+    c.save(); c.translate(x1,y1); c.rotate(ang||0);
+    c.beginPath(); c.moveTo(0,-len); c.lineTo(2,0); c.lineTo(-2,0); c.closePath(); c.fill();
+    c.restore();
+  }
+  function shield(cx,cy,w,h){
+    c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.4;
+    c.beginPath();
+    c.moveTo(cx-w/2,cy-h/2); c.lineTo(cx+w/2,cy-h/2);
+    c.lineTo(cx+w/2,cy+h*0.12); c.quadraticCurveTo(cx+w/2,cy+h/2,cx,cy+h/2);
+    c.quadraticCurveTo(cx-w/2,cy+h/2,cx-w/2,cy+h*0.12);
+    c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle=cream; c.lineWidth=1.1;
+    c.beginPath(); c.moveTo(cx,cy-h/2+1.5); c.lineTo(cx,cy+h/2-2.5); c.stroke();
+    c.fillStyle=gold; c.beginPath(); c.arc(cx,cy-1,1.8,0,Math.PI*2); c.fill();
+  }
+  function bowArc(cx,cy,h,bulge){
+    c.strokeStyle=cream; c.lineWidth=1.9;
+    c.beginPath(); c.moveTo(cx,cy-h/2);
+    c.quadraticCurveTo(cx-bulge,cy,cx,cy+h/2); c.stroke();
+    c.strokeStyle="rgba(236,224,196,0.55)"; c.lineWidth=0.9;
+    c.beginPath(); c.moveTo(cx,cy-h/2); c.lineTo(cx,cy+h/2); c.stroke();
+  }
+  function horse(heavy){
+    var w=heavy?6.4:4.8;
+    /* tail */
+    c.strokeStyle=dark; c.lineWidth=heavy?2.4:1.8;
+    c.beginPath(); c.moveTo(0,7);
+    c.quadraticCurveTo(heavy?1.5:3.5,10.5,heavy?0.5:4.5,13); c.stroke();
+    /* body (top-down) */
+    c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.4;
+    c.beginPath(); c.ellipse(0,1.5,w,7.6,0,0,Math.PI*2); c.fill(); c.stroke();
+    if(heavy){ /* armoured caparison bands */
+      c.strokeStyle=gold; c.lineWidth=1.2;
+      [-2.5,1.5,5].forEach(function(yy){
+        c.beginPath(); c.moveTo(-w+0.8,yy); c.lineTo(w-0.8,yy); c.stroke();
+      });
+    }
+    /* neck + head pointing forward */
+    c.fillStyle=color;
+    c.beginPath(); c.ellipse(0,-6.4,heavy?3:2.4,3.6,0,0,Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); /* ears */
+    c.moveTo(-2,-9); c.lineTo(-1.2,-11.4); c.lineTo(-0.2,-9.4);
+    c.moveTo(2,-9); c.lineTo(1.2,-11.4); c.lineTo(0.2,-9.4);
+    c.stroke();
+    /* rider */
+    c.beginPath(); c.arc(0,0.6,heavy?3.4:2.8,0,Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(0,-2.6,2.1,0,Math.PI*2); c.fill(); c.stroke();
+    if(heavy){ c.strokeStyle=gold; c.lineWidth=1.2;
+      c.beginPath(); c.arc(0,-2.6,2.5,Math.PI*1.05,Math.PI*1.95); c.stroke(); }
+  }
+  switch(troopId){
+    case "shield":
+      shaft(4.5,6,7.5,-4,1.6); tip(7.5,-4,3.4,0.5);
+      shield(-1,0.5,11,14); break;
+    case "hook":
+      body(8);
+      shaft(4.5,7,5.5,-7,1.7);
+      c.strokeStyle=cream; c.lineWidth=1.9;
+      c.beginPath(); c.arc(3.2,-7.5,2.6,Math.PI*0.9,Math.PI*2.15); c.stroke();
+      shield(-3.4,1.5,7.5,10); break;
+    case "heavyInf":
+      body(13);
+      c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.3;
+      c.beginPath(); c.arc(-6,-1,2.6,0,Math.PI*2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(6,-1,2.6,0,Math.PI*2); c.fill(); c.stroke();
+      c.strokeStyle=gold; c.lineWidth=1.6; /* helmet crest */
+      c.beginPath(); c.moveTo(0,-9.6); c.lineTo(0,-6.4); c.stroke();
+      c.strokeStyle=cream; c.lineWidth=1.1; /* armour bands */
+      c.beginPath(); c.moveTo(-4.6,2.4); c.lineTo(4.6,2.4);
+      c.moveTo(-5.2,5); c.lineTo(5.2,5); c.stroke();
+      shaft(6.4,6.5,8.6,-2.5,1.7); tip(8.6,-2.5,3,0.42); break;
+    case "lightInf":
+      body(6.5);
+      c.strokeStyle=gold; c.lineWidth=1.7; /* headband */
+      c.beginPath(); c.moveTo(-2.8,-5.4); c.lineTo(2.8,-5.4); c.stroke();
+      shaft(3.6,4,7,-4.5,1.7); tip(7,-4.5,3.2,0.65);
+      c.strokeStyle="rgba(236,224,196,0.6)"; c.lineWidth=1.2; /* swift lines */
+      c.beginPath(); c.moveTo(-7.5,1); c.lineTo(-4.6,1);
+      c.moveTo(-8,4.4); c.lineTo(-4.8,4.4); c.stroke(); break;
+    case "halberd":
+      body(8.5);
+      shaft(4.6,8,4.6,-9,1.9); tip(4.6,-9,3.6,0);
+      c.fillStyle=cream; /* axe blade */
+      c.beginPath(); c.moveTo(4.6,-8.6);
+      c.quadraticCurveTo(9.6,-7.6,9.2,-3.4);
+      c.quadraticCurveTo(6.8,-4.8,4.6,-4.6); c.closePath(); c.fill(); break;
+    case "longSpear":
+      body(7.5);
+      shaft(4.2,8.5,4.2,-12.5,1.8); tip(4.2,-12.5,4.2,0); break;
+    case "spear":
+      body(7.5);
+      shaft(4.2,7.5,4.2,-8.5,1.8); tip(4.2,-8.5,3.6,0);
+      c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.3;
+      c.beginPath(); c.arc(-3.6,1.6,3.4,0,Math.PI*2); c.fill(); c.stroke();
+      c.fillStyle=gold; c.beginPath(); c.arc(-3.6,1.6,1.2,0,Math.PI*2); c.fill(); break;
+    case "bow":
+      body(7.5);
+      bowArc(-4.6,0,14,4.6);
+      shaft(1.8,5,1.8,-7,1.4); tip(1.8,-7,3.2,0); break;
+    case "longbow":
+      body(6.8);
+      bowArc(-4.8,0,20,5.2);
+      shaft(1.8,6.5,1.8,-9.5,1.4); tip(1.8,-9.5,3.6,0); break;
+    case "crossbow":
+      body(8);
+      shaft(0,7,0,-6,2.6); /* stock */
+      c.strokeStyle=cream; c.lineWidth=2;
+      c.beginPath(); c.moveTo(-7.5,-7.5);
+      c.quadraticCurveTo(0,-4.6,7.5,-7.5); c.stroke(); /* bow arms */
+      shaft(0,-1,0,-9,1.3); tip(0,-9,3,0); break;
+    case "heavyCav":
+      horse(true);
+      shaft(3.4,3,6.4,-11,1.9); tip(6.4,-11,3.8,0.32); break;
+    case "lightCav":
+      horse(false);
+      c.strokeStyle=cream; c.lineWidth=1.9; /* curved sabre */
+      c.beginPath(); c.moveTo(3.4,2.4);
+      c.quadraticCurveTo(8.6,-1.5,8,-7.5); c.stroke(); break;
+    case "catapult":
+      c.fillStyle=color; c.strokeStyle=dark; c.lineWidth=1.4;
+      c.beginPath(); c.moveTo(-6.5,6.5); c.lineTo(0,-3.5); c.lineTo(6.5,6.5);
+      c.closePath(); c.fill(); c.stroke(); /* A-frame */
+      shaft(-1,5.5,5.5,-8.5,2.4); /* throwing arm */
+      c.fillStyle="#9a8a70"; c.strokeStyle=dark; c.lineWidth=1.2;
+      c.beginPath(); c.arc(6.4,-9.6,3,0,Math.PI*2); c.fill(); c.stroke(); /* stone */
+      c.fillStyle=dark;
+      c.beginPath(); c.arc(-5,8,2.4,0,Math.PI*2); c.fill();
+      c.beginPath(); c.arc(5,8,2.4,0,Math.PI*2); c.fill(); /* wheels */
+      break;
+    default:
+      body(8);
+  }
+  if(flash){
+    c.globalAlpha=0.55; c.fillStyle="#ffffff";
+    c.beginPath(); c.arc(0,0,8.5,0,Math.PI*2); c.fill();
+    c.globalAlpha=1;
+  }
+  c.restore();
+}
+function visHash(n){
+  var x=Math.sin(n*127.1+311.7)*43758.5453;
+  return x-Math.floor(x);
+}
+/* visual-only projectiles: spawned on a deterministic battle-time schedule,
+   never touch the simulation or its RNG */
+function drawProjectiles(b,W,H){
+  if(!b.vis) b.vis={proj:[],impacts:[],lastVolley:{}};
+  var vis=b.vis;
+  if(!b.over&&b.advance>0.08){
+    [[b.player,b.enemy],[b.enemy,b.player]].forEach(function(pair,si){
+      var side=pair[0], foe=pair[1];
+      if(!b.legacyChange&&b.time<side.stopAttackUntil) return;
+      side.divisions.forEach(function(div,di){
+        if(div.troops<=0||!isRanged(div.troop)) return;
+        var interval=div.troop.id==="catapult"?2.6:(div.troop.id==="crossbow"?1.8:(div.troop.id==="longbow"?1.4:1.1));
+        var key=si+"-"+di, k=Math.floor(b.time/interval);
+        if(vis.lastVolley[key]===k) return;
+        vis.lastVolley[key]=k;
+        var shooters=side.units.filter(function(u){return u.div===di&&u.alpha>0.5;});
+        var targets=foe.units.filter(function(u){return u.alpha>0.5&&foe.divisions[u.div].troops>0;});
+        if(!shooters.length||!targets.length) return;
+        var n=div.troop.id==="catapult"?2:5;
+        for(var j=0;j<n&&vis.proj.length<90;j++){
+          var h1=visHash(k*31+si*101+di*17+j*7), h2=visHash(k*57+si*13+di*29+j*11);
+          var from=shooters[Math.floor(h1*shooters.length)];
+          /* aim mostly at the foe's front-most living division */
+          var frontDiv=foe.divisions[0].troops>0?0:(foe.divisions[1].troops>0?1:2);
+          var pool=targets.filter(function(u){return u.div===frontDiv;});
+          if(!pool.length) pool=targets;
+          var to=pool[Math.floor(h2*pool.length)];
+          vis.proj.push({
+            x0:from.x,y0:from.y,x1:to.x+(h1-0.5)*22,y1:to.y+(h2-0.5)*16,
+            t0:b.time,dur:div.troop.id==="catapult"?0.95:(div.troop.id==="crossbow"?0.34:0.46),
+            kind:div.troop.id==="catapult"?"stone":(div.troop.id==="crossbow"?"bolt":"arrow"),
+            color:side.isPlayer?"#aee9f5":"#f5b3ab"
+          });
+        }
+      });
+    });
+  }
+  vis.proj=vis.proj.filter(function(pr){
+    var p=(b.time-pr.t0)/pr.dur;
+    if(p>=1){
+      vis.impacts.push({x:pr.x1,y:pr.y1,t0:b.time,kind:pr.kind});
+      return false;
+    }
+    if(p<0) return true;
+    var x=pr.x0+(pr.x1-pr.x0)*p, y=pr.y0+(pr.y1-pr.y0)*p;
+    if(pr.kind==="stone"){
+      var lift=Math.sin(p*Math.PI)*38;
+      ctx.fillStyle="rgba(0,0,0,0.35)";
+      ctx.beginPath(); ctx.ellipse(x,y,4.5,2,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#b3a284"; ctx.strokeStyle="#4a3b22"; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y-lift,3.6,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    }else{
+      var ang=Math.atan2(pr.y1-pr.y0,pr.x1-pr.x0);
+      var len=pr.kind==="bolt"?9:12;
+      ctx.strokeStyle=pr.color; ctx.lineWidth=pr.kind==="bolt"?2:1.6;
+      ctx.beginPath();
+      ctx.moveTo(x-Math.cos(ang)*len,y-Math.sin(ang)*len);
+      ctx.lineTo(x,y); ctx.stroke();
+      ctx.fillStyle="#ece0c4";
+      ctx.beginPath();
+      ctx.moveTo(x+Math.cos(ang)*3.4,y+Math.sin(ang)*3.4);
+      ctx.lineTo(x-Math.sin(ang)*1.8,y+Math.cos(ang)*1.8);
+      ctx.lineTo(x+Math.sin(ang)*1.8,y-Math.cos(ang)*1.8);
+      ctx.closePath(); ctx.fill();
+    }
+    return true;
+  });
+  vis.impacts=vis.impacts.filter(function(im){
+    var age=b.time-im.t0;
+    if(age>0.4) return false;
+    var r=(im.kind==="stone"?15:8)*(0.4+age/0.4);
+    ctx.strokeStyle="rgba(232,201,90,"+(0.75*(1-age/0.4))+")";
+    ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(im.x,im.y,r,r*0.55,0,0,Math.PI*2); ctx.stroke();
+    if(im.kind==="stone"){
+      ctx.fillStyle="rgba(180,160,120,"+(0.4*(1-age/0.4))+")";
+      ctx.beginPath(); ctx.ellipse(im.x,im.y,r*0.8,r*0.45,0,0,Math.PI*2); ctx.fill();
+    }
+    return true;
+  });
+}
 function drawSide(side,now){
   var b=state.battle;
   var stopped=b&&!b.legacyChange&&b.time<side.stopAttackUntil;
   var shades=side.isPlayer?["#57d7ea","#3fb6c9","#7f9fe8"]:["#f06a5e","#d64541","#b45a8a"];
-  var dark=side.isPlayer?"#17525e":"#7c211d";
+  var dark=side.isPlayer?"#0f3d47":"#5e1712";
+  var dir=side.isPlayer?-1:1; /* toward enemy */
+  var H=canvasH;
+  var losing=b.over&&((side.isPlayer&&!b.playerWon)||(!side.isPlayer&&b.playerWon));
   side.units.forEach(function(u,i){
-    u.x+=(u.tx-u.x)*0.045; u.y+=(u.ty-u.y)*0.045;
     var div=side.divisions[u.div];
+    var troop=div.troop;
+    /* movement speed by troop mobility: light troops dart, heavy lumber;
+       faster while re-forming so the new shape settles within the pause */
+    var k=(0.02+troop.mob*0.006)*(stopped?1.7:1);
+    u.x+=(u.tx-u.x)*k; u.y+=(u.ty-u.y)*k;
     var aliveInDiv=Math.ceil(Math.max(0,div.troops)/div.max*DIV_UNITS[u.div]);
     var isAlive=u.divIndex<aliveInDiv;
-    u.alpha+= ((isAlive?1:0)-u.alpha)*0.03;
+    u.alpha+= ((isAlive?1:0)-u.alpha)*0.035;
     if(u.alpha<0.03)return;
-    var clash=state.battle.advance>=1&&!state.battle.over;
-    var jx=clash?Math.sin(now*0.006+u.phase)*2.2:0;
-    var jy=clash?Math.cos(now*0.007+u.phase)*2.2:0;
-    var x=u.x+jx,y=u.y+jy;
-    var troop=div.troop;
-    var dir=side.isPlayer?-1:1; /* toward enemy */
-    ctx.globalAlpha=u.alpha*(stopped?0.45:1);
-    /* weapon line: polearms longest, ranged shortest */
-    var wlen=isPole(troop)?15:(isRanged(troop)?6:11);
-    ctx.strokeStyle="rgba(236,224,196,0.55)"; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.moveTo(x,y);
-    ctx.lineTo(x+(side.isPlayer?3:-3), y+dir*wlen); ctx.stroke();
-    ctx.fillStyle=isAlive?shades[u.div]: "#5a5348";
-    ctx.strokeStyle=dark; ctx.lineWidth=1.4;
-    if(isCavalry(troop)){
-      /* triangle mount, pointing at the enemy */
-      ctx.beginPath();
-      ctx.moveTo(x,y+dir*8); ctx.lineTo(x-6,y-dir*5); ctx.lineTo(x+6,y-dir*5);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    }else if(troop.id==="catapult"){
-      ctx.beginPath(); ctx.rect(x-5.5,y-5.5,11,11); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x-5,y+5); ctx.lineTo(x+5,y-5); ctx.stroke();
-    }else if(isRanged(troop)){
-      ctx.beginPath();
-      ctx.moveTo(x,y-5); ctx.lineTo(x+4.2,y); ctx.lineTo(x,y+5); ctx.lineTo(x-4.2,y);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    }else{
-      var r=(troop.id==="heavyInf"||troop.id==="shield")?6:5.2;
-      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
-      if(troop.id==="shield"||troop.id==="hook"||troop.id==="heavyInf"){
-        ctx.strokeStyle="rgba(236,224,196,0.7)"; ctx.lineWidth=1.1;
-        ctx.beginPath(); ctx.arc(x,y,r+2.2,0,Math.PI*2); ctx.stroke();
+    var x=u.x, y=u.y;
+    /* divisions advance in echelon: front charges, mid follows, rear holds */
+    y+=dir*b.advance*[30,15,3][u.div]*(H/440);
+    /* cavalry: charge surge after contact; light cavalry arcs round the
+       flank toward the enemy rear */
+    if(isCavalry(troop)&&b.contactAt!=null&&!b.over){
+      var since=b.time-b.contactAt;
+      if(troop.id==="heavyCav"&&since<6) y+=dir*Math.sin(Math.min(1,since/6)*Math.PI)*20;
+      if(troop.id==="lightCav"&&u.divIndex%2===0){
+        var flank=Math.min(1,since/11);
+        var sign=(i%4<2)?1:-1;
+        x+=sign*Math.sin(flank*Math.PI*0.62)*52;
+        y+=dir*flank*flank*58*(H/440);
       }
     }
-    ctx.fillStyle="rgba(255,255,255,0.35)";
-    ctx.beginPath(); ctx.arc(x-1.6,y-1.6,1.6,0,Math.PI*2); ctx.fill();
+    var clash=b.advance>=1&&!b.over&&div.troops>0;
+    var flash=false;
+    if(clash&&!isRanged(troop)){
+      /* push-and-shove at the contact line */
+      y+=dir*Math.sin(now*0.0042+u.phase)*3.4;
+      x+=Math.cos(now*0.0036+u.phase)*1.8;
+      /* occasional hit flash + recoil (deterministic per unit/time bucket) */
+      var bucket=Math.floor(b.time*1.6);
+      if(visHash(i*131+bucket*17+(side.isPlayer?7:13))>0.87){
+        flash=true; y-=dir*3;
+      }
+    }else if(clash){
+      y+=Math.sin(now*0.0022+u.phase)*1.4; /* ranged sway while shooting */
+    }
+    /* retreat: beaten side falls back; shaken morale gives ground */
+    if(losing&&b.overRealAt){
+      y-=dir*Math.min(74,(now-b.overRealAt)/1000*30);
+      x+=Math.sin(u.phase)*Math.min(20,(now-b.overRealAt)/1000*9);
+    }else if(!b.over&&side.morale<20){
+      y-=dir*(20-side.morale)*1.1;
+    }
+    if(!isAlive) y+=(1-u.alpha)*5; /* fallen sink away */
+    ctx.globalAlpha=u.alpha*(stopped?0.55:1);
+    /* ground shadow */
+    ctx.fillStyle="rgba(0,0,0,0.32)";
+    ctx.beginPath(); ctx.ellipse(x,y+7.5,7,2.6,0,0,Math.PI*2); ctx.fill();
+    var scale=(0.72+0.28*u.alpha)*(canvasW<520?0.92:1.05);
+    drawTroopIcon(ctx,troop.id,x,y,dir,isAlive?shades[u.div]:"#6b6257",dark,scale,flash);
     ctx.globalAlpha=1;
   });
 }
@@ -2931,7 +3011,7 @@ function olCreateRoom(){
         hostUid:OL.uid, guestUid:null,
         weather:olRandomWeatherId(), seed:olRandomSeed(),
         status:"waiting", startAt:null, result:null,
-        host:{name:olNickname(),formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:2},
+        host:{name:olNickname(),formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:5},
         guest:null,
         presence:{host:true,guest:false}
       };
@@ -2980,7 +3060,7 @@ function olJoinRoom(){
         if(cur.status!=="waiting") return; /* abort */
         if(cur.guest&&cur.guestUid!==OL.uid) return; /* abort: full */
         cur.guestUid=OL.uid;
-        cur.guest={name:name,formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:2};
+        cur.guest={name:name,formation:null,troops:null,ready:false,change:null,changes:null,general:null,v:5};
         if(!cur.presence) cur.presence={};
         cur.presence.guest=true;
         return cur;
@@ -3125,12 +3205,12 @@ function olScheduleBattleStart(room){
 function olStartOnlineBattle(room){
   if(!OL.code) return;
   var me=room[OL.role], opp=room[olOtherRole()];
-  if(!me||!opp||!formationById(me.formation)||!formationById(opp.formation)){
+  if(!me||!opp||!formationById(me.formation,!(opp.v>=3))||!formationById(opp.formation,!(opp.v>=3))){
     olError("開戰資料不齊（陣法未齊），請離開房間重新開房。");
     return;
   }
   OL.resultWritten=false;
-  /* Generals sync as {id,p,s} and are range-validated so edited values
+  /* Generals sync as {id,p,s:1} and are validated so edited values
      can't cheat. Opponents from before the general system have no general
      field at all: disable both sides' generals so the deterministic
      simulations still match. Old rooms without troops/general fall back
@@ -3140,20 +3220,37 @@ function olStartOnlineBattle(room){
      defence-down penalty, and their damage model differs. Run the whole
      battle under legacy change rules so both simulations stay identical. */
   var oppLegacyChange=!(opp.v>=2);
-  var playerGeneral=oppOldVersion?null:resolveGeneral(me.general);
-  var enemyGeneral=oppOldVersion?null:resolveGeneral(opp.general);
+  /* Opponents before the 18-formation rebalance (v<3) simulate with the
+     old 22 formations, old stats/weather and no mob damage. Mirror that
+     model exactly (legacy formation objects for both sides) so the two
+     deterministic simulations stay identical; deleted formations the
+     opponent picks still resolve via the legacy table. */
+  var oppLegacyStats=!(opp.v>=3);
+  /* Opponents on v2/v3 have unlimited changes but the old 7s cooldown /
+     1s stop-attack timing. Mirror that timing for both sides so the two
+     deterministic simulations stay identical. */
+  var oppOldChangeTiming=(opp.v>=2&&!(opp.v>=4));
+  /* Opponents before v5 still apply star bonuses from the old gacha;
+     mirror their star values (validated 1-5) so simulations match.
+     New-vs-new always resolves at stars=1, whatever was sent. */
+  var oppLegacyStars=!oppOldVersion&&!(opp.v>=5);
+  var playerGeneral=oppOldVersion?null:resolveGeneral(me.general,oppLegacyStars);
+  var enemyGeneral=oppOldVersion?null:resolveGeneral(opp.general,oppLegacyStars);
   startBattle({
     online:true, role:OL.role,
     playerGeneral:playerGeneral, enemyGeneral:enemyGeneral,
     generalsDisabledNote:(oppOldVersion&&equippedGeneral())
       ?"對方版本較舊，未支援將領系統，今場雙方都不帶主將。請對方更新到最新版。":null,
-    legacyChange:oppLegacyChange,
+    oldGeneralStarsNote:oppLegacyStars
+      ?"對方版本較舊（全將領開放之前），今場跟返對方版本嘅星數規則以保戰況一致。請對方更新到最新版，先用到全將領自由揀、無星數。":null,
+    legacyChange:oppLegacyChange, legacyStats:oppLegacyStats,
+    oldChangeTiming:oppOldChangeTiming,
     weather:weatherById(room.weather), seed:room.seed,
-    playerForm:formationById(me.formation),
-    enemyForm:formationById(opp.formation),
+    playerForm:formationById(me.formation,oppLegacyStats),
+    enemyForm:formationById(opp.formation,oppLegacyStats),
     /* old rooms without troops fall back to recommended deployment */
-    playerTroops:normalizeTroops(me.troops,formationById(me.formation)),
-    enemyTroops:normalizeTroops(opp.troops,formationById(opp.formation)),
+    playerTroops:normalizeTroops(me.troops,formationById(me.formation,oppLegacyStats)),
+    enemyTroops:normalizeTroops(opp.troops,formationById(opp.formation,oppLegacyStats)),
     playerName:String(me.name||"我軍").slice(0,24), enemyName:String(opp.name||"對手").slice(0,24)
   });
   if(OL.room) olMaybeQueueRemoteChange(OL.room);
@@ -3200,19 +3297,20 @@ function olMaybeQueueRemoteChange(room){
   events.forEach(function(e){
     if(!isFinite(e.seq)||e.seq<=b.remoteSeqSeen||e.seq>500) return;
     b.remoteSeqSeen=e.seq; /* consume even if invalid: never reprocess */
-    var form=formationById(e.formation);
+    var form=formationById(e.formation,b.legacyStats);
     var atMs=(typeof e.atBattleMs==="number"&&isFinite(e.atBattleMs))?e.atBattleMs:-1;
     if(!form||atMs<0||atMs>b.time*1000+120000) return;
     if(b.legacyChange){
       if(b.enemy.changeCount+pendingChangeCount(b,b.enemy)>=1) return;
     }else{
-      /* reject events that break the 7s real-time cooldown (anti-spam) */
-      if(atMs<b.remoteLastChangeAtMs+CHANGE_COOLDOWN_BATTLE*1000-500) return;
+      /* reject events that break the real-time cooldown (anti-spam;
+         15s, or 7s vs an old-timing opponent) */
+      if(atMs<b.remoteLastChangeAtMs+battleCooldownBattle(b)*1000-500) return;
     }
     b.remoteLastChangeAtMs=atMs;
     b.pendingChanges.push({
       side:b.enemy, form:form, atMs:atMs,
-      cooldownUntil:atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+CHANGE_COOLDOWN_BATTLE
+      cooldownUntil:atMs/1000-ONLINE_CHANGE_LEAD_BATTLE+battleCooldownBattle(b)
     });
   });
 }
@@ -3278,7 +3376,7 @@ function olSetReady(ready){
   if(!OL.roomRef||!OL.role) return Promise.resolve();
   var upd={};
   upd[OL.role+"/ready"]=ready;
-  upd[OL.role+"/v"]=2;
+  upd[OL.role+"/v"]=5;
   if(ready&&state.selected){
     upd[OL.role+"/formation"]=state.selected.id;
     upd[OL.role+"/troops"]=normalizeTroops(state.selectedTroops,state.selected);
@@ -3417,10 +3515,8 @@ function renderMode(){
   $("onlinePanel").classList.toggle("hidden",!online);
   $("diffRow").classList.toggle("hidden",online);
   var showPick=!online||!!OL.code;
-  $("filters").classList.toggle("hidden",!showPick);
+  $("formationPanel").classList.toggle("hidden",!showPick);
   $("troopPanel").classList.toggle("hidden",!showPick);
-  $("formationGrid").classList.toggle("hidden",!showPick);
-  $("pickHint").classList.toggle("hidden",!showPick);
   $("weatherBanner").classList.toggle("hidden",online&&!OL.code);
   if(!$("battleScreen").classList.contains("hidden")){
     $("startBar").classList.add("hidden");
@@ -3428,8 +3524,8 @@ function renderMode(){
     $("startBar").classList.toggle("hidden",online&&!OL.code);
   }
   $("pickHint").innerHTML=online
-    ? "雙方睇同一天氣，各自<b>秘密揀陣配兵</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣、配咩兵。雙方都準備先倒數開戰，戰鬥中途可以<b>無限次變陣</b>（每次冷卻 7 秒、停攻 1 秒；變陣時戰鬥唔會暫停，兵種配置不變）。"
-    : "敵方陣法同配兵<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，配好前／中／後三軍（有推薦配兵），撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 7 秒、停攻 1 秒）。";
+    ? "雙方睇同一天氣，各自<b>秘密揀陣配兵</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣、配咩兵。雙方都準備先倒數開戰，戰鬥中途可以<b>無限次變陣</b>（每次冷卻 15 秒、停攻 1.5 秒；變陣時戰鬥唔會暫停，兵種配置不變）。"
+    : "敵方陣法同配兵<b>開戰先揭曉</b>。按天氣同相剋揀一個陣，配好前／中／後三軍（有推薦配兵），撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 15 秒、停攻 1.5 秒）。";
   renderOnlinePanel();
 }
 function setMode(mode){
@@ -3482,6 +3578,21 @@ renderGrid();
 renderTroopPanel();
 renderSelInfo();
 renderRecord();
+(function buildLegend(){
+  var box=$("legendIcons"); if(!box)return;
+  TROOPS.forEach(function(t){
+    var item=document.createElement("span");
+    item.className="legend-item";
+    var cv=document.createElement("canvas");
+    cv.width=52; cv.height=52;
+    cv.setAttribute("aria-hidden","true");
+    var c=cv.getContext("2d");
+    drawTroopIcon(c,t.id,26,27,-1,"#3fb6c9","#0f3d47",1.55,false);
+    item.appendChild(cv);
+    item.appendChild(document.createTextNode(t.name));
+    box.appendChild(item);
+  });
+})();
 renderGeneralPanel();
 </script>
 </body>
