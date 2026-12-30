@@ -596,7 +596,7 @@ body.gen-picker-open{overflow:hidden}
         <div class="who" id="pWho">我 軍</div>
         <div class="form-name" id="pFormName">—</div>
         <div class="gen-name" id="pGenName"></div>
-        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-p" id="pTroopsBar" style="width:100%"></div></div><span class="bar-num" id="pTroopsNum">1000</span></div>
+        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-p" id="pTroopsBar" style="width:100%"></div></div><span class="bar-num" id="pTroopsNum">1600</span></div>
         <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="pMoraleBar" style="width:100%"></div></div><span class="bar-num" id="pMoraleNum">100</span></div>
         <div class="vuln-tag hidden" id="pVuln">重整中 · 停攻</div>
       </div>
@@ -605,7 +605,7 @@ body.gen-picker-open{overflow:hidden}
         <div class="who" id="eWho">敵 軍</div>
         <div class="form-name" id="eFormName">—</div>
         <div class="gen-name" id="eGenName"></div>
-        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-e" id="eTroopsBar" style="width:100%"></div></div><span class="bar-num" id="eTroopsNum">1000</span></div>
+        <div class="bar-row"><span>兵力</span><div class="bar-track"><div class="bar-fill bf-troops-e" id="eTroopsBar" style="width:100%"></div></div><span class="bar-num" id="eTroopsNum">1600</span></div>
         <div class="bar-row"><span>士氣</span><div class="bar-track"><div class="bar-fill bf-morale" id="eMoraleBar" style="width:100%"></div></div><span class="bar-num" id="eMoraleNum">100</span></div>
         <div class="vuln-tag hidden" id="eVuln">重整中 · 停攻</div>
       </div>
@@ -717,9 +717,9 @@ body.gen-picker-open{overflow:hidden}
       <ul>
         <li>開局先抽<b>戰場天氣</b>，再從 18 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再撳「選擇主將」去第二頁，喺三國／歐洲／地中海三分頁揀一位<b>將領</b>同<b>性格</b>做主將，撳「確定」套用（亦可唔帶，返回唔會改原本選擇）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
         <li>天氣下面有<b>「使用上一仗選擇」</b>掣：一撳套用返上一仗嘅難度、主將同性格、陣形同三軍配兵（天氣每場重新抽，唔會套用），套用後可以再微調先開戰。未打過任何一場時個掣會停用。</li>
-        <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。對戰頁最底有顏色同圖標兵種說明，唔明邊個圖標係邊個兵種可以碌落去睇。</li>
-        <li>戰鬥中可能觸發<b>隱藏事件</b>（共 19 種，見下面「隱藏事件條件」）：要同時符合合理嘅陣法／兵種配置／主將性格／天氣／戰況條件先有機會出現，唔符合絕對唔會觸發，亦唔會預先顯示。觸發頻率已降低：每方正面事件每場最多 3 次、兩次之間冷卻 14 秒，同類唔會連續出現；負面事件每方最多 2 次；「天降暴雨」全場最多 1 次。觸發時戰場橫額同戰報會寫明邊方、事件名、效果數值同持續時間，結算頁會列出今場觸發過嘅事件。雙方同一規則，效果只係短時間加減，唔會一觸發就定勝負。例外係<b>近戰突破遠程</b>：近戰兵種首次貼身攻擊到遠程兵種所在軍（前軍潰敗後暴露、輕騎繞襲後軍、遠程放前／中軍被近戰接戰都算），攻擊方<b>必定觸發「成功突破」</b>，唔受隨機機率影響；每個被突破嘅軍每場只觸發一次，呢次會計入每場上限並重新計冷卻，但唔會因為冷卻中或者已達上限而取消。</li>
-        <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
+        <li>開戰後兩軍自動交鋒，對戰速度固定<b>×2</b>（無速度切換；單人模式可以撳「暫停」，連線模式唔可以暫停），你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。對戰頁最底有顏色同圖標兵種說明，唔明邊個圖標係邊個兵種可以碌落去睇。</li>
+        <li>戰鬥中可能觸發<b>隱藏事件</b>（共 19 種，見下面「隱藏事件條件」）：要同時符合合理嘅陣法／兵種配置／主將性格／天氣／戰況條件先有機會出現，唔符合絕對唔會觸發，亦唔會預先顯示。觸發頻率已降低：每方正面事件每場最多 3 次、兩次之間冷卻 14 秒（真實時間），同類唔會連續出現；負面事件每方最多 2 次；「天降暴雨」全場最多 1 次。觸發時戰場橫額同戰報會寫明邊方、事件名、效果數值同持續時間，結算頁會列出今場觸發過嘅事件。雙方同一規則，效果只係短時間加減，唔會一觸發就定勝負。例外係<b>近戰突破遠程</b>：近戰兵種首次貼身攻擊到遠程兵種所在軍（前軍潰敗後暴露、輕騎繞襲後軍、遠程放前／中軍被近戰接戰都算），攻擊方<b>必定觸發「成功突破」</b>，唔受隨機機率影響；每個被突破嘅軍每場只觸發一次，呢次會計入每場上限並重新計冷卻，但唔會因為冷卻中或者已達上限而取消。</li>
+        <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 55 秒。</li>
       </ul>
       <h3>隱藏事件條件（19 種）</h3>
       <p>每個事件都要符合下面嘅陣法／兵種／主將／天氣／戰況條件先有機會觸發；配兵同揀將會直接影響邊啲事件有可能出現。</p>
@@ -750,7 +750,7 @@ body.gen-picker-open{overflow:hidden}
       </div>
       <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。</p>
       <h3>三軍與兵種</h3>
-      <p>前軍先接戰、承受最多傷害，適合刀盾兵、重裝步兵、長槍兵、勾鑲兵；中軍適合大戟士、長矛兵、輕步兵同騎兵衝鋒／繞襲；後軍適合弓兵、長弓兵、弩手、投石兵遠程先射。放啱位置有<b>適位加成</b>，遠程放前軍、騎兵放後軍等錯位會被削弱，配兵介面會即時標示。前軍潰敗後中軍接戰，後軍暴露、受傷加重。</p>
+      <p>三軍兵力：前軍 640 人、中軍 560 人、後軍 400 人，總兵力 1600。前軍先接戰、承受最多傷害，適合刀盾兵、重裝步兵、長槍兵、勾鑲兵；中軍適合大戟士、長矛兵、輕步兵同騎兵衝鋒／繞襲；後軍適合弓兵、長弓兵、弩手、投石兵遠程先射。放啱位置有<b>適位加成</b>，遠程放前軍、騎兵放後軍等錯位會被削弱，配兵介面會即時標示。前軍潰敗後中軍接戰，後軍暴露、受傷加重。</p>
       <div class="help-troops" id="helpTroops"></div>
       <p>兵種相剋：長槍／長矛克騎兵；重騎克步兵、輕騎克遠程；刀盾／勾鑲抗箭；勾鑲克長兵器；弩手破甲；投石克密集陣但最脆弱。</p>
       <p><b>遠程攻擊加強</b>：弓兵攻 9、長弓兵攻 10、弩手攻 10（實際傷害另有 +5% 遠程火力加成，總傷害約 +15%，弩手約 +10%）、投石兵攻 10（濺射改為前軍 45%／中軍 35%／後軍 20%，唔再咁易越過前軍炸後軍）。<b>但遠程被近戰貼身更易被殺</b>：弓兵／弩手被近戰兵種攻擊時受傷約 +40%、長弓兵 +45%、投石兵 +50%，前軍潰敗後後軍暴露、輕騎繞襲後軍時更嚴重；而且近戰首次貼身殺入遠程所在軍，攻擊方必定觸發「成功突破」（全軍攻擊 +20% 四秒、守方士氣 −5，每軍每場一次；隨機觸發嘅成功突破就係 +25%／−6）。遠程打遠程、近戰打近戰無呢啲加成，所以後軍遠程只要有前中軍護住，仍然好有用；俾近戰貼身就好危險。</p>
@@ -758,7 +758,7 @@ body.gen-picker-open{overflow:hidden}
       <ul id="helpWeather"></ul>
       <h3>變陣（無限次 · 冷卻 15 秒 · 停攻 1.5 秒）</h3>
       <ul>
-        <li>變陣<b>無限次</b>，開戰即可第一次變。每次確認變陣後<b>冷卻 15 秒</b>（真實時間），冷卻期間變陣掣停用並顯示剩餘秒數；單人模式撳「變陣」會暫停戰鬥俾你揀，<b>取消唔扣冷卻、唔停攻</b>。選單顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
+        <li>變陣<b>無限次</b>，開戰即可第一次變。每次確認變陣後<b>冷卻 15 秒</b>（真實時間），冷卻期間變陣掣停用並顯示剩餘秒數；一場約 55 秒，約可變陣 3 次。單人模式撳「變陣」會暫停戰鬥俾你揀，<b>取消唔扣冷卻、唔停攻</b>。選單顯示每個陣的天氣適性同對敵陣的相剋預測。</li>
         <li>變陣確認後，全軍<b>停攻 1.5 秒</b>（真實時間）：近戰、遠程、投石、騎兵衝鋒同將領特技傷害全部暫停，但防守同士氣照常，<b>唔會額外受傷</b>。停攻 1.5 秒包含喺冷卻 15 秒之內，唔係 15+1.5。停攻期間該方棋子半透明，畫面顯示「重整中 · 停攻」。</li>
         <li>變陣只換陣法，<b>前／中／後兵種同主將不變</b>，士兵重新排陣。被剋嗰陣變個剋制陣，約六秒先賺返停攻損失；冷卻 15 秒期間變唔到第二次，對方亦可能趁機反剋，唔好亂變。</li>
         <li>敵軍 AI 跟同一規則：被剋、天氣不利或者明顯劣勢先會評估變陣，難度愈高反應愈快、判斷愈準，戰報會記錄每次變陣。</li>
@@ -770,7 +770,7 @@ body.gen-picker-open{overflow:hidden}
       <ul>
         <li>撳「連線對戰」開房，將 6 位房號俾朋友；朋友入房號加入，雙方睇同一天氣秘密揀陣。</li>
         <li>雙方都撳「準備好」先倒數同步開戰，開戰先揭曉對方陣法、三軍配兵同主將。</li>
-        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 15 秒、停攻 1.5 秒。如果對方係舊版本，該場雙方會跟返對方版本嘅舊變陣規則同舊陣法屬性（包括已刪除嘅陣法）以保戰況一致；對方未有隱藏事件嘅版本，該場雙方會停用隱藏事件，遠程近戰脆弱亦跟舊規則；對方未有遠程加強嘅版本，該場雙方遠程攻擊力跟舊數值，近戰貼身打到遠程亦唔會必定觸發「成功突破」；對方未有新隱藏事件嘅版本，該場雙方跟舊 8 種事件同舊觸發頻率。畫面會有提示，建議對方更新到最新版先用到 18 陣新平衡、新變陣時間、19 種隱藏事件同遠程新規則。</li>
+        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 15 秒、停攻 1.5 秒。如果對方係舊版本，該場雙方會跟返對方版本嘅舊變陣規則同舊陣法屬性（包括已刪除嘅陣法）以保戰況一致；對方未有隱藏事件嘅版本，該場雙方會停用隱藏事件，遠程近戰脆弱亦跟舊規則；對方未有遠程加強嘅版本，該場雙方遠程攻擊力跟舊數值，近戰貼身打到遠程亦唔會必定觸發「成功突破」；對方未有新隱藏事件嘅版本，該場雙方跟舊 8 種事件同舊觸發頻率；對方未更新到兵力放大版本，該場雙方會跟返舊兵力（前 400／中 350／後 250，總 1000），確保兩邊戰況一致。畫面會有提示，建議對方更新到最新版先用到新兵力、18 陣新平衡、新變陣時間、19 種隱藏事件同遠程新規則。</li>
         <li>對方斷線 20 秒未返嚟，判對方棄權。</li>
       </ul>
       <p>18 陣攻／守／機動三圍總點數全部相等（各 21 點），分別在於分佈性格：突破攻高、防守守高、機動機動高、包圍均衡偏攻、均衡三圍平均。機動唔係齋睇：機動每高於 7 一點，全軍傷害 +1.7%（側擊迂迴），每低一點 −1.7%，所以機動陣嘅高機動同防守陣嘅高防禦價值相若。</p>
@@ -899,17 +899,30 @@ var WEATHERS = [
  {id:"storm",name:"雷雨",desc:"雷聲隆隆，軍心浮動。士氣隨雷聲起伏，唯均衡穩重之陣不受驚擾。",
   typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":-.05,"機動":-.10},
   nameMod:{"天覆陣":.05,"衡軛陣":.05},
-  effects:[["均衡陣 +15%","up"],["天覆／衡軛再 +5%","up"],["包圍陣 +5%","up"],["每約 10 秒隨機一方士氣 ±6","down"],["機動陣 −10%","down"],["突破陣 −5%","down"]]}
+  effects:[["均衡陣 +15%","up"],["天覆／衡軛再 +5%","up"],["包圍陣 +5%","up"],["每約 16 秒隨機一方士氣 ±6","down"],["機動陣 −10%","down"],["突破陣 −5%","down"]]}
 ];
 
 
 /* ================= troops ================= */
 /* posMod: [front, mid, rear] suitability. range 1=近戰 .. 5=最遠 */
+/* Division sizes scaled x1.6 (2026-12-30, user-specified ~55 real-s
+   battles): front 640 / mid 560 / rear 400, total 1600, same proportions
+   as before. Damage values are unchanged, so a battle lasts ~1.6x as
+   many battle-seconds (~110) and ~55 real seconds at the same fixed 2x
+   speed. (x1.5 simulated at a 49s median, just under target, because
+   per-second morale pressure does not scale with the pool; that term is
+   now scaled by 1/troopScale in battleTick, see there.) A pre-v9 online
+   opponent fields the old 400/350/250 (total 1000); those battles mirror
+   the old sizes on both sides (b.legacyTroops, b.troopScale=1) so the
+   deterministic simulations stay identical. Absolute troop thresholds
+   and instant event damage scale with b.troopScale so their relative
+   weight is unchanged; at scale 1 every value is the old one. */
 var POSITIONS = [
- {key:"front",label:"前軍",max:400},
- {key:"mid",label:"中軍",max:350},
- {key:"rear",label:"後軍",max:250}
+ {key:"front",label:"前軍",max:640},
+ {key:"mid",label:"中軍",max:560},
+ {key:"rear",label:"後軍",max:400}
 ];
+var LEGACY_DIVISION_MAX=[400,350,250];
 var TROOPS = [
  {id:"shield",name:"刀盾兵",atk:5,def:9,mob:5,range:1,cat:"inf",role:"前軍鐵壁 · 抗箭",
   posMod:[0.12,0,-0.18],desc:"刀盾相護，專擋箭矢同正面衝擊，攻勢平平但極難被打穿。",fit:"前軍"},
@@ -1958,16 +1971,18 @@ function applyLastBattle(){
 $("lastBattleBtn").addEventListener("click",applyLastBattle);
 
 /* ================= battle ================= */
-var MAX_TROOPS=1000, UNITS=60;
+var MAX_TROOPS=1600, LEGACY_MAX_TROOPS=1000, UNITS=60;
 var DIV_UNITS=[24,21,15]; /* unit tokens per front/mid/rear */
-function makeSide(form,isPlayer,troopsInput,general){
+function makeSide(form,isPlayer,troopsInput,general,legacyTroops){
   var troops=normalizeTroops(troopsInput,form);
   var divisions=POSITIONS.map(function(pos,i){
+    var max=legacyTroops?LEGACY_DIVISION_MAX[i]:pos.max;
     return {pos:pos.key,label:pos.label,index:i,troop:TROOP_BY_ID[troops[pos.key]],
-            troops:pos.max,max:pos.max,wasAlive:true,meleeBreached:false};
+            troops:max,max:max,wasAlive:true,meleeBreached:false};
   });
   return {
-    form:form, isPlayer:isPlayer, troops:MAX_TROOPS, morale:100,
+    form:form, isPlayer:isPlayer,
+    troops:legacyTroops?LEGACY_MAX_TROOPS:MAX_TROOPS, morale:100,
     vulnUntil:0, stopAttackUntil:0, cooldownUntil:0, changeCount:0,
     units:[], changed:false, startForm:form,
     troopsConfig:troops, divisions:divisions,
@@ -2056,7 +2071,7 @@ function aiMaybeChange(b){
   var interval=state.difficulty==="hard"?5:(state.difficulty==="easy"?12:8);
   if(b.time<b.aiNextCheckAt) return;
   b.aiNextCheckAt=b.time+interval;
-  if(b.time<b.enemy.cooldownUntil||b.enemy.troops<=80) return;
+  if(b.time<b.enemy.cooldownUntil||b.enemy.troops<=b.maxTroops*0.08) return;
   var cur=formationScore(b.enemy.form,b.player.form);
   var best=-Infinity;
   FORMATIONS.forEach(function(f){
@@ -2119,9 +2134,13 @@ function startBattle(opts){
      generals for one battle does not erase the player's pick) */
   saveLastBattle(playerForm,playerTroops);
   var seed=(opts.seed!=null)?opts.seed:Math.floor(Math.random()*4294967296);
+  var legacyTroops=!!opts.legacyTroops;
   var b={
-    player:makeSide(playerForm,true,playerTroops,playerGeneral),
-    enemy:makeSide(enemyForm,false,enemyTroops,enemyGeneral),
+    player:makeSide(playerForm,true,playerTroops,playerGeneral,legacyTroops),
+    enemy:makeSide(enemyForm,false,enemyTroops,enemyGeneral,legacyTroops),
+    legacyTroops:legacyTroops,
+    maxTroops:legacyTroops?LEGACY_MAX_TROOPS:MAX_TROOPS,
+    troopScale:(legacyTroops?LEGACY_MAX_TROOPS:MAX_TROOPS)/LEGACY_MAX_TROOPS,
     time:0, speed:BATTLE_SPEED, paused:false, over:false,
     legacyChange:!!opts.legacyChange, legacyStats:!!opts.legacyStats,
     oldChangeTiming:!!opts.oldChangeTiming,
@@ -2167,7 +2186,7 @@ function startBattle(opts){
   $("startBar").classList.add("hidden");
   $("battleScreen").classList.remove("hidden");
   $("battleLog").innerHTML="";
-  $("battleWx").textContent=state.weather.name+" · "+(online?"連線對戰":DIFFS[state.difficulty].label);
+  $("battleWx").textContent=state.weather.name+" · "+(online?"連線對戰":DIFFS[state.difficulty].label)+" · ×"+b.speed;
   $("pWho").textContent=online?("我軍 · "+b.playerName):"我 軍";
   $("eWho").textContent=online?("對手 · "+b.enemyName):"敵 軍";
   $("pGenName").textContent=playerGeneral?("主將 "+generalLabel(playerGeneral)):"無主將";
@@ -2197,6 +2216,7 @@ function startBattle(opts){
   if(b.legacyChange) logMsg("對方版本較舊（只識一次變陣），今場雙方跟<b>舊規則</b>：每人一次變陣，變陣後防禦大減。請對方更新到最新版，先用到無限變陣。","bad");
   else if(b.oldChangeTiming) logMsg("對方版本較舊（15 秒冷卻更新之前），今場雙方跟<b>舊變陣時間</b>：無限次，每次確認後冷卻 "+OLD_CHANGE_COOLDOWN_REAL+" 秒、停攻 "+OLD_STOP_ATTACK_REAL+" 秒，確保兩邊戰況一致。請對方更新到最新版，先用到冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒。","bad");
   else logMsg("變陣規則：<b>無限次</b>，每次確認後冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒（防守照常）。");
+  if(b.legacyTroops) logMsg("對方版本較舊（兵力放大更新之前），今場雙方跟<b>舊兵力</b>（前 400／中 350／後 250，總 1000），確保兩邊戰況一致。請對方更新到最新版，先用到新兵力（總 1600，一場約 55 秒）。","bad");
   var cf=counterFactor(playerForm,enemyForm);
   if(cf>1) logMsg(playerForm.name+"正剋"+enemyForm.name+"，我軍傷害 +25%！","good");
   else if(cf<1) logMsg(enemyForm.name+"剋制"+playerForm.name+"，我軍傷害 −20%——諗定變陣時機。","bad");
@@ -2346,7 +2366,7 @@ function divisionDamage(att,def,b){
         dmg*=frag;
       }
       dmg*=evDefFactor(def,b); /* hidden-event buff/debuff */
-      dmg*=clampGen(genDefenseFactor(def.genMods,i,def.troops/MAX_TROOPS),0.82,1.15);
+      dmg*=clampGen(genDefenseFactor(def.genMods,i,def.troops/b.maxTroops),0.82,1.15);
       if(i===2) dmg*=(1+att.genMods.dmgToRear);
       /* guaranteed breakthrough: the first time (per defending division,
          per battle) a melee troop actually lands a hit on a ranged
@@ -2464,6 +2484,7 @@ function evInstantDamage(foe,shares,total){
    battle state. Last type excluded (no same-type repeat). ---- */
 function evCandidates(b,side,foe){
   var t=b.time, list=[], contact=b.advance>=1;
+  var S=b.troopScale||1; /* absolute troop thresholds, scaled with the pool */
   var formType=side.form.type, pers=evPers(side);
   /* 成功突破 (random): 突破陣 or a strong heavy-cavalry division,
      against a weakened / countered enemy front */
@@ -2480,25 +2501,25 @@ function evCandidates(b,side,foe){
      already under pressure */
   if(contact&&formType==="包圍"
      &&(evTroopAt(side,0,["lightCav"],0.4)||evTroopAt(side,1,["lightCav"],0.4))
-     &&foe.troops>150&&(evFrac(foe,0)<=0.8||foe.morale<=80))
+     &&foe.troops>150*S&&(evFrac(foe,0)<=0.8||foe.morale<=80))
     list.push({id:"pincer",name:"兩翼包抄",weight:2.6});
   /* 背水一戰： clearly losing + 堅忍/威猛 personality or high-統率
      general; once per side per battle */
-  if(contact&&!side.evBackwaterUsed&&side.general&&side.troops>120&&side.morale>12
+  if(contact&&!side.evBackwaterUsed&&side.general&&side.troops>120*S&&side.morale>12
      &&(side.troops<foe.troops*0.75||side.morale<40)
      &&(pers==="resilient"||pers==="mighty"||evLead(side)>=93))
     list.push({id:"backwater",name:"背水一戰",weight:1.8});
   /* 死守不退： 防守陣 + shield/heavy front worn down but still standing,
      under real pressure */
   if(formType==="防守"&&evTroopAt(side,0,["shield","heavyInf"],0.08)
-     &&evFrac(side,0)<=0.5&&side.troops>150
+     &&evFrac(side,0)<=0.5&&side.troops>150*S
      &&(side.evPressure>6||foe.troops>side.troops||counterFactor(foe.form,side.form)>1))
     list.push({id:"lastStand",name:"死守不退",weight:2.2});
   /* 誘敵深入： 機動/包圍陣 + 狡詐 personality or high-智謀 general,
      while the enemy is pressing or countering us */
   if(contact&&side.general&&(formType==="機動"||formType==="包圍")
      &&(pers==="cunning"||evWisdom(side)>=92)
-     &&side.troops>200&&foe.divisions[0].troops>0
+     &&side.troops>200*S&&foe.divisions[0].troops>0
      &&(counterFactor(foe.form,side.form)>1||foe.troops>side.troops*1.05
         ||foe.morale>side.morale+10))
     list.push({id:"lure",name:"誘敵深入",weight:2.2});
@@ -2517,7 +2538,7 @@ function evCandidates(b,side,foe){
   /* 士氣大振： just wiped an enemy division, or an inspiring general
      （仁厚 / morale-regen skill / 統率 94+) lifting a dipped morale */
   if(t-side.evMoralePendingAt<16
-     ||(side.general&&side.troops>200&&side.morale>=35&&side.morale<68
+     ||(side.general&&side.troops>200*S&&side.morale>=35&&side.morale<68
         &&(pers==="benevolent"||side.genMods.moraleRegen>0||evLead(side)>=94)))
     list.push({id:"morale",name:"士氣大振",weight:2});
   /* 弓箭齊射： bow troops (not catapult) intact in the rear behind a
@@ -2525,24 +2546,24 @@ function evCandidates(b,side,foe){
   var rear=side.divisions[2];
   if(t>12&&evTroopAt(side,2,["bow","longbow","crossbow"],0.62)
      &&evFrac(side,0)>0.2&&troopWeatherMod(rear.troop,state.weather)>=-0.10
-     &&foe.divisions[0].troops>0&&foe.troops>150)
+     &&foe.divisions[0].troops>0&&foe.troops>150*S)
     list.push({id:"volley",name:"弓箭齊射",weight:2});
   /* 佔據高地： ranged rear + 防守/均衡陣 holding ground, front screen
      alive, weather not ruining the shooting */
   if(t>12&&(formType==="防守"||formType==="均衡")
      &&isRanged(rear.troop)&&evFrac(side,2)>0.6&&evFrac(side,0)>0.25
-     &&troopWeatherMod(rear.troop,state.weather)>-0.16&&foe.troops>150)
+     &&troopWeatherMod(rear.troop,state.weather)>-0.16&&foe.troops>150*S)
     list.push({id:"highGround",name:"佔據高地",weight:2});
   /* 騎兵繞襲： light cavalry in the mid (flank) slot, enemy rear ranged,
      and a way round: 機動/包圍陣， fog/wind cover, or a broken front */
   if(contact&&evTroopAt(side,1,["lightCav"],0.38)
-     &&foe.divisions[2].troops>40&&isRanged(foe.divisions[2].troop)
+     &&foe.divisions[2].troops>40*S&&isRanged(foe.divisions[2].troop)
      &&(formType==="機動"||formType==="包圍"||evFrac(foe,0)<0.55
         ||state.weather.id==="fog"||state.weather.id==="wind"))
     list.push({id:"flank",name:"騎兵繞襲",weight:2.4});
   /* 主將奮戰： a martial general （武力 84+ or 威猛/激進/狂傲） personally
      rallying a side that is losing but not broken */
-  if(contact&&side.general&&side.troops<foe.troops*0.9&&side.troops>180
+  if(contact&&side.general&&side.troops<foe.troops*0.9&&side.troops>180*S
      &&side.morale>28
      &&(evMight(side)>=84||pers==="mighty"||pers==="aggressive"||pers==="arrogant"))
     list.push({id:"general",name:"主將奮戰",weight:2.2});
@@ -2551,12 +2572,12 @@ function evCandidates(b,side,foe){
   if(contact&&t>18&&side.general
      &&(pers==="aggressive"||pers==="mighty"||pers==="arrogant"||evMight(side)>=92)
      &&(t-side.evMoralePendingAt<16
-        ||(side.morale>=80&&side.troops>=foe.troops*0.95&&foe.troops<=820)))
+        ||(side.morale>=80&&side.troops>=foe.troops*0.95&&foe.troops<=820*S)))
     list.push({id:"momentum",name:"一鼓作氣",weight:2});
   /* 天時相助： weather strongly favours this formation AND the general
      can read it （智謀 88+ / 狡詐/謹慎） or the named formation itself is
      weather-blessed */
-  if(t>10&&side.troops>250&&weatherMod(side.form,state.weather,b.legacyStats)>=0.15
+  if(t>10&&side.troops>250*S&&weatherMod(side.form,state.weather,b.legacyStats)>=0.15
      &&((state.weather.nameMod[side.form.name]||0)>0
         ||(side.general&&(evWisdom(side)>=88||pers==="cunning"||pers==="cautious"))))
     list.push({id:"weather",name:"天時相助",weight:1.4});
@@ -2564,22 +2585,22 @@ function evCandidates(b,side,foe){
 }
 /* ---- v8 negative candidates (shared cap/cooldown) ---- */
 function evWeakCandidates(b,side,foe){
-  var list=[], pers=evPers(side);
+  var list=[], pers=evPers(side), S=b.troopScale||1;
   /* 陣腳大亂： shaken by a breakthrough or morale collapsing, and no
      steady wall to hide behind */
   var shaken=b.time<side.evShakenUntil;
-  if(side.troops>80&&((shaken&&side.morale<72)||side.morale<32)
+  if(side.troops>80*S&&((shaken&&side.morale<72)||side.morale<32)
      &&(side.divisions[0].troops<=0||side.morale<38
         ||side.form.type==="突破"||side.form.type==="機動"))
     list.push({id:"rout",name:"陣腳大亂",weight:2.4,pMul:1});
   /* 軍心渙散： low morale with nobody steady in command -- no general,
      a 狂傲 general, or 統率 87 or below */
-  if(side.morale<=48&&side.troops>100&&(side.troops<900||side.morale<38)
+  if(side.morale<=48&&side.troops>100*S&&(side.troops<900*S||side.morale<38)
      &&(!side.general||pers==="arrogant"||evLead(side)<=87))
     list.push({id:"dispirit",name:"軍心渙散",weight:2,pMul:1});
   /* 大霧迷途： fog only; 機動陣 or a cavalry-heavy side loses its way.
      沉穩/謹慎 personality or 智謀 93+ general mostly prevents it */
-  if(state.weather.id==="fog"&&b.advance>=0.7&&side.troops>150
+  if(state.weather.id==="fog"&&b.advance>=0.7&&side.troops>150*S
      &&(side.form.type==="機動"||evShare(side,isCavalry)>=0.28)){
     var guarded=side.general&&(pers==="steady"||pers==="cautious"||evWisdom(side)>=93);
     list.push({id:"fogLost",name:"大霧迷途",weight:guarded?0.7:2.2,pMul:guarded?0.35:1});
@@ -2593,7 +2614,7 @@ function evWeakCandidates(b,side,foe){
 function evRainConditions(b){
   var wid=state.weather.id;
   if(wid==="rain"||wid==="storm"||b.evRainUsed||b.time<30) return false;
-  if(b.hostSide.troops<=200||b.guestSide.troops<=200) return false;
+  if(b.hostSide.troops<=200*b.troopScale||b.guestSide.troops<=200*b.troopScale) return false;
   var exposed=false, armoured=false;
   [b.hostSide,b.guestSide].forEach(function(side){
     if((isRanged(side.divisions[2].troop)&&evFrac(side,2)>0.5)
@@ -2681,7 +2702,7 @@ function fireHiddenEvent(b,side,foe,ev){
     desc=side.form.name+"以"+side.divisions[0].troop.name+"正面強攻，全軍攻擊 +20%、受傷 +8%（4 秒）";
   }else if(ev.id==="pincer"){
     var cavWing=evTroopAt(side,1,["lightCav"],0)?side.divisions[1]:side.divisions[0];
-    var ptotal=(30+cavWing.troop.atk*1.6)*(0.5+0.5*cavWing.troops/cavWing.max);
+    var ptotal=(30+cavWing.troop.atk*1.6)*(0.5+0.5*cavWing.troops/cavWing.max)*(b.troopScale||1);
     var pdealt=evInstantDamage(foe,[0.35,0.4,0.25],ptotal);
     foe.morale=Math.max(0,foe.morale-6);
     buff("兩翼包抄",t+5);
@@ -2712,7 +2733,7 @@ function fireHiddenEvent(b,side,foe,ev){
     desc="主將"+side.general.def.name+"以"+side.form.name+"誘敵深入，全軍攻擊 +16%（4 秒），對方攻勢暫緩 −10%（3 秒），對方士氣 −3";
   }else if(ev.id==="ironCav"){
     var cavDiv=evTroopAt(side,0,["heavyCav"],0)?side.divisions[0]:side.divisions[1];
-    var itotal=(34+cavDiv.troop.atk*1.4)*(0.5+0.5*cavDiv.troops/cavDiv.max)
+    var itotal=(34+cavDiv.troop.atk*1.4)*(0.5+0.5*cavDiv.troops/cavDiv.max)*(b.troopScale||1)
       *(1+troopWeatherMod(cavDiv.troop,state.weather));
     var foeFront=foe.divisions[0].troop.id, poleNote="";
     if(foeFront==="longSpear"){ itotal*=0.5; poleNote="，惟對方長槍陣卸去大半衝勢"; }
@@ -2735,7 +2756,7 @@ function fireHiddenEvent(b,side,foe,ev){
     desc="士氣 +12，全軍攻擊 +15%（4 秒）";
   }else if(ev.id==="volley"){
     var rear=side.divisions[2];
-    var total=(24+troopAtk(rear.troop,b)*2.2)*(0.5+0.5*evFrac(side,2))
+    var total=(24+troopAtk(rear.troop,b)*2.2)*(0.5+0.5*evFrac(side,2))*(b.troopScale||1)
       *(1+troopWeatherMod(rear.troop,state.weather));
     if(foe.divisions[0].troops>0
        &&(foe.divisions[0].troop.id==="shield"||foe.divisions[0].troop.id==="hook"))
@@ -2751,7 +2772,7 @@ function fireHiddenEvent(b,side,foe,ev){
   }else if(ev.id==="flank"){
     var cav=null;
     side.divisions.forEach(function(d){ if(d.troop.id==="lightCav"&&d.troops>0) cav=d; });
-    var ftotal=(30+(cav?cav.troop.atk:7)*1.6)*(cav?(0.5+0.5*cav.troops/cav.max):0.8);
+    var ftotal=(30+(cav?cav.troop.atk:7)*1.6)*(cav?(0.5+0.5*cav.troops/cav.max):0.8)*(b.troopScale||1);
     var fdealt=evInstantDamage(foe,[0,0,1],ftotal);
     foe.morale=Math.max(0,foe.morale-5);
     buff("騎兵繞襲",t+5);
@@ -2865,7 +2886,7 @@ function maybeHiddenEvents(b){
        still answer with a positive event */
     if(b.time>=side.evWeakCheckAt){
       side.evWeakCheckAt=b.time+EV_WEAK_CHECK;
-      if(side.evWeakCount<EV_WEAK_CAP&&b.time>=side.evWeakNextAt&&side.troops>80){
+      if(side.evWeakCount<EV_WEAK_CAP&&b.time>=side.evWeakNextAt&&side.troops>80*b.troopScale){
         var weakCands=evWeakCandidates(b,side,foe);
         if(weakCands.length){
           var wSum=0, pSum=0;
@@ -3051,7 +3072,7 @@ function battleTick(dt){
     });
   }
   [b.player,b.enemy].forEach(function(side){
-    if(!side.lowHpLogged&&side.troops<MAX_TROOPS*0.4&&side.genMods.lowHpDef>0){
+    if(!side.lowHpLogged&&side.troops<b.maxTroops*0.4&&side.genMods.lowHpDef>0){
       side.lowHpLogged=true;
       logMsg((side.isPlayer?"我軍":"敵軍")+"主將"+side.general.def.name+"死守不退，殘部防禦提升！",side.isPlayer?"good":"bad");
     }
@@ -3072,23 +3093,31 @@ function battleTick(dt){
     });
   });
 
-  /* morale */
+  /* morale. Casualty morale loss already scales with the pool via
+     /b.maxTroops; the per-second terms (outnumbered pressure, countered
+     pressure, general drain/regen, quiet regen) are scaled by
+     1/troopScale so morale collapse stretches with the ~1.6x longer
+     battle instead of ending it early (simulation: unscaled, morale
+     endings rose from 37% to 49% and the median fell short of ~55
+     real-s). At troopScale 1 (legacy opponent) this is the old
+     arithmetic exactly. */
+  var moraleRate=1/(b.troopScale||1);
   [ [b.player,b.enemy,dToPlayer],[b.enemy,b.player,dToEnemy] ].forEach(function(t){
     var side=t[0], foe=t[1], taken=t[2];
     /* damage-pressure EMA for the 鋼鐵防守 trigger (no RNG) */
     side.evPressure+=(taken-side.evPressure)*Math.min(1,dt*0.3);
-    var loss=taken/MAX_TROOPS*42;              /* casualties shake morale */
-    var diff=(foe.troops-side.troops)/MAX_TROOPS;
-    if(diff>0.15) loss+=(diff-0.15)*7;          /* being outnumbered */
-    if(counterFactor(foe.form,side.form)>1) loss+=0.25;
+    var loss=taken/b.maxTroops*42;            /* casualties shake morale */
+    var diff=(foe.troops-side.troops)/b.maxTroops;
+    if(diff>0.15) loss+=(diff-0.15)*7*moraleRate; /* being outnumbered */
+    if(counterFactor(foe.form,side.form)>1) loss+=0.25*moraleRate;
     if(side.divisions.some(function(d){return d.troop.id==="lightInf"&&d.troops>d.max*0.3;})) loss*=0.82;
     loss*=side.genMods.moraleLossMul;
-    if(b.legacyChange||b.time>=foe.stopAttackUntil) loss+=foe.genMods.moraleDrain;
-    side.morale=Math.max(0,Math.min(100,side.morale-loss*dt+(taken<6?0.35*dt:0)+side.genMods.moraleRegen*dt));
+    if(b.legacyChange||b.time>=foe.stopAttackUntil) loss+=foe.genMods.moraleDrain*moraleRate;
+    side.morale=Math.max(0,Math.min(100,side.morale-loss*dt+(taken<6?0.35*moraleRate*dt:0)+side.genMods.moraleRegen*moraleRate*dt));
   });
 
   /* thunder morale swings */
-  if(state.weather.id==="storm" && b.time-b.lastThunder>10){
+  if(state.weather.id==="storm" && b.time-b.lastThunder>10*(b.troopScale||1)){
     b.lastThunder=b.time; b.flash=1;
     var victim=brnd()<0.5?b.hostSide:b.guestSide;
     var swing=rand(-7,5);
@@ -3146,8 +3175,8 @@ function updateHUD(){
   var b=state.battle; if(!b)return;
   $("pFormName").textContent=b.player.form.name;
   $("eFormName").textContent=b.enemy.form.name;
-  $("pTroopsBar").style.width=(b.player.troops/MAX_TROOPS*100)+"%";
-  $("eTroopsBar").style.width=(b.enemy.troops/MAX_TROOPS*100)+"%";
+  $("pTroopsBar").style.width=(b.player.troops/b.maxTroops*100)+"%";
+  $("eTroopsBar").style.width=(b.enemy.troops/b.maxTroops*100)+"%";
   $("pTroopsNum").textContent=Math.ceil(b.player.troops);
   $("eTroopsNum").textContent=Math.ceil(b.enemy.troops);
   $("pMoraleBar").style.width=b.player.morale+"%";
@@ -3852,7 +3881,7 @@ var FIREBASE_CONFIG = {
 /* online protocol version: bump whenever battle rules change, and
    write it from this one constant everywhere (room create, guest
    join, ready) so the writes can never disagree */
-var OL_VERSION=8;
+var OL_VERSION=9;
 var OL = {
   mode:"single", db:null, uid:null, authPromise:null,
   code:null, role:null, roomRef:null, room:null, ready:false,
@@ -4225,6 +4254,11 @@ function olStartOnlineBattle(room){
      simulations stay identical. (A v7 opponent still gets the
      guaranteed breakthrough; a v6 one does not, via oppLegacyRanged.) */
   var oppOldEventRules=!(opp.v>=8);
+  /* Opponents before v9 field the old troop counts (400/350/250, total
+     1000; v9 scales both armies x1.6 to 640/560/400, total 1600, for a
+     ~55 real-s battle at the same fixed 2x). Mirror the old counts on
+     BOTH sides so the deterministic simulations stay identical. */
+  var oppLegacyTroops=!(opp.v>=9);
   var playerGeneral=oppOldVersion?null:resolveGeneral(me.general,oppLegacyStars);
   var enemyGeneral=oppOldVersion?null:resolveGeneral(opp.general,oppLegacyStars);
   startBattle({
@@ -4237,6 +4271,7 @@ function olStartOnlineBattle(room){
     legacyChange:oppLegacyChange, legacyStats:oppLegacyStats,
     oldChangeTiming:oppOldChangeTiming, legacyEvents:oppLegacyEvents,
     legacyRanged:oppLegacyRanged, oldEventRules:oppOldEventRules,
+    legacyTroops:oppLegacyTroops,
     weather:weatherById(room.weather), seed:room.seed,
     playerForm:formationById(me.formation,oppLegacyStats),
     enemyForm:formationById(opp.formation,oppLegacyStats),
