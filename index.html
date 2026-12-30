@@ -381,6 +381,55 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   .gen-grid,.pers-grid{grid-template-columns:1fr 1fr}
   .gen-card .gc-name{font-size:16.5px}
 }
+/* compact summary row on the main page; full roster lives on its own page */
+.general-panel{padding:12px 14px}
+.gen-summary-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.gen-summary-main{flex:1;min-width:0}
+.gen-summary-row .gen-summary{margin-top:0}
+.gen-summary-row .gen-preview{margin-top:2px}
+.gen-open-btn{flex:0 0 auto;min-height:50px;padding:11px 20px}
+@media(max-width:430px){
+  .gen-open-btn{padding:11px 14px;font-size:14.5px}
+  .gen-summary .gen-big{font-size:20px}
+}
+/* full-screen general picker (second page) */
+.gen-picker{
+  position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,#241b0f,#171208);
+  display:flex;flex-direction:column;height:100dvh;
+}
+.gen-picker-head{
+  flex:0 0 auto;padding:14px 16px 10px;border-bottom:1px solid var(--line);
+  background:rgba(20,16,11,.96);
+}
+.gen-picker-head .gph-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto}
+.gen-picker-head h2{margin:0;font-size:24px;font-weight:900;letter-spacing:.08em}
+.gen-picker-head .gph-sub{max-width:1080px;margin:4px auto 0;color:var(--ink-dim);font-size:13px;line-height:1.6}
+.gen-picker-head .gen-tabs{max-width:1080px;margin:10px auto 0}
+.gen-picker-head .gen-tabs button{min-height:48px;font-size:15px}
+.gen-back-btn{
+  flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:10px 18px;font-size:15px;min-height:48px;
+}
+.gen-picker-body{
+  flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:14px 16px 20px;
+}
+.gen-picker-inner{max-width:1080px;margin:0 auto}
+.gen-draft{
+  border:1px solid var(--gold);border-radius:14px;padding:12px 14px;
+  background:linear-gradient(180deg,#2a2012,#1e170d);
+}
+.gen-draft .gen-summary{margin-top:0}
+.gen-picker-foot{
+  flex:0 0 auto;display:flex;gap:10px;border-top:1px solid var(--line);
+  background:rgba(20,16,11,.97);
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.gen-picker-foot .gpf-inner{display:flex;gap:10px;width:100%;max-width:1080px;margin:0 auto}
+.gen-picker-foot button{flex:1;border-radius:10px;padding:12px;font-size:16px;min-height:54px}
+.gen-unequip{width:100%;margin-top:14px;min-height:50px}
+.gen-unequip.selected{background:rgba(201,162,39,.18);box-shadow:0 0 0 1px var(--gold) inset;color:var(--ink)}
+body.gen-picker-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -465,16 +514,13 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
         <h2>主將選擇</h2>
         <div class="gp-meta"><span class="gp-progress">33 位將領 · 8 種性格 · 全開放</span></div>
       </div>
-      <div class="gen-summary" id="genSummary"></div>
-      <div class="gen-preview" id="genPreview"></div>
-      <div class="filters gen-tabs" id="genRegionTabs" role="group" aria-label="將領地區分頁"></div>
-      <div class="gen-grid" id="genGrid"></div>
-      <h3 class="gen-subhead">性格選擇</h3>
-      <div class="pers-grid" id="persGrid"></div>
-      <div class="gp-btns">
-        <button type="button" class="op-btn hidden" id="unequipBtn">不帶主將上陣</button>
+      <div class="gen-summary-row">
+        <div class="gen-summary-main">
+          <div class="gen-summary" id="genSummary"></div>
+          <div class="gen-preview" id="genPreview"></div>
+        </div>
+        <button type="button" class="op-btn primary gen-open-btn" id="openGeneralBtn" aria-haspopup="dialog">選擇主將</button>
       </div>
-      <p class="gp-note">33 位將領全部開放，任何一位都可以自由配搭 8 種性格；主將嘅三圍、特技同性格會影響全軍屬性，亦可以不帶主將。選擇會保存，下次開頁記住。</p>
       <p class="gp-note warn hidden" id="genStorageWarn">呢個瀏覽器唔俾儲存，主將選擇只會喺今次開頁有效。</p>
     </div>
 
@@ -556,6 +602,38 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
   </div>
 </div>
 
+<!-- general picker (full-screen second page) -->
+<div class="gen-picker hidden" id="generalPicker" role="dialog" aria-modal="true" aria-label="主將選擇">
+  <div class="gen-picker-head">
+    <div class="gph-row">
+      <h2>主將選擇</h2>
+      <button type="button" class="gen-back-btn" id="genPickerBackTop">返回</button>
+    </div>
+    <p class="gph-sub">33 位將領全部開放，任何一位都可以自由配搭 8 種性格，亦可以不帶主將。揀好撳「確定」先套用，返回唔會改原本選擇。</p>
+    <div class="filters gen-tabs" id="genRegionTabs" role="group" aria-label="將領地區分頁"></div>
+  </div>
+  <div class="gen-picker-body" id="genPickerBody">
+    <div class="gen-picker-inner">
+      <div class="gen-draft">
+        <div class="gen-summary" id="genDraftSummary"></div>
+        <div class="gen-preview" id="genDraftPreview"></div>
+      </div>
+      <div class="gen-grid" id="genGrid"></div>
+      <h3 class="gen-subhead">性格選擇</h3>
+      <div class="pers-grid" id="persGrid"></div>
+      <button type="button" class="op-btn gen-unequip" id="unequipBtn" aria-pressed="false">不帶主將上陣</button>
+      <p class="gp-note">主將嘅三圍、特技同性格會影響全軍屬性。確定後選擇會保存，下次開頁記住。</p>
+      <p class="gp-note warn hidden" id="genPickerStorageWarn">呢個瀏覽器唔俾儲存，主將選擇只會喺今次開頁有效。</p>
+    </div>
+  </div>
+  <div class="gen-picker-foot">
+    <div class="gpf-inner">
+      <button type="button" class="btn-ghost" id="genPickerCancel">返回</button>
+      <button type="button" class="btn-gold" id="genPickerConfirm">確定</button>
+    </div>
+  </div>
+</div>
+
 <!-- change formation modal -->
 <div class="modal-back hidden" id="changeModal" role="dialog" aria-modal="true" aria-label="變陣">
   <div class="modal">
@@ -592,7 +670,7 @@ canvas#field{display:block;width:100%;height:min(58vh,560px);min-height:340px}
     <div class="modal-body help-body">
       <h3>點玩</h3>
       <ul>
-        <li>開局先抽<b>戰場天氣</b>，再從 18 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再喺三國／歐洲／地中海三分頁揀一位<b>將領</b>同<b>性格</b>做主將（亦可唔帶）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
+        <li>開局先抽<b>戰場天氣</b>，再從 18 個陣法中選一個，並為<b>前軍／中軍／後軍</b>各配一個兵種（有推薦配兵，唔改可直接開戰），再撳「選擇主將」去第二頁，喺三國／歐洲／地中海三分頁揀一位<b>將領</b>同<b>性格</b>做主將，撳「確定」套用（亦可唔帶，返回唔會改原本選擇）。敵方陣法、配兵同主將保密，開戰先揭曉。</li>
         <li>開戰後兩軍自動交鋒，你負責睇準時機<b>變陣</b>：無限次，但每次有冷卻同停攻代價。</li>
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗。一場約 1–2 分鐘。</li>
       </ul>
@@ -1371,6 +1449,8 @@ function loadGenChoice(){
 }
 var GEN_CHOICE=loadGenChoice();
 var genRegionTab=(GEN_CHOICE.id&&GENERAL_BY_ID[GEN_CHOICE.id].region)||GENERAL_REGIONS[0].id;
+var genDraft=null; /* {id,p} while the full-screen picker is open; null = closed.
+                      Draft edits never touch GEN_CHOICE until 確定. */
 function persistGenChoice(){
   if(!storageOK) return;
   try{ localStorage.setItem(GEN_CHOICE_KEY,JSON.stringify(GEN_CHOICE)); }
@@ -1524,7 +1604,7 @@ function genChangedWhileReady(){
 }
 
 /* ---------- general panel / preview ---------- */
-function generalPreviewText(gen){
+function generalPreviewParts(gen){
   var mods=buildGenMods(gen);
   var troops=normalizeTroops(state.selectedTroops,state.selected);
   var atk=0, def=0, total=0;
@@ -1542,8 +1622,15 @@ function generalPreviewText(gen){
   if(Math.abs(stopAttackMul(mods)-1)>0.01) parts.push("變陣停攻約 "+fmtRealSec(stopAttackRealSeconds(mods))+" 秒");
   var conditional=(mods.charge||mods.afterChange||mods.lowHpDef||mods.dmgToRear||mods.counterExtra)
     ?"（另有條件式加成，見特技／性格）":"";
+  return {parts:parts,conditional:conditional};
+}
+function generalPreviewText(gen){
+  var p=generalPreviewParts(gen);
   return "主將總加成預覽"+(state.selected?"（按現選陣法、配兵、天氣）":"（揀陣後按陣法配兵再計）")
-    +"："+parts.join(" · ")+conditional;
+    +"："+p.parts.join(" · ")+p.conditional;
+}
+function generalSummaryBonusText(gen){
+  return "總加成："+generalPreviewParts(gen).parts.join(" · ");
 }
 function genStatsHTML(def){
   return '<span class="gen-stats">統率 <b>'+def.lead+'</b> · 武力 <b>'+def.might+'</b> · 智謀 <b>'+def.wisdom+'</b></span>';
@@ -1552,19 +1639,42 @@ function regionName(id){
   for(var i=0;i<GENERAL_REGIONS.length;i++) if(GENERAL_REGIONS[i].id===id) return GENERAL_REGIONS[i].name;
   return "";
 }
+function draftGeneral(){
+  if(!genDraft||!genDraft.id) return null;
+  return resolveGeneral({id:genDraft.id,p:genDraft.p});
+}
 function updateGenPreview(){
   var box=$("genPreview"); if(!box) return;
   var gen=equippedGeneral();
-  box.textContent=gen?generalPreviewText(gen):"";
+  box.textContent=gen?generalSummaryBonusText(gen):"可不帶主將直接開戰";
+  var draftBox=$("genDraftPreview");
+  if(draftBox&&genDraft){
+    var draft=draftGeneral();
+    draftBox.textContent=draft?generalPreviewText(draft):"";
+  }
 }
+/* main page: one compact summary row only (name + personality + bonus) */
 function renderGeneralPanel(){
   var box=$("genSummary"); if(!box) return;
   $("genStorageWarn").classList.toggle("hidden",storageOK);
+  var pickerWarn=$("genPickerStorageWarn");
+  if(pickerWarn) pickerWarn.classList.toggle("hidden",storageOK);
   var gen=equippedGeneral();
-  $("unequipBtn").classList.toggle("hidden",!gen);
+  box.innerHTML=gen
+    ?'<span class="gen-big">'+gen.def.name+'</span> <b>（'+gen.pers.name+'）</b>'
+    :'<span class="gen-big">未帶主將</span>';
+  $("openGeneralBtn").textContent=gen?"更換主將":"選擇主將";
+  updateGenPreview();
+  if(genDraft) renderGeneralPicker();
+}
+/* full-screen picker page: renders the draft, not the equipped choice */
+function renderGeneralPicker(){
+  if(!genDraft) return;
+  var gen=draftGeneral();
+  var box=$("genDraftSummary");
   if(!gen){
     box.innerHTML="未帶主將上陣。喺下面三國／歐洲／地中海分頁揀一位將領，再配性格（已選性格：<b>"
-      +PERSONALITY_BY_ID[GEN_CHOICE.p].name+"</b>），或者不帶主將直接開戰。";
+      +PERSONALITY_BY_ID[genDraft.p].name+"</b>），或者撳「確定」不帶主將開戰。";
   }else{
     box.innerHTML='<span class="gen-big">'+gen.def.name+'</span> '
       +'<span class="gen-stats">'+regionName(gen.def.region)+' · '+gen.def.faction+'</span><br>'
@@ -1572,7 +1682,13 @@ function renderGeneralPanel(){
       +genStatsHTML(gen.def)+'<br>'
       +'特技「<b>'+gen.def.skill+'</b>」'+gen.def.skillDesc;
   }
-  updateGenPreview();
+  var draftBox=$("genDraftPreview");
+  draftBox.textContent=gen?generalPreviewText(gen):"";
+  var unequip=$("unequipBtn");
+  unequip.classList.toggle("selected",!genDraft.id);
+  unequip.setAttribute("aria-pressed",String(!genDraft.id));
+  unequip.textContent=genDraft.id?"不帶主將上陣":"已選：不帶主將上陣";
+  $("genPickerConfirm").textContent=gen?("確定："+gen.def.name+"（"+gen.pers.name+"）"):"確定：不帶主將";
   $("genRegionTabs").innerHTML=GENERAL_REGIONS.map(function(region){
     return '<button type="button" data-region="'+region.id+'"'
       +(region.id===genRegionTab?' class="on" aria-pressed="true"':' aria-pressed="false"')
@@ -1580,15 +1696,15 @@ function renderGeneralPanel(){
   }).join("");
   var region=GENERAL_REGIONS.filter(function(r){return r.id===genRegionTab;})[0]||GENERAL_REGIONS[0];
   $("genGrid").innerHTML=region.ids.map(function(id){
-    var def=GENERAL_BY_ID[id], selected=GEN_CHOICE.id===id;
+    var def=GENERAL_BY_ID[id], selected=genDraft.id===id;
     return '<button type="button" class="gen-card'+(selected?" selected":"")+'" data-general="'+id+'" aria-pressed="'+selected+'">'
-      +'<div class="gc-name">'+def.name+(selected?" · 上陣中":"")+'</div>'
+      +'<div class="gc-name">'+def.name+(selected?" · 已選":"")+'</div>'
       +'<div class="gc-meta">'+def.faction+'</div>'
       +genStatsHTML(def)
       +'<div class="gc-skill">「<b>'+def.skill+'</b>」'+def.skillDesc+'</div></button>';
   }).join("");
   $("persGrid").innerHTML=PERSONALITIES.map(function(p){
-    var selected=GEN_CHOICE.p===p.id;
+    var selected=genDraft.p===p.id;
     return '<button type="button" class="pers-btn'+(selected?" selected":"")+'" data-personality="'+p.id+'" aria-pressed="'+selected+'">'
       +'<span class="v-head">'+p.name+(selected?" · 已選":"")+'</span><br>'
       +'<span class="v-desc">'+p.desc+'</span></button>';
@@ -1601,31 +1717,64 @@ function setGenChoice(id,p){
   renderSelInfo();
   genChangedWhileReady();
 }
+function openGeneralPicker(){
+  genDraft={id:GEN_CHOICE.id,p:GEN_CHOICE.p};
+  if(genDraft.id&&GENERAL_BY_ID[genDraft.id].region) genRegionTab=GENERAL_BY_ID[genDraft.id].region;
+  $("generalPicker").classList.remove("hidden");
+  document.body.classList.add("gen-picker-open");
+  renderGeneralPicker();
+  $("genPickerBody").scrollTop=0;
+  $("genPickerBackTop").focus();
+}
+function closeGeneralPicker(apply){
+  var draft=genDraft;
+  genDraft=null;
+  $("generalPicker").classList.add("hidden");
+  document.body.classList.remove("gen-picker-open");
+  if(apply&&draft&&(draft.id!==GEN_CHOICE.id||draft.p!==GEN_CHOICE.p)){
+    setGenChoice(draft.id,draft.p);
+  }else{
+    renderGeneralPanel();
+  }
+  $("openGeneralBtn").focus();
+}
+$("openGeneralBtn").addEventListener("click",openGeneralPicker);
+$("genPickerCancel").addEventListener("click",function(){ closeGeneralPicker(false); });
+$("genPickerBackTop").addEventListener("click",function(){ closeGeneralPicker(false); });
+$("genPickerConfirm").addEventListener("click",function(){ closeGeneralPicker(true); });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&genDraft) closeGeneralPicker(false);
+});
 $("genRegionTabs").addEventListener("click",function(e){
   var btn=e.target.closest("[data-region]");
-  if(!btn) return;
+  if(!btn||!genDraft) return;
   genRegionTab=btn.getAttribute("data-region");
-  renderGeneralPanel();
+  renderGeneralPicker();
+  $("genPickerBody").scrollTop=0;
 });
 $("genGrid").addEventListener("click",function(e){
   var btn=e.target.closest("[data-general]");
-  if(!btn) return;
-  setGenChoice(btn.getAttribute("data-general"),GEN_CHOICE.p);
+  if(!btn||!genDraft) return;
+  genDraft.id=btn.getAttribute("data-general");
+  renderGeneralPicker();
 });
 $("persGrid").addEventListener("click",function(e){
   var btn=e.target.closest("[data-personality]");
-  if(!btn) return;
-  setGenChoice(GEN_CHOICE.id,btn.getAttribute("data-personality"));
+  if(!btn||!genDraft) return;
+  genDraft.p=btn.getAttribute("data-personality");
+  renderGeneralPicker();
 });
 $("unequipBtn").addEventListener("click",function(){
-  setGenChoice(null,GEN_CHOICE.p);
+  if(!genDraft) return;
+  genDraft.id=null;
+  renderGeneralPicker();
 });
 
 /* help text */
 $("helpGenerals").innerHTML=
   "<ul>"
   +"<li>共 <b>"+GENERALS.length+" 位將領</b>全部開放，分三國（14 位）、歐洲（8 位）、地中海（11 位）三個分頁；任何一位都可以自由配搭 8 種性格，亦可以不帶主將。無星數，人人同一基準。</li>"
-  +"<li>開戰前揀一位做<b>主將</b>。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技同性格效果，總加成約 ±5–12%，主將面板有預覽，選擇會保存。</li>"
+  +"<li>開戰前揀一位做<b>主將</b>。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技同性格效果，總加成約 ±5–12%，主將選擇頁有預覽，撳「確定」先套用並保存；主頁只顯示摘要列。</li>"
   +"<li>單人敵方會按難度帶將領同性格（簡單多數唔帶，困難帶強將）；連線雙方主將同性格保密，開戰先揭曉。</li>"
   +"</ul><p>八種性格：</p><ul>"
   +PERSONALITIES.map(function(p){ return "<li><b>"+p.name+"</b>："+p.desc+"</li>"; }).join("")
