@@ -619,6 +619,11 @@ body.gen-picker-open{overflow:hidden}
 .gacha-pull-btn{flex:0 0 auto}
 .gacha-result{margin-top:10px;font-size:14px;line-height:1.65;color:var(--gold-bright)}
 .gacha-result:empty{display:none}
+.starter-note{
+  margin-top:10px;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;
+  background:rgba(201,162,39,.14);color:var(--gold-bright);font-size:14px;font-weight:700;line-height:1.65;
+}
+.starter-note.hidden{display:none}
 .gacha-box{
   border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:12px;
   background:linear-gradient(180deg,#2e2110,#1e170d);
@@ -785,8 +790,9 @@ body.gen-picker-open{overflow:hidden}
         </div>
         <button type="button" class="op-btn primary gacha-pull-btn" id="pullBtnMain">抽蛋（1 金點）</button>
       </div>
+      <div class="starter-note hidden" id="starterNoteMain" role="status"></div>
       <div class="gacha-result" id="gachaResultMain" role="status"></div>
-      <p class="gp-note">首次免費 5 金點，贏一場 +1 金點，抽蛋 1 點一抽。只可以揀已擁有嘅將領＋性格上陣，或者不帶主將。</p>
+      <p class="gp-note">首次免費 5 金點（自動派到帳，只派一次），贏一場 +1 金點，抽蛋 1 點一抽。只可以揀已擁有嘅將領＋性格上陣，或者不帶主將。</p>
       <p class="gp-note warn hidden" id="genStorageWarn">呢個瀏覽器唔俾儲存，金點、收藏同主將選擇只會喺今次開頁有效。</p>
     </div>
 
@@ -944,6 +950,7 @@ body.gen-picker-open{overflow:hidden}
           </div>
           <button type="button" class="op-btn primary gacha-pull-btn" id="pullBtnPicker">抽蛋（1 金點）</button>
         </div>
+        <div class="starter-note hidden" id="starterNotePicker" role="status"></div>
         <div class="gacha-result" id="gachaResultPicker" role="status"></div>
         <div class="savecode-row">
           <textarea id="saveCodeText" placeholder="存檔碼：匯出會喺度顯示，匯入就貼上存檔碼再撳匯入" aria-label="將領存檔碼"></textarea>
@@ -2499,11 +2506,16 @@ $("helpWeather").innerHTML = WEATHERS.map(function(w){
    duplicate at max stars refunds 1 point. Only owned
    general+personality combos can be fielded (or no general).
    The save lives in localStorage "hb-generals-v1" -- the same key the
-   old gacha used and the free-roster era deliberately never touched,
-   so an old save's gold/collection/equipped general carry straight
-   over and are never reset; only a player with no save at all gets
-   the 5 starter points. The equipped choice is also mirrored to
-   "hb-general-choice-v1" for the last-battle record. */
+   old gacha used, so an old save's gold/collection/equipped general
+   carry straight over and are never reset. Starter gold (fixed
+   2026-12-31): some saves written before the gacha returned hold only
+   an equipped general with no gold field, which normalised to gold 0
+   and skipped the starter grant (screenshot: 0/33 generals, 0 gold).
+   So the grant is keyed on never having pulled, not on having no
+   save: any save with an empty collection and no starter flag gets
+   +5 once (see ensureStarterGold), the flag is persisted with the
+   save, and a save with any collection never gets it. The equipped
+   choice is also mirrored to "hb-general-choice-v1". */
 var MAX_STARS=5;
 var RARITY_INFO={
   legend:{name:"傳奇",rate:0.05},
@@ -2658,34 +2670,52 @@ function normalizeGachaSave(raw){
     var ec=validChoice(raw.equipped);
     if(ec&&ec.id) eq=genKey(ec.id,ec.p);
   }
-  if(goldRaw===null&&!Object.keys(col).length&&!eq) return null;
+  var starter=(raw.starter===1||raw.starter===true||raw.starterGranted===true);
+  if(goldRaw===null&&!Object.keys(col).length&&!eq&&!starter) return null;
   return {
     gold:Math.max(0,Math.min(99999,Math.floor(goldRaw||0))),
-    col:col, eq:eq
+    col:col, eq:eq, starter:starter
   };
 }
+/* Starter grant, exactly once per player. Anyone who has never
+   pulled (empty collection -- a pull always adds a combo, so this
+   cannot be faked by spending) and has no starter flag gets +5:
+   true new players, and old saves that only held an equipped
+   general / 0 gold and missed the grant when the gacha returned.
+   A save already holding >=5 gold with an empty collection is
+   treated as starter-already-received-but-unspent (the pre-flag
+   build granted new players 5 with no flag), so it is flagged
+   without a second grant; gold below 5 with an empty collection
+   can only be win earnings on top of a missed grant, so the full
+   +5 lands on top. Any collection at all = already pulled = no
+   grant. The flag is set in every case and persisted by the
+   caller, so a reload never re-grants. Returns true if granted. */
+function ensureStarterGold(save){
+  if(save.starter) return false;
+  save.starter=true;
+  if(Object.keys(save.col).length) return false;
+  if(save.gold>=GACHA_STARTER_GOLD) return false;
+  save.gold+=GACHA_STARTER_GOLD;
+  return true;
+}
 function loadGachaSave(){
-  var hadSave=false;
+  var save=null, isNew=false;
   try{
     var text=localStorage.getItem(GACHA_KEY);
     if(text){
-      hadSave=true;
-      try{
-        var parsed=normalizeGachaSave(JSON.parse(text));
-        if(parsed) return {save:parsed,isNew:false};
-      }catch(e){}
-      /* unparseable old save: keep whatever choice was mirrored and
-         start the collection empty rather than crash; gold restarts
-         at the starter amount so the player is not stuck */
-      return {save:{gold:GACHA_STARTER_GOLD,col:{},eq:null},isNew:false};
+      try{ save=normalizeGachaSave(JSON.parse(text)); }catch(e){}
+      /* unparseable / empty old save: start the collection empty
+         rather than crash; the starter grant below unsticks them */
+      if(!save) save={gold:0,col:{},eq:null,starter:false};
     }
   }catch(e){ storageOK=false; }
-  /* genuinely new player: 5 free gold points, granted once and
-     persisted immediately so a reload never re-grants them */
-  return {save:{gold:GACHA_STARTER_GOLD,col:{},eq:null},isNew:!hadSave};
+  if(!save){ save={gold:0,col:{},eq:null,starter:false}; isNew=true; }
+  var granted=ensureStarterGold(save);
+  return {save:save,isNew:isNew,starterGranted:granted};
 }
 var _gachaLoaded=loadGachaSave();
-var GACHA=_gachaLoaded.save; /* {gold, col:{"id|p":stars}, eq:"id|p"|null} */
+var GACHA=_gachaLoaded.save; /* {gold, col:{"id|p":stars}, eq:"id|p"|null, starter:bool} */
+var STARTER_JUST_GRANTED=_gachaLoaded.starterGranted;
 function ownedStars(id,p){
   if(!id||!p) return 0;
   return GACHA.col[genKey(id,p)]||0;
@@ -2703,7 +2733,7 @@ function persistGacha(){
   if(!storageOK) return;
   try{
     localStorage.setItem(GACHA_KEY,JSON.stringify({
-      v:2,gold:GACHA.gold,col:GACHA.col,eq:GACHA.eq
+      v:2,gold:GACHA.gold,col:GACHA.col,eq:GACHA.eq,starter:GACHA.starter?1:0
     }));
   }catch(e){ storageOK=false; }
 }
@@ -2845,7 +2875,7 @@ function awardWinGold(b,won){
 }
 /* save code export/import (also accepts a plain old-save JSON) */
 function exportSaveCode(){
-  var json=JSON.stringify({v:2,gold:GACHA.gold,col:GACHA.col,eq:GACHA.eq});
+  var json=JSON.stringify({v:2,gold:GACHA.gold,col:GACHA.col,eq:GACHA.eq,starter:GACHA.starter?1:0});
   return "HBGEN1."+btoa(unescape(encodeURIComponent(json)));
 }
 function importSaveCode(text){
@@ -2863,7 +2893,14 @@ function importSaveCode(text){
   return normalizeGachaSave(raw);
 }
 function applyImportedSave(save){
-  GACHA={gold:save.gold,col:save.col,eq:save.eq};
+  /* Anti-farm: if this device already received the starter grant,
+     the flag carries over the import, so re-importing an empty
+     0-gold code can never re-grant 5 points for endless re-rolls.
+     Only a device that somehow never got the grant can receive it
+     via an imported never-pulled save. */
+  if(GACHA.starter) save.starter=true;
+  STARTER_JUST_GRANTED=ensureStarterGold(save);
+  GACHA={gold:save.gold,col:save.col,eq:save.eq,starter:save.starter};
   GEN_CHOICE=loadGenChoice();
   GACHA.eq=GEN_CHOICE.id?genKey(GEN_CHOICE.id,GEN_CHOICE.p):null;
   persistGacha();
@@ -3062,6 +3099,21 @@ function renderGachaMeta(){
   ["pullBtnMain","pullBtnPicker"].forEach(function(id){
     var btn=$(id); if(btn) btn.disabled=GACHA.gold<GACHA_PULL_COST;
   });
+  /* starter banner: shown until the first pull lands a combo */
+  var starterText="";
+  if(!counts.combos){
+    if(STARTER_JUST_GRANTED)
+      starterText="首次 5 金點已派到帳！撳「抽蛋（1 金點）」抽你第一位將領（現有 "+GACHA.gold+" 金點，可抽 "+GACHA.gold+" 次）。";
+    else if(GACHA.gold>0)
+      starterText="首次 5 金點已派 — 現有 "+GACHA.gold+" 金點，撳「抽蛋（1 金點）」抽將領。";
+    else
+      starterText="未有將領同金點：贏一場對戰 +1 金點，儲夠 1 點就可以抽蛋。";
+  }
+  ["starterNoteMain","starterNotePicker"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.textContent=starterText;
+    el.classList.toggle("hidden",!starterText);
+  });
 }
 function updateGenPreview(){
   var box=$("genPreview"); if(!box) return;
@@ -3258,7 +3310,7 @@ $("unequipBtn").addEventListener("click",function(){
 /* help text */
 $("helpGenerals").innerHTML=
   "<ul>"
-  +"<li><b>抽蛋獲得將領</b>：共 "+GENERALS.length+" 位將領入池，分三國（14 位）、歐洲（8 位）、地中海（11 位）三個分頁。首次免費 <b>5 金點</b>，<b>贏一場 +1 金點</b>，抽蛋 <b>1 點一抽</b>；稀有度傳奇 5%／史詩 20%／稀有 35%／普通 40%。每次隨機配 8 種性格之一，同一將領唔同性格<b>獨立收藏</b>；抽到完全相同組合<b>升星</b>（最高 5 星，每星全軍傷害 +0.8%、受傷 −0.5%），滿星再抽到<b>返還 1 金點</b>。</li>"
+  +"<li><b>抽蛋獲得將領</b>：共 "+GENERALS.length+" 位將領入池，分三國（14 位）、歐洲（8 位）、地中海（11 位）三個分頁。首次免費 <b>5 金點</b>（新玩家同未抽過蛋嘅舊存檔入遊戲自動派到帳，只派一次），<b>贏一場 +1 金點</b>，抽蛋 <b>1 點一抽</b>；稀有度傳奇 5%／史詩 20%／稀有 35%／普通 40%。每次隨機配 8 種性格之一，同一將領唔同性格<b>獨立收藏</b>；抽到完全相同組合<b>升星</b>（最高 5 星，每星全軍傷害 +0.8%、受傷 −0.5%），滿星再抽到<b>返還 1 金點</b>。</li>"
   +"<li>只可以揀<b>已擁有</b>嘅將領＋性格上陣，或者不帶主將；未抽到嘅顯示鎖定。金點同收藏保存在呢部裝置，選擇頁可以<b>匯出／匯入存檔碼</b>備份或者搬去另一部裝置。</li>"
   +"<li>開戰前揀一位做<b>主將</b>。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技、性格同星級效果，主將選擇頁有總加成預覽，撳「確定」先套用並保存；主頁顯示摘要列、金點餘額同收藏進度，都有抽蛋入口。</li>"
   +"<li>單人敵方會按難度帶將領、性格同星級（簡單多數唔帶、帶都係 1 星；普通 1–2 星；困難強將 2–4 星）；連線雙方主將、性格同星級保密，開戰先揭曉。對方係全開放無星舊版時，該場雙方跟舊基準（星級唔計）並提示更新。</li>"
