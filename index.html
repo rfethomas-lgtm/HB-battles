@@ -52,7 +52,6 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .wb-effects span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.25)}
 .wb-effects .up{color:var(--good);border-color:#3f5a33}
 .wb-effects .down{color:var(--bad);border-color:#63302b}
-.wb-note{color:var(--ink-dim);font-size:12.5px;line-height:1.55;margin-top:8px;max-width:640px}
 .wb-side{text-align:right}
 @media(max-width:640px){
   .wb-side{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}
@@ -89,7 +88,6 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{background:transparent;border:0;color:var(--ink-dim);padding:8px 20px;font-size:14.5px;min-height:40px}
 .seg button.on{background:var(--gold);color:#1c1508;font-weight:700}
-.diff-note{font-size:12.5px;color:var(--ink-dim)}
 
 /* filter chips */
 .formation-panel{margin:14px 0 0}
@@ -100,8 +98,6 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .filters button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
 .filters button.on{background:var(--gold);border-color:var(--gold);color:#1c1508;font-weight:700}
-.pick-hint{font-size:14px;color:var(--ink-dim);margin:0 2px 10px;line-height:1.6}
-.pick-hint b{color:var(--ink)}
 
 /* formation cards */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -665,7 +661,7 @@ body.gen-picker-open{overflow:hidden}
 
     <div class="online-panel hidden" id="onlinePanel">
       <h2>連線對戰</h2>
-      <p class="op-sub">快速配對同陌生人打排位賽，或者開房俾朋友入房號。雙方秘密揀陣、配兵同分配 2000 兵力（前／中／後人數保密，開戰先揭曉）、同時準備先開戰，中途可以無限次變陣（每次冷卻 15 秒、停攻 1.5 秒，兵種同人數分配不變）。每場連線對戰完結會自動保存記錄（只保留上一場），可以喺下面重播。</p>
+      <p class="op-sub">快速配對打排位賽，或者開房俾朋友入房號。</p>
       <div id="olLobby">
         <div class="op-row">
           <input id="nickname" type="text" maxlength="12" placeholder="你嘅暱稱（排行榜顯示，可選）" autocomplete="off">
@@ -673,7 +669,7 @@ body.gen-picker-open{overflow:hidden}
         <div class="op-row">
           <button type="button" class="op-btn primary" id="quickMatchBtn" style="flex:1">快速配對（陌生人）· 排位賽</button>
         </div>
-        <p class="ranked-note">快速配對係<b>排位賽</b>：起始 <b>1000 分</b>，Elo 計分（贏強者加多啲、輸弱者扣多啲），認輸／斷線判負照計。房號朋友房同打電腦<b>唔計分</b>，唔會上排行榜。</p>
+        <p class="ranked-note">快速配對係<b>排位賽</b>（起始 <b>1000 分</b>）；房號朋友房<b>唔計分</b>。</p>
         <div class="queue-meta">
           <span id="queueCount">等候中：<b>—</b></span>
           <span id="myRating">你嘅排位分：<b>—</b></span>
@@ -753,7 +749,6 @@ body.gen-picker-open{overflow:hidden}
           <div class="wb-name serif" id="wxName">—</div>
           <div class="wb-desc" id="wxDesc"></div>
           <div class="wb-effects" id="wxEffects"></div>
-          <div class="wb-note">天氣只會加成陣法，唔會削弱陣法（無加成即係無影響）；同一類型陣法只有一個天氣增益，同類四個陣加成相同，唔會個別陣額外疊加。天氣對兵種嘅加減照計，例如大雨弱遠程、飛雪慢騎兵，配兵時會標示。</div>
         </div>
         <div class="wb-side">
           <div class="record" id="recordBox">戰績<br><b>0 勝 · 0 負</b><br>連勝 0</div>
@@ -774,7 +769,6 @@ body.gen-picker-open{overflow:hidden}
         <button type="button" data-diff="normal" class="on">普通</button>
         <button type="button" data-diff="hard">困難</button>
       </div>
-      <span class="diff-note" id="diffNote">敵軍實力與我軍相當，選陣會看天氣，並按陣法天氣調整兵力分配；對戰中唔會變陣，只會落三軍指令。</span>
     </div>
 
     <div class="general-panel" id="generalPanel">
@@ -808,7 +802,6 @@ body.gen-picker-open{overflow:hidden}
         <span class="fp-selected" id="selectedFormationTag">未選陣</span>
       </div>
       <div class="filters" id="filters" role="group" aria-label="按類型篩選"></div>
-      <p class="pick-hint" id="pickHint">敵方陣法同戰場地圖<b>開戰先揭曉</b>（地圖每場隨機 0–2 種地形）。按天氣同相剋揀一個陣，撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 15 秒、停攻 1.5 秒）。</p>
       <div class="grid" id="formationGrid"></div>
     </div>
 
@@ -975,7 +968,7 @@ body.gen-picker-open{overflow:hidden}
       <h3 class="gen-subhead">性格選擇</h3>
       <div class="pers-grid" id="persGrid"></div>
       <button type="button" class="op-btn gen-unequip" id="unequipBtn" aria-pressed="false">不帶主將上陣</button>
-      <p class="gp-note">主將嘅三圍、特技同性格會影響全軍屬性。確定後選擇會保存，下次開頁記住。</p>
+      <p class="gp-note">上面會將主將特技同性格影響合併顯示。確定後選擇會保存，下次開頁記住。</p>
       <p class="gp-note warn hidden" id="genPickerStorageWarn">呢個瀏覽器唔俾儲存，主將選擇只會喺今次開頁有效。</p>
     </div>
   </div>
@@ -1028,6 +1021,12 @@ body.gen-picker-open{overflow:hidden}
         <li>開戰後兩軍自動交鋒，對戰速度固定<b>×3</b>（無速度切換；單人模式可以撳「暫停」，連線模式唔可以暫停），你負責睇準時機<b>變陣</b>（無限次，但每次冷卻 15 秒、停攻 1.5 秒，真實時間，唔會因為加速而縮短）同落<b>三軍指令</b>（前／中／後每軍左移／前進／站定／後退／右移，每軍冷卻 2 秒；地形會影響行軍同攻防，見下面「地形與三軍指令」）。戰鬥畫面係<b>完全俯視</b>平面地圖：士兵圖標細咗約一半、軍團間距闊咗，戰場面積睇落大約一倍。對戰畫面一屏過唔使捲動：戰場、兵力／士氣、三軍指令同變陣掣全部同一畫面，戰報預設摺起只顯示最新幾行（撳「戰報 展開」睇全記錄）；顏色同圖標兵種說明喺下面「顏色與圖標兵種說明」。</li>
         <li>戰鬥中可能觸發<b>隱藏事件</b>（共 19 種，見下面「隱藏事件條件」）：要同時符合合理嘅陣法／兵種配置／主將性格／天氣／戰況條件先有機會出現，唔符合絕對唔會觸發，亦唔會預先顯示。觸發頻率已降低：每方正面事件每場最多 3 次、兩次之間冷卻 14 秒（真實時間），同類唔會連續出現；負面事件每方最多 2 次；「天降暴雨」全場最多 1 次。觸發時戰場橫額同戰報會寫明邊方、事件名、效果數值同持續時間，結算頁會列出今場觸發過嘅事件。雙方同一規則，效果只係短時間加減，唔會一觸發就定勝負。例外係<b>近戰突破遠程</b>：近戰兵種首次貼身攻擊到遠程兵種所在軍（前軍潰敗後暴露、輕騎繞襲後軍、遠程放前／中軍被近戰接戰都算），攻擊方<b>必定觸發「成功突破」</b>，唔受隨機機率影響；每個被突破嘅軍每場只觸發一次，呢次會計入每場上限並重新計冷卻，但唔會因為冷卻中或者已達上限而取消。</li>
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗，<b>無限時</b>。總兵力 2000、速度 ×3，一場約 <b>45 秒</b>（真實時間）打完。打完會出<b>結算畫面</b>（大捷／敗北、用時、雙方剩餘兵力同戰績），停留到你撳掣先走，唔會自己彈返主頁；連線時就算對方先撳再戰或者離房，你嗰邊嘅結算畫面都會保留到你睇完撳掣。</li>
+      </ul>
+      <h3>難度（單人對戰）</h3>
+      <ul>
+        <li><b>簡單</b>：敵軍稍弱（實力約我軍 88%），選陣隨意，用預設兵力分配 800／700／500；對戰中唔會變陣（開局咩陣打到尾），三軍指令亦較遲鈍，好少變指令、橫向嚴重錯位先對正。</li>
+        <li><b>普通</b>：敵軍實力與我軍相當，選陣會看天氣，並按陣法天氣調整兵力分配（每排至少 300 人）；對戰中唔會變陣（開局咩陣打到尾），只會按戰況落三軍指令——會對正接戰、後軍遠程俾近戰迫近會橫移避開、識移去高地／森林。</li>
+        <li><b>困難</b>：敵軍精銳 +12%，專揀天氣適性最佳之陣，兵力分配更進取；只有困難難度先識中途變陣（跟玩家同一規則：無限次、冷卻 15 秒、停攻 1.5 秒），而且變陣果斷，三軍調動亦最積極（輕騎繞側、渡河移去橋面、攞側擊加成、後退保遠程、劣勢死守、優勢全軍壓迫）。</li>
       </ul>
       <h3>地形與三軍指令</h3>
       <p><b>隱藏隨機地圖：</b>主頁同選陣版面唔會顯示地圖，地圖喺進入對戰嗰刻先由種子隨機生成同揭曉（戰場橫額同戰報會講明今場有邊啲地形；連線雙方用同一個房種子，同一地圖，入房選陣時都唔顯示）。每場由河流／山坡高地／森林／亂石障礙入面隨機抽 <b>0–2 種</b>地形：0 種（純平原）25%、1 種 50%、2 種 25%，唔會再三四種齊出。所有地形以戰場中心對稱生成（你嗰邊有咩地形，對方嗰邊就有對應地形），雙方機會均等，唔會一開局一方佔盡地利。邊軍進入地形時戰報會有提示，戰場上亦睇得到地形本身。地形效果按該軍企喺地形入面嘅比例計算，企一半就一半效果：</p>
@@ -1618,9 +1617,9 @@ function positionWarning(troop,posIndex){
 }
 
 var DIFFS = {
- easy:  {label:"簡單", mult:0.88, note:"敵軍稍弱，選陣隨意，用預設兵力分配；對戰中唔會變陣（開局咩陣打到尾），三軍指令亦較遲鈍。"},
- normal:{label:"普通", mult:1.00, note:"敵軍實力與我軍相當，選陣會看天氣，並按陣法天氣調整兵力分配；對戰中唔會變陣（開局咩陣打到尾），只會按戰況落三軍指令。"},
- hard:  {label:"困難", mult:1.12, note:"敵軍精銳 +12%，專揀天氣適性最佳之陣，兵力分配更進取；只有困難難度先識中途變陣，而且變陣果斷。"}
+ easy:  {label:"簡單", mult:0.88},
+ normal:{label:"普通", mult:1.00},
+ hard:  {label:"困難", mult:1.12}
 };
 
 /* ================= shapes ================= */
@@ -2786,7 +2785,6 @@ function setDifficulty(d){
   Array.prototype.forEach.call($("diffSeg").children,function(c){
     c.classList.toggle("on",c.getAttribute("data-diff")===d);
   });
-  $("diffNote").textContent=DIFFS[d].note;
 }
 $("diffSeg").addEventListener("click",function(e){
   var btn=e.target.closest("button"); if(!btn)return;
@@ -3352,34 +3350,67 @@ function genChangedWhileReady(){
 }
 
 /* ---------- general panel / preview ---------- */
-function generalPreviewParts(gen){
-  var mods=buildGenMods(gen);
-  var troops=normalizeTroops(state.selectedTroops,state.selected);
-  var atk=0, def=0, total=0;
-  var alloc=allocArray(state.selectedAlloc);
-  POSITIONS.forEach(function(pos,i){
-    var troop=TROOP_BY_ID[troops[pos.key]];
-    atk+=clampGen(genAttackFactor(mods,state.selected,troop,i,null),0.87,1.18)*alloc[i];
-    def+=clampGen(genDefenseFactor(mods,i,1),0.82,1.15)*alloc[i];
-    total+=alloc[i];
+/* Display only: skill (trait) + personality effects merged, same-kind
+   effects added together (multipliers combined). Battle values in
+   buildGenMods are untouched; this line is not a weighted total and
+   does not fold in anything beyond skill + personality (star bonus
+   listed separately when above 1 star). Conditional effects keep
+   their condition in the label. */
+function fmtSignedPct(m){
+  var v=Math.round(m*10000)/100;
+  if(v===0) return "±0%";
+  var t=Math.abs(v).toFixed(2).replace(/\.?0+$/,"");
+  return (v>0?"+":"\u2212")+t+"%";
+}
+function fmtSignedNum(x){
+  var v=Math.round(x*100)/100;
+  var t=Math.abs(v).toFixed(2).replace(/\.?0+$/,"");
+  return (v>0?"+":"\u2212")+t;
+}
+function generalCombinedText(gen){
+  var mods=emptyMods();
+  mergeMods(mods,gen.def.mods);
+  mergeMods(mods,gen.pers.mods);
+  var parts=[];
+  function add(label,val){ if(val) parts.push(label+" "+fmtSignedPct(val)); }
+  add("全軍傷害",mods.dmgAll);
+  add("近戰傷害",mods.dmgMelee);
+  add("遠程傷害",mods.dmgRanged);
+  add("騎兵傷害",mods.dmgCav);
+  add("步兵傷害",mods.dmgInf);
+  add("長兵器傷害",mods.dmgPole);
+  add("攻城傷害",mods.dmgSiege);
+  ["前軍","中軍","後軍"].forEach(function(name,i){ add(name+"傷害",mods.posDmg[i]); });
+  if(mods.defAll) parts.push("受傷 "+fmtSignedPct(-mods.defAll));
+  ["前軍","中軍","後軍"].forEach(function(name,i){
+    if(mods.posDef[i]) parts.push(name+"受傷 "+fmtSignedPct(-mods.posDef[i]));
   });
-  var parts=["常規傷害約 "+pct(atk/total-1),"受傷約 "+pct(def/total-1)];
-  if(Math.abs(mods.moraleLossMul-1)>0.005) parts.push("士氣流失 "+pct(mods.moraleLossMul-1));
-  if(mods.moraleRegen>0) parts.push("士氣回復 +"+mods.moraleRegen.toFixed(2)+"/秒");
-  if(mods.moraleDrain>0) parts.push("敵軍士氣流失 +"+mods.moraleDrain.toFixed(2)+"/秒");
-  if(mods.mobBonus) parts.push("機動 "+(mods.mobBonus>0?"+":"")+mods.mobBonus);
-  if(Math.abs(stopAttackMul(mods)-1)>0.01) parts.push("變陣停攻約 "+fmtRealSec(stopAttackRealSeconds(mods))+" 秒");
-  var conditional=(mods.charge||mods.afterChange||mods.lowHpDef||mods.dmgToRear||mods.counterExtra)
-    ?"（另有條件式加成，見特技／性格）":"";
-  return {parts:parts,conditional:conditional};
-}
-function generalPreviewText(gen){
-  var p=generalPreviewParts(gen);
-  return "主將總加成預覽"+(state.selected?"（按現選陣法、配兵、天氣）":"（揀陣後按陣法配兵再計）")
-    +"："+p.parts.join(" · ")+p.conditional;
-}
-function generalSummaryBonusText(gen){
-  return "總加成："+generalPreviewParts(gen).parts.join(" · ");
+  Object.keys(mods.formType).forEach(function(k){ add("用"+k+"陣時傷害",mods.formType[k]); });
+  Object.keys(mods.weather).forEach(function(k){
+    var w=WEATHERS.filter(function(x){return x.id===k;})[0];
+    add((w?w.name:k)+"時傷害",mods.weather[k]);
+  });
+  Object.keys(mods.troop).forEach(function(k){
+    var t=TROOP_BY_ID[k];
+    add((t?t.name:k)+"傷害",mods.troop[k]);
+  });
+  add("接戰頭 6 秒傷害",mods.charge);
+  add("變陣後傷害",mods.afterChange);
+  add("剋制敵陣時額外傷害",mods.counterExtra);
+  add("打擊敵後軍",mods.dmgToRear);
+  if(mods.lowHpDef) parts.push("兵力低於 40% 時受傷 "+fmtSignedPct(-mods.lowHpDef));
+  if(Math.abs(mods.moraleLossMul-1)>0.0001)
+    parts.push("士氣流失 "+fmtSignedPct(mods.moraleLossMul-1));
+  if(mods.moraleRegen) parts.push("士氣回復 "+fmtSignedNum(mods.moraleRegen)+"/秒");
+  if(mods.moraleDrain) parts.push("敵軍士氣流失 "+fmtSignedNum(mods.moraleDrain)+"/秒");
+  if(mods.mobBonus) parts.push("機動 "+fmtSignedNum(mods.mobBonus));
+  if(Math.abs(mods.vulnMul-1)>0.0001)
+    parts.push("變陣停攻時間 "+fmtSignedPct(mods.vulnMul-1));
+  var text="特技＋性格："+(parts.length?parts.join(" \u00b7 "):"無額外影響");
+  if(gen.stars>1)
+    text+="；星級加成（"+gen.stars+"星）：全軍傷害 "+fmtSignedPct((gen.stars-1)*0.008)
+      +"、受傷 "+fmtSignedPct(-(gen.stars-1)*0.005);
+  return text;
 }
 function genStatsHTML(def){
   return '<span class="gen-stats">統率 <b>'+def.lead+'</b> · 武力 <b>'+def.might+'</b> · 智謀 <b>'+def.wisdom+'</b></span>';
@@ -3427,13 +3458,13 @@ function renderGachaMeta(){
 function updateGenPreview(){
   var box=$("genPreview"); if(!box) return;
   var gen=equippedGeneral();
-  box.textContent=gen?generalSummaryBonusText(gen)
+  box.textContent=gen?generalCombinedText(gen)
     :(collectionCounts().combos?"可不帶主將直接開戰，或者揀一位已擁有嘅將領上陣"
       :"未有將領：抽蛋獲得第一位主將，或者不帶主將直接開戰");
   var draftBox=$("genDraftPreview");
   if(draftBox&&genDraft){
     var draft=draftGeneral();
-    draftBox.textContent=draft?generalPreviewText(draft):"";
+    draftBox.textContent=draft?generalCombinedText(draft):"";
   }
 }
 /* main page: one compact summary row only (name + personality + bonus) */
@@ -3468,7 +3499,7 @@ function renderGeneralPicker(){
       +'特技「<b>'+gen.def.skill+'</b>」'+gen.def.skillDesc;
   }
   var draftBox=$("genDraftPreview");
-  draftBox.textContent=gen?generalPreviewText(gen):"";
+  draftBox.textContent=gen?generalCombinedText(gen):"";
   var unequip=$("unequipBtn");
   unequip.classList.toggle("selected",!genDraft.id);
   unequip.setAttribute("aria-pressed",String(!genDraft.id));
@@ -3621,7 +3652,7 @@ $("helpGenerals").innerHTML=
   "<ul>"
   +"<li><b>抽蛋獲得將領</b>：共 "+GENERALS.length+" 位將領入池，分三國（14 位）、歐洲（8 位）、地中海（11 位）三個分頁。首次免費 <b>5 金點</b>（新玩家同未抽過蛋嘅舊存檔入遊戲自動派到帳，只派一次），<b>贏一場 +1 金點</b>，抽蛋 <b>1 點一抽</b>；稀有度傳奇 5%／史詩 20%／稀有 35%／普通 40%。每次隨機配 8 種性格之一，同一將領唔同性格<b>獨立收藏</b>；抽到完全相同組合<b>升星</b>（最高 5 星，每星全軍傷害 +0.8%、受傷 −0.5%），滿星再抽到<b>返還 1 金點</b>。</li>"
   +"<li>只可以揀<b>已擁有</b>嘅將領＋性格上陣，或者不帶主將；未抽到嘅顯示鎖定。金點同收藏保存在呢部裝置，選擇頁可以<b>匯出／匯入存檔碼</b>備份或者搬去另一部裝置。</li>"
-  +"<li>開戰前揀一位做<b>主將</b>。統率影響全軍傷害同士氣穩定，武力影響近戰，智謀影響遠程同變陣停攻時間（智謀愈高停攻愈短）；再加專屬特技、性格同星級效果，主將選擇頁有總加成預覽，撳「確定」先套用並保存；主頁顯示摘要列、金點餘額同收藏進度，都有抽蛋入口。</li>"
+  +"<li>開戰前揀一位做<b>主將</b>，專屬特技、性格同星級效果會生效；主頁同主將選擇頁會將特技同性格影響合併顯示（同類效果相加，條件式效果照列明條件），撳「確定」先套用並保存；主頁顯示摘要列、金點餘額同收藏進度，都有抽蛋入口。</li>"
   +"<li>單人敵方會按難度帶將領、性格同星級（簡單多數唔帶、帶都係 1 星；普通 1–2 星；困難強將 2–4 星）；連線雙方主將、性格同星級保密，開戰先揭曉。對方係全開放無星舊版時，該場雙方跟舊基準（星級唔計）並提示更新。</li>"
   +"</ul><p>八種性格：</p><ul>"
   +PERSONALITIES.map(function(p){ return "<li><b>"+p.name+"</b>："+p.desc+"</li>"; }).join("")
@@ -8396,9 +8427,6 @@ function renderMode(){
   }else{
     $("startBar").classList.toggle("hidden",online&&!OL.code);
   }
-  $("pickHint").innerHTML=online
-    ? "雙方睇同一天氣，各自<b>秘密揀陣、配兵同分配 2000 兵力</b>——畫面只會顯示對方準備好未，唔會顯示佢揀咩陣、配咩兵、點分配；<b>地圖隱藏，入戰先揭曉</b>（每場隨機 0–2 種地形，雙方同一地圖）。雙方都準備先倒數開戰，戰鬥中途可以<b>無限次變陣</b>（每次冷卻 15 秒、停攻 1.5 秒；變陣時戰鬥唔會暫停，兵種同分配不變），三軍亦可隨時落<b>左移／前進／站定／後退／右移</b>指令。"
-    : "敵方陣法、配兵、兵力分配同<b>戰場地圖都係開戰先揭曉</b>（地圖每場隨機 0–2 種地形）。按天氣同相剋揀一個陣，配好前／中／後三軍同 2000 兵力分配（有推薦配兵，預設 800/700/500），撳「開戰」迎敵——戰鬥中途可以<b>無限次變陣</b>扭轉戰局（每次冷卻 15 秒、停攻 1.5 秒），三軍亦可隨時落<b>左移／前進／站定／後退／右移</b>指令。";
   renderOnlinePanel();
   renderReplayBtn();
 }
