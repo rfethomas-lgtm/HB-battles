@@ -192,18 +192,6 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .troop-card .tc-stats{font-size:12px;color:var(--ink);line-height:1.6}
 .troop-card .tc-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.55}
 .troop-card .tc-fit{font-size:12px;color:var(--ink-dim)}
-.divisions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin:0}
-.div-side{display:flex;flex-direction:column;gap:2px;min-width:0}
-.div-row{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-dim);min-width:0}
-.div-row .div-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-.div-row .bar-track{height:6px;min-width:18px}
-.div-row .div-num{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
-.div-side.enemy .div-row{flex-direction:row-reverse}
-.div-side.enemy .div-num{text-align:left}
-.div-row.dead{opacity:.42}
-.div-row.dead .div-label{text-decoration:line-through}
-.bf-div-p0{background:#67e0f0}.bf-div-p1{background:#2fb9d4}.bf-div-p2{background:#6f9bf0}
-.bf-div-e0{background:#ff9078}.bf-div-e1{background:#ef4f47}.bf-div-e2{background:#e05f92}
 /* colour + troop-icon legend: lives in the help modal, not on the
    one-screen battle page */
 .field-legend{
@@ -231,7 +219,6 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .help-troops b{color:var(--ink)}
 @media(max-width:520px){
   .tp-slot{padding:8px}.tp-name{font-size:15.5px}.tp-stats{font-size:10.5px}
-  .divisions{gap:8px}.div-row{font-size:10.5px;gap:4px}.div-row .div-num{min-width:24px}
 }
 
 /* sticky start bar */
@@ -252,7 +239,7 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .big-btn:disabled{opacity:.35;cursor:not-allowed}
 
 /* ---------- battle: one screen, no page scroll ----------
-   The battle screen is a full-viewport flex column: HUD, divisions,
+   The battle screen is a full-viewport flex column: HUD,
    field (flexes to whatever height is left), march orders, controls
    and the collapsed battle log are all visible and tappable without
    scrolling the page, phone portrait included. */
@@ -325,36 +312,51 @@ body.battle-open .wrap{
 #battleScreen .vuln-tag.hidden{display:block!important;visibility:hidden}
 .vuln-tag.cool{color:var(--gold-bright)}
 
+.counter-strip{flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.32);padding:4px 8px 5px;font-size:11px;line-height:1.45}
+.cs-line{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;white-space:nowrap}
+.cs-side{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink-dim)}
+.cs-side b{color:var(--ink);font-weight:700}
+.cs-side .cs-wx{color:var(--gold-bright)}
+.cs-side.enemy{text-align:right}
+.cs-side .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.cs-side.player .dot{background:var(--player)}.cs-side.enemy .dot{background:var(--enemy)}
+.cs-mid{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:900;color:var(--ink-dim);background:rgba(0,0,0,.3)}
+.cs-mid.good{color:#7fe3f2;border-color:var(--player)}
+.cs-mid.bad{color:#ff9a8a;border-color:var(--enemy)}
+.cs-chips{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:3px;align-items:center}
+.cs-chips .cs-none{color:var(--ink-dim);font-size:10.5px}
+.cs-chip{border:1px solid;border-radius:999px;padding:0 5px;font-size:10px;line-height:1.6;white-space:nowrap}
+.cs-chip.p{color:#7fe3f2;border-color:rgba(69,200,220,.65);background:rgba(69,200,220,.08)}
+.cs-chip.e{color:#ff9a8a;border-color:rgba(224,82,77,.65);background:rgba(224,82,77,.08)}
 .field-wrap{flex:1 1 auto;min-height:110px;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1a150d}
 canvas#field{display:block;width:100%;height:100%}
 /* per-division march orders under the field */
 .orders{flex:0 0 auto;margin:0;border:1px solid var(--line);border-radius:14px;padding:7px 10px 8px;background:rgba(0,0,0,.28)}
 .orders-title{font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--gold-bright);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .orders-title span{font-family:inherit;font-weight:400;font-size:11.5px;color:var(--ink-dim);letter-spacing:0;margin-left:8px}
-.order-row{display:grid;grid-template-columns:minmax(70px,.85fr) repeat(5,1fr);gap:5px;align-items:center;margin-top:5px}
+.order-row{display:grid;grid-template-columns:minmax(44px,.55fr) repeat(5,1fr);gap:5px;align-items:center;margin-top:5px}
 .order-row:first-of-type{margin-top:0}
 .order-label{font-size:12.5px;line-height:1.3;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .order-label b{color:var(--ink)}
-.order-label .terr{display:block;font-size:11px;color:var(--gold-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .order-row button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 2px;font-size:14px;min-height:42px;font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap}
 .order-row button.on{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1508;border-color:var(--gold)}
 .order-row button:disabled{opacity:.38;cursor:not-allowed}
 .order-row.dead{opacity:.42}
-.div-row .div-state{font-size:10.5px;color:var(--gold-bright);white-space:nowrap}
-@media(max-width:520px){.order-row{grid-template-columns:minmax(60px,.8fr) repeat(5,1fr);gap:4px}.order-label{font-size:11.5px}.order-row button{font-size:13px;padding:6px 1px}.hud .vs{max-width:84px}.div-row .div-state{display:none}}
+@media(max-width:520px){.order-row{grid-template-columns:minmax(40px,.5fr) repeat(5,1fr);gap:4px}.order-label{font-size:11.5px}.order-row button{font-size:13px;padding:6px 1px}.hud .vs{max-width:84px}}
 .field-flag{
-  position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ink);
-  background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:999px;padding:4px 12px;pointer-events:none;
+  position:absolute;top:6px;left:6px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:1.35;color:var(--ink);
+  background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 8px;pointer-events:none;
 }
-/* hidden-event banner: pops over the field when an event triggers */
+/* hidden-event banner: small translucent pill near the top edge of
+   the field, so it never covers the centre of the battle */
 .event-banner{
-  position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:5;
-  max-width:92%;text-align:center;padding:10px 20px 11px;border-radius:14px;
-  background:rgba(10,8,4,.85);border:1px solid var(--gold);pointer-events:none;
-  animation:evPop .35s ease-out;
+  position:absolute;top:32px;left:50%;transform:translateX(-50%);z-index:5;
+  width:max-content;max-width:min(80%,340px);text-align:center;padding:5px 12px 6px;border-radius:10px;
+  background:rgba(10,8,4,.62);border:1px solid rgba(201,162,39,.75);pointer-events:none;
+  animation:evPop .3s ease-out;
 }
-.event-banner .ev-name{font-family:"Noto Serif TC",serif;font-size:25px;font-weight:900;letter-spacing:.16em;line-height:1.25;color:var(--gold-bright);white-space:nowrap}
-.event-banner .ev-desc{font-size:13px;color:var(--ink);margin-top:3px;line-height:1.55}
+.event-banner .ev-name{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:900;letter-spacing:.08em;line-height:1.3;color:var(--gold-bright)}
+.event-banner .ev-desc{font-size:11.5px;color:var(--ink);margin-top:1px;line-height:1.45}
 .event-banner.player{border-color:var(--player)}
 .event-banner.player .ev-name{color:#7fe3f2}
 .event-banner.enemy{border-color:var(--enemy)}
@@ -879,9 +881,9 @@ body.gen-picker-open{overflow:hidden}
       </div>
     </div>
 
-    <div class="divisions">
-      <div class="div-side player" id="pDivisions"></div>
-      <div class="div-side enemy" id="eDivisions"></div>
+    <div class="counter-strip" id="counterStrip" aria-label="陣法與兵種相剋實時情況">
+      <div class="cs-line" id="csForm"></div>
+      <div class="cs-chips" id="csChips"></div>
     </div>
     <div class="field-wrap">
       <canvas id="field"></canvas>
@@ -1024,14 +1026,14 @@ body.gen-picker-open{overflow:hidden}
         <li>一方兵力歸零、或士氣崩潰（跌至 5 以下）即敗，<b>無限時</b>。總兵力 2000、速度 ×3，一場約 <b>45 秒</b>（真實時間）打完。打完會出<b>結算畫面</b>（大捷／敗北、用時、雙方剩餘兵力同戰績），停留到你撳掣先走，唔會自己彈返主頁；連線時就算對方先撳再戰或者離房，你嗰邊嘅結算畫面都會保留到你睇完撳掣。</li>
       </ul>
       <h3>地形與三軍指令</h3>
-      <p><b>隱藏隨機地圖：</b>主頁同選陣版面唔會顯示地圖，地圖喺進入對戰嗰刻先由種子隨機生成同揭曉（戰場橫額同戰報會講明今場有邊啲地形；連線雙方用同一個房種子，同一地圖，入房選陣時都唔顯示）。每場由河流／山坡高地／森林／亂石障礙入面隨機抽 <b>0–2 種</b>地形：0 種（純平原）25%、1 種 50%、2 種 25%，唔會再三四種齊出。所有地形以戰場中心對稱生成（你嗰邊有咩地形，對方嗰邊就有對應地形），雙方機會均等，唔會一開局一方佔盡地利。邊軍身處邊種地形，戰場軍名標籤、三軍指令列同戰報都會顯示，進入地形時戰報有提示。地形效果按該軍企喺地形入面嘅比例計算，企一半就一半效果：</p>
+      <p><b>隱藏隨機地圖：</b>主頁同選陣版面唔會顯示地圖，地圖喺進入對戰嗰刻先由種子隨機生成同揭曉（戰場橫額同戰報會講明今場有邊啲地形；連線雙方用同一個房種子，同一地圖，入房選陣時都唔顯示）。每場由河流／山坡高地／森林／亂石障礙入面隨機抽 <b>0–2 種</b>地形：0 種（純平原）25%、1 種 50%、2 種 25%，唔會再三四種齊出。所有地形以戰場中心對稱生成（你嗰邊有咩地形，對方嗰邊就有對應地形），雙方機會均等，唔會一開局一方佔盡地利。邊軍進入地形時戰報會有提示，戰場上亦睇得到地形本身。地形效果按該軍企喺地形入面嘅比例計算，企一半就一半效果：</p>
       <ul>
         <li><b>河流</b>（橫貫戰場中間，有橋同淺灘）：渡河行軍減速 45%（騎兵減速 55%），渡河中受傷 +18%（騎兵 +25%）、攻擊 −10%；行<b>橋</b>過河無懲罰，行<b>淺灘</b>減速 25%、受傷 +8%。守住對岸等對方渡河，係河川地圖嘅關鍵。</li>
         <li><b>山坡／高地</b>：企喺高地攻擊 +10%、受傷 −10%，遠程兵種攻擊再 +8%（同「佔據高地」隱藏事件互相呼應：後軍真係企上高地，事件更易觸發）；上落坡行軍減速 15%。</li>
         <li><b>森林</b>：林內受傷 −14%，被遠程攻擊再 −16%（好抗箭）；但林內遠程攻擊 −18%，騎兵攻擊 −15% 而且行軍減速 35%（其他兵種減速 20%）。濃霧加森林，機動陣同騎兵更易「大霧迷途」。</li>
         <li><b>亂石／障礙物</b>（岩石、拒馬）：有掩護，受傷 −10%；但行軍減速 35%，騎兵攻擊 −12%。</li>
       </ul>
-      <p><b>三軍指令：</b>戰鬥中前／中／後每軍各有「左移／前進／站定／後退／右移」五個掣，顯示目前指令，隨時切換，每軍切換後冷卻 2 秒（真實時間）防亂撳。預設前軍同中軍前進、後軍站定。每軍有自己位置：前進拉近敵軍接戰，站定原地，後退拉開距離；<b>近戰必須接近敵方先有傷害</b>——未貼住目標軍之前輸出嚴格為 0，唔會有距離衰減嘅部分傷害、唔會隔空扣血（大戟／長槍／長矛長兵器接戰距離稍遠）；貼住邊軍就打邊軍，唔會穿過前軍打中／後軍。軍名標籤同 HUD 會顯示「行軍中／已接戰／未接戰／回頭索敵」，戰報會記錄每軍首次接戰。<b>遠程有射程</b>（弓弩射程較短，長弓投石較遠，射程外同樣 0 傷害，貼身射擊亦打折）。輕騎落「前進」會繞過敵前軍殺入後軍遠程（途中會俾敵前／中軍打，貼住後軍先有繞襲傷害同必定「成功突破」），唔想佢衝就落「站定」。<b>前進會自動索敵</b>：目標軍全滅、或者該軍衝過晒所有存活敵軍（例如輕騎殺光後排企喺敵陣後方），佢會自動回頭打最近存活敵軍，行軍返戰場接戰，唔會企喺敵後閒置；敵軍後退拉開距離亦會追上去。落「站定／後退」就完全跟你指令，唔會擅自改，要佢返嚟打就落「前進」。指令效果：</p>
+      <p><b>三軍指令：</b>戰鬥中前／中／後每軍各有「左移／前進／站定／後退／右移」五個掣，顯示目前指令，隨時切換，每軍切換後冷卻 2 秒（真實時間）防亂撳。預設前軍同中軍前進、後軍站定。每軍有自己位置：前進拉近敵軍接戰，站定原地，後退拉開距離；<b>近戰必須接近敵方先有傷害</b>——未貼住目標軍之前輸出嚴格為 0，唔會有距離衰減嘅部分傷害、唔會隔空扣血（大戟／長槍／長矛長兵器接戰距離稍遠）；貼住邊軍就打邊軍，唔會穿過前軍打中／後軍。戰報會記錄每軍首次接戰同回頭索敵；戰場上每軍軍旗旁有一個細小半透明兵力數字（例如「前 800」，青藍色係我軍、紅色係敵軍，實時更新剩餘兵力，全滅顯示 0；幾軍貼埋一齊時數字牌會自動錯開，唔會重疊遮住），除此之外唔顯示每軍狀態。<b>遠程有射程</b>（弓弩射程較短，長弓投石較遠，射程外同樣 0 傷害，貼身射擊亦打折）。輕騎落「前進」會繞過敵前軍殺入後軍遠程（途中會俾敵前／中軍打，貼住後軍先有繞襲傷害同必定「成功突破」），唔想佢衝就落「站定」。<b>前進會自動索敵</b>：目標軍全滅、或者該軍衝過晒所有存活敵軍（例如輕騎殺光後排企喺敵陣後方），佢會自動回頭打最近存活敵軍，行軍返戰場接戰，唔會企喺敵後閒置；敵軍後退拉開距離亦會追上去。落「站定／後退」就完全跟你指令，唔會擅自改，要佢返嚟打就落「前進」。指令效果：</p>
       <ul>
         <li><b>前進</b>：攻擊 +18%（但近戰未貼身之前傷害仍係 0，貼身先開始計），受傷 +2%。衝鋒接戰、壓迫對方遠程、追擊後退軍；衝過敵陣或者目標全滅會自動回頭索敵最近存活敵軍。近戰唔前進就可能全場無輸出。</li>
         <li><b>站定</b>：受傷 −5%，遠程攻擊 +5%（穩定輸出），近戰攻擊 −12%。守橋、守高地、護住後軍最啱。</li>
@@ -1046,8 +1048,8 @@ body.gen-picker-open{overflow:hidden}
     <span><b>遠程脆弱</b> 弓兵／弩手被近戰貼身受傷約 +40%（長弓兵 +45%、投石兵 +50%）；近戰首次殺入遠程所在軍必定觸發「成功突破」（每軍每場一次），護好後軍</span>
     <span><b>後排屬性 +8%</b> 後軍攻擊同防禦各 +8%（前／中軍無呢個加成；無陣法時照計）</span>
     <span><b>無陣法</b> 任何一排少於 200 人即無陣法：陣法攻／守／機動、天氣陣法增益同相剋增益全部取消，兵種／將領／性格照計</span>
-    <span><b>地形</b> 地圖入戰先揭曉，每場隨機 0–2 種地形（河流／山坡高地／森林／亂石障礙，中心對稱公平）：渡河減速兼防禦下降（騎兵更甚，橋上無礙）；高地攻防 +10%、遠程再 +8%；森林受傷 −14%、抗遠程再 −16% 但林內遠程攻擊 −18%、騎兵減速減攻；亂石掩護受傷 −10% 但行軍減速。邊軍喺邊種地形，軍名標籤同三軍指令列會顯示</span>
-    <span><b>近戰接戰</b> 近戰必須貼住敵方目標軍先有傷害，未接近之前嚴格 0 傷害（無隔空扣血）；遠程射程外同樣 0。標籤顯示行軍中／已接戰</span>
+    <span><b>地形</b> 地圖入戰先揭曉，每場隨機 0–2 種地形（河流／山坡高地／森林／亂石障礙，中心對稱公平）：渡河減速兼防禦下降（騎兵更甚，橋上無礙）；高地攻防 +10%、遠程再 +8%；森林受傷 −14%、抗遠程再 −16% 但林內遠程攻擊 −18%、騎兵減速減攻；亂石掩護受傷 −10% 但行軍減速。邊軍企入地形，效果按企入比例即時計，進入時戰報有提示</span>
+    <span><b>近戰接戰</b> 近戰必須貼住敵方目標軍先有傷害，未接近之前嚴格 0 傷害（無隔空扣血）；遠程射程外同樣 0，未接戰唔會扣血</span>
     <span><b>三軍指令</b> 前進：拉近接戰、攻擊 +18% 但受傷 +2%；站定：受傷 −5%、遠程攻擊 +5%（近戰攻擊 −12%）；後退：拉開距離、攻擊 −28%，被近戰追擊受傷 +30%（遠程打後退軍 −8%），退到邊界無路可退會受傷 +15% 兼士氣下跌；左移／右移：每撳橫移一步，對正先全力接戰、錯開近戰傷害最低跌到 35%、側擊上限 +15%（輕騎 +18%）、遠程命中最多 −18%，橫移中受傷 +8%、攻擊 −8%。每軍切換冷卻 2 秒</span>
     <span><b>圖標</b> 兵種以武器／裝備圖像區分（下圖以我軍顏色示範，敵軍同圖標、紅色）：</span>
     <div class="legend-icons" id="legendIcons"></div>
@@ -1079,7 +1081,7 @@ body.gen-picker-open{overflow:hidden}
       <div class="cycle">
         <span>突破陣</span><i>剋 →</i><span>機動陣</span><i>剋 →</i><span>包圍陣</span><i>剋 →</i><span>防守陣</span><i>剋 →</i><span>突破陣</span>
       </div>
-      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。<b>無陣法例外：</b>任何一方有排少於 200 人即無陣法，相剋係陣法對陣法，所以只要有一方無陣法，雙方相剋倍率都係 ×1——有陣嗰方剋唔到無陣嗰方，無陣嗰方亦唔會被剋、亦剋唔到人。</p>
+      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。<b>無陣法例外：</b>任何一方有排少於 200 人即無陣法，相剋係陣法對陣法，所以只要有一方無陣法，雙方相剋倍率都係 ×1——有陣嗰方剋唔到無陣嗰方，無陣嗰方亦唔會被剋、亦剋唔到人。戰鬥畫面戰場上方有一條相剋資訊條，實時顯示雙方陣法／類型、邊方剋邊方、天氣加成，同埋而家接戰中真正生效緊嘅兵種相剋（青藍色我軍受益、紅色敵軍受益），變陣或接戰變化即時更新。</p>
       <h3>三軍與兵力分配</h3>
       <p>總兵力 <b>2000</b>，預設前軍 800 人、中軍 700 人、後軍 500 人。前／中／後人數可以自訂：配兵區每排有滑桿同加減掣，步進 50，<b>每排上限 1500</b>，總和永遠 2000——調整一排會自動由其他排增減平衡（加人按其他排現有人數比例抽，減人按其他排餘額比例分），亦有「回復預設 800/700/500」掣。人數即該排兵力上限：人多嗰排打得耐啲、輸出亦高啲，但輸出按<b>平方根遞減比例</b>計，而且前排正面寬度有限、擠迫增益最少，中／後排縱深增益較多（例如滿員前軍 1500 人輸出約係預設 800 人嘅 1.12 倍，中軍 1500 人約 1.43 倍，後軍 1500 人約 1.78 倍），唔會線性碾壓；代價係其他排變薄、易潰敗同士氣受挫；前排人太多擠迫易受傷，後排人多則有縱深掩護、受傷較少。極端分配係賭博唔係必勝。</p>
       <p><b>後排屬性 +8%：</b>後軍兵種攻擊同防禦各 +8%（常規傷害輸出 +8%、受傷除以 1.08），前／中軍無呢個加成。呢個係位置加成，唔係陣法增益，所以<b>無陣法時照計</b>。</p>
@@ -2021,19 +2023,13 @@ function rangeFactor(attDiv,defDiv,b){
   return inContact(attDiv,defDiv,b)?1:0;
 }
 /* is this division actually fighting anyone right now (melee in
-   contact / ranged in range)? Drives the 行軍中/已接戰 labels and the
-   clash animation, so the picture matches the damage gate. */
+   contact / ranged in range)? Drives the clash animation, so the
+   picture matches the damage gate. */
 function divEngaged(div,foeSide,b){
   if(div.troops<=0) return false;
   return foeSide.divisions.some(function(fd){
     return fd.troops>0&&rangeFactor(div,fd,b)>0;
   });
-}
-function divStateText(div){
-  if(div.troops<=0) return "潰敗";
-  if(div.engaged) return "已接戰";
-  if(div.returning) return "回頭索敵";
-  return div.order==="advance"?"行軍中":"未接戰";
 }
 /* divisions standing behind their own foremost line are screened:
    melee mostly hits the front line, arrows arc over, light cavalry
@@ -4331,7 +4327,6 @@ function startBattle(opts){
   resizeCanvas();
   initUnits(b.player,canvasW,canvasH);
   initUnits(b.enemy,canvasW,canvasH);
-  buildDivisionHUD(b);
   updateHUD();
   if(b.replay)
     logMsg("<b>重播上一場連線對戰</b>："+fmtReplayDate(b.replayRecord.finishedAt)
@@ -4386,11 +4381,11 @@ function startBattle(opts){
     if(b.legacyContact)
       logMsg("對方版本較舊（近戰接戰距離更新之前），今場雙方跟<b>舊規則</b>：近戰接近途中已有部分傷害、遠程射程外仍有少量傷害，確保兩邊戰況一致。請對方更新到最新版，先用到近戰貼身先有傷害。","bad");
     else
-      logMsg("<b>近戰必須接近敵方先有傷害</b>：未貼住目標軍之前傷害嚴格為 0（無隔空扣血），標籤會顯示「行軍中／已接戰」；遠程射程外同樣 0 傷害。輕騎前進會繞過敵前軍殺入後軍遠程，唔想佢衝就落「站定」。");
+      logMsg("<b>近戰必須接近敵方先有傷害</b>：未貼住目標軍之前傷害嚴格為 0（無隔空扣血）；遠程射程外同樣 0 傷害。輕騎前進會繞過敵前軍殺入後軍遠程，唔想佢衝就落「站定」。");
     if(b.legacyReacquire&&!b.legacyContact)
       logMsg("對方版本較舊（自動索敵回頭更新之前），今場雙方跟<b>舊移動規則</b>：繞後軍殺光目標後唔會自動回頭，要自己落「後退」返戰場，確保兩邊戰況一致。請對方更新到最新版，先用到自動回頭索敵。","bad");
     else if(!b.legacyReacquire)
-      logMsg("<b>前進會自動索敵</b>：目標軍全滅、或者衝過晒所有敵軍（例如輕騎殺光後排），該軍會自動回頭打最近存活敵軍，行軍返戰場接戰，標籤顯示「回頭索敵」；落「站定／後退」就跟你指令，唔會擅自改。");
+      logMsg("<b>前進會自動索敵</b>：目標軍全滅、或者衝過晒所有敵軍（例如輕騎殺光後排），該軍會自動回頭打最近存活敵軍，行軍返戰場接戰；落「站定／後退」就跟你指令，唔會擅自改。");
   }
   if(b.legacyEvents)
     logMsg("對方版本較舊（未有隱藏事件），今場雙方<b>停用隱藏事件</b>，遠程攻擊力同被近戰攻擊亦跟舊規則，確保兩邊戰況一致。請對方更新到最新版，先用到隱藏事件、遠程加強同近戰突破遠程必觸發「成功突破」。","bad");
@@ -5019,7 +5014,7 @@ function nextEventBanner(){
   el.className="event-banner "+item.cls;
   el.innerHTML='<div class="ev-name">'+esc(item.who)+" · "+esc(item.name)+'</div>'
     +'<div class="ev-desc">'+esc(item.desc)+"</div>";
-  evBannerTimer=setTimeout(nextEventBanner,2800);
+  evBannerTimer=setTimeout(nextEventBanner,2000);
 }
 function fireHiddenEvent(b,side,foe,ev){
   var t=b.time, desc="";
@@ -5544,20 +5539,6 @@ function battleTick(dt){
 }
 
 
-function buildDivisionHUD(b){
-  [["pDivisions",b.player,"p"],["eDivisions",b.enemy,"e"]].forEach(function(t){
-    var box=$(t[0]); box.innerHTML="";
-    t[1].divisions.forEach(function(d,i){
-      var row=document.createElement("div");
-      row.className="div-row"; row.id=t[2]+"Div"+i;
-      row.innerHTML='<span class="div-label">'+d.label+"·"+d.troop.name+'</span>'
-        +'<span class="div-state"></span>'
-        +'<div class="bar-track"><div class="bar-fill bf-div-'+t[2]+i+'" style="width:'+(d.max>0?100:0)+'%"></div></div>'
-        +'<span class="div-num">'+d.max+'</span>';
-      box.appendChild(row);
-    });
-  });
-}
 /* per-division march-order buttons （前進/站定/後退）, 2 real-s cooldown
    per division; online orders sync with a 1 real-s lead like formation
    changes so both deterministic simulations apply them identically */
@@ -5568,11 +5549,10 @@ function buildOrderRows(b){
     row.className="order-row"; row.id="orderRow"+i;
     var label=document.createElement("div");
     label.className="order-label";
-    label.innerHTML="<b>"+d.label+"</b>"
-      +'<span class="terr" id="orderTerr'+i+'"></span>';
+    label.innerHTML="<b>"+d.label+"</b>";
     row.appendChild(label);
     row.style.gridTemplateColumns=b.legacyLateral
-      ?"minmax(82px,1.05fr) repeat(3,1fr)":"";
+      ?"minmax(48px,.6fr) repeat(3,1fr)":"";
     (b.legacyLateral?["advance","hold","retreat"]
       :["left","advance","hold","retreat","right"]).forEach(function(order){
       var btn=document.createElement("button");
@@ -5591,17 +5571,6 @@ function updateOrdersUI(){
   b.player.divisions.forEach(function(d,i){
     var row=$("orderRow"+i); if(!row) return;
     row.classList.toggle("dead",d.troops<=0);
-    var terr=$("orderTerr"+i);
-    if(terr){
-      var pending=b.pendingOrders.some(function(po){return po.side===b.player&&po.div===i;});
-      var t=(d.troops<=0?"已潰敗":ORDER_NAMES[d.order]
-        +(d.latMoving?("·"+(d.latTarget>d.x?"右移中":"左移中"))
-          :("·"+divStateText(d)))
-        +(pending?"（傳送中）":"")
-        +(d.terrLabel&&d.terrLabel!=="plain"?"·"+TERR_NAMES[d.terrLabel]:"")
-        +(d.cornered?"·無路可退":""));
-      if(terr.textContent!==t) terr.textContent=t;
-    }
     var cdRemain=(d.orderCdUntil-b.time)/battleSpeed(b);
     ["left","advance","hold","retreat","right"].forEach(function(order){
       var btn=$("orderBtn"+i+"-"+order); if(!btn) return;
@@ -5645,6 +5614,98 @@ function playerOrder(divIdx,order){
   div.orderCdUntil=b.time+cdBattle;
   applyOrder(b,b.player,divIdx,order,true);
 }
+/* ---- counter strip: formation counter + weather bonus + the troop
+   matchups actually in effect right now. Purely derived from the
+   simulation state (same in single player, online and replay), so it
+   never affects determinism. A troop chip shows only while that
+   attacking division is really hitting that defending division
+   (melee in contact / ranged in range with a damage share, attacker
+   not stopped re-forming), mirroring troopMatchup + ranged fragility. */
+function activeTroopCounters(b){
+  var seen={},list=[];
+  function add(label,mag,beneficiary){
+    var key=(beneficiary.isPlayer?"p":"e")+label;
+    if(seen[key]) return; seen[key]=1;
+    list.push({label:label,mag:mag,player:beneficiary.isPlayer});
+  }
+  [[b.player,b.enemy],[b.enemy,b.player]].forEach(function(pair){
+    var att=pair[0],def=pair[1];
+    if(!b.legacyChange&&b.time<att.stopAttackUntil) return;
+    att.divisions.forEach(function(div){
+      if(div.troops<=0) return;
+      var split=targetSplit(div,def,b);
+      def.divisions.forEach(function(dd,i){
+        if(dd.troops<=0) return;
+        var engaged=b.legacyTerrain
+          ?(isRanged(div.troop)?b.advance>0:b.advance>=1)
+          :(rangeFactor(div,dd,b)>0
+            &&(!isRanged(div.troop)&&div.troop.id!=="lightCav"||split[i]>0.02));
+        if(!engaged) return;
+        var a=div.troop,d=dd.troop;
+        if(a.id==="longSpear"&&isCavalry(d)) add("長槍克騎 +50%",50,att);
+        if(a.id==="spear"&&isCavalry(d)) add("長矛克騎 +32%",32,att);
+        if(a.id==="hook"&&isPole(d)) add("勾鑲克長兵 +35%",35,att);
+        if((a.id==="bow"||a.id==="longbow")&&(d.id==="shield"||d.id==="hook"))
+          add((d.id==="shield"?"刀盾":"勾鑲")+"抗箭 −38%",38,def);
+        if(a.id==="crossbow"&&isArmored(d)) add("弩破甲 +35%",35,att);
+        if(a.id==="crossbow"&&(d.id==="shield"||d.id==="hook")) add("盾抗弩 −10%",10,def);
+        if(a.id==="catapult"&&!def.noFormation){
+          if(def.form.type==="防守") add("投石克防守陣 +30%",30,att);
+          else if(def.form.type==="均衡") add("投石克均衡陣 +12%",12,att);
+          else if(def.form.type==="機動") add("機動避投石 −25%",25,def);
+        }
+        if(a.id==="catapult"&&(d.id==="heavyInf"||d.id==="shield")) add("投石克重甲 +15%",15,att);
+        if(a.id==="heavyCav"&&d.cat==="inf") add("重騎克步 +28%",28,att);
+        if(a.id==="heavyCav"&&isRanged(d)) add("重騎克遠程 +35%",35,att);
+        if(a.id==="heavyCav"&&isPole(d)) add("長兵克重騎 −20%",20,def);
+        if(a.id==="lightCav"&&d.cat==="ranged") add("輕騎克遠程 +45%",45,att);
+        if(a.id==="lightCav"&&d.cat==="siege") add("輕騎克投石 +50%",50,att);
+        if(a.id==="lightCav"&&isPole(d)) add("長兵克輕騎 −25%",25,def);
+        if(isRanged(a)&&isCavalry(d)) add("遠程射騎 +10%",10,att);
+        if(!isRanged(a)&&isRanged(d)&&a.id!=="heavyCav"&&a.id!=="lightCav"){
+          if(b.legacyEvents)
+            add("近戰克遠程 +"+(d.id==="catapult"?35:d.id==="longbow"?30:15)+"%",
+              d.id==="catapult"?35:d.id==="longbow"?30:15,att);
+          else
+            add("近戰貼遠程 +"+(d.id==="catapult"?50:d.id==="longbow"?45:40)+"%",
+              d.id==="catapult"?50:d.id==="longbow"?45:40,att);
+        }
+      });
+    });
+  });
+  list.sort(function(x,y){ return y.mag-x.mag; });
+  return list.slice(0,6); /* strongest six: keeps the strip slim */
+}
+var csLastHtml="";
+function updateCounterStrip(b){
+  function sideHtml(side,cls,who){
+    var form=side.noFormation
+      ?"<b>"+esc(side.form.name)+"</b>·無陣法"
+      :"<b>"+esc(side.form.name)+"</b>·"+esc(side.form.type);
+    var wx=side.noFormation?"天氣 —":"天氣 <span class=\"cs-wx\">"+pct(sideWeatherMod(side,b))+"</span>";
+    return '<span class="cs-side '+cls+'"><span class="dot"></span>'+who+" "+form+" "+wx+"</span>";
+  }
+  var cf=counterFactorSides(b.player,b.enemy),mid,midCls="";
+  if(b.player.noFormation||b.enemy.noFormation) mid="相剋取消";
+  else if(cf>1){ mid="我剋敵 +25%"; midCls=" good"; }
+  else if(cf<1){ mid="敵剋我 +25%"; midCls=" bad"; }
+  else mid="無相剋";
+  var formHtml=sideHtml(b.player,"player","我")
+    +'<span class="cs-mid'+midCls+'">'+mid+"</span>"
+    +sideHtml(b.enemy,"enemy","敵");
+  var chips=activeTroopCounters(b);
+  var chipsHtml=chips.length
+    ?chips.map(function(c){
+        return '<span class="cs-chip '+(c.player?"p":"e")+'">'
+          +(c.player?"我":"敵")+"·"+esc(c.label)+"</span>";
+      }).join("")
+    :'<span class="cs-none">兵種相剋：暫無生效</span>';
+  var html=formHtml+"|"+chipsHtml;
+  if(html===csLastHtml) return;
+  csLastHtml=html;
+  $("csForm").innerHTML=formHtml;
+  $("csChips").innerHTML=chipsHtml;
+}
 function updateHUD(){
   var b=state.battle; if(!b)return;
   $("pFormName").textContent=b.player.form.name+(b.player.noFormation?"（無陣法）":"");
@@ -5655,24 +5716,9 @@ function updateHUD(){
   $("eTroopsNum").textContent=Math.ceil(b.enemy.troops);
   $("pMoraleBar").style.width=b.player.morale+"%";
   $("eMoraleBar").style.width=b.enemy.morale+"%";
+  updateCounterStrip(b);
   $("pMoraleNum").textContent=Math.round(b.player.morale);
   $("eMoraleNum").textContent=Math.round(b.enemy.morale);
-  [["p",b.player],["e",b.enemy]].forEach(function(t){
-    t[1].divisions.forEach(function(d,i){
-      var row=$(t[0]+"Div"+i); if(!row)return;
-      row.querySelector(".bar-fill").style.width=(d.max>0?Math.max(0,d.troops/d.max*100):0)+"%";
-      row.querySelector(".div-num").textContent=Math.ceil(Math.max(0,d.troops));
-      row.classList.toggle("dead",d.troops<=0);
-      var st=row.querySelector(".div-state");
-      if(st){
-        var stText=b.legacyTerrain?""
-          :(d.troops<=0?"潰敗":ORDER_NAMES[d.order]+"·"+divStateText(d)
-            +(d.terrLabel&&d.terrLabel!=="plain"?"·"+TERR_NAMES[d.terrLabel]:"")
-            +(d.cornered?"·無路可退":""));
-        if(st.textContent!==stText) st.textContent=stText;
-      }
-    });
-  });
   [["pVuln",b.player],["eVuln",b.enemy]].forEach(function(t){
     var el=$(t[0]), side=t[1], text="", cool=false, ev=false, evbad=false;
     if(b.legacyChange){
@@ -6307,61 +6353,150 @@ function drawTokens(b,now,W,H){
     ctx.globalAlpha=1;
   });
 }
-function drawDivisionLabels(b,W,H){
-  var labels=[];
+/* division pennant flags (前/中/後 character) plus one small
+   translucent troop-count pill beside each flag (e.g. 前 800),
+   updated every frame from the live division troops. No other
+   per-division status text (troop type / order / terrain / engaged)
+   is shown on the field. A wiped-out division keeps only its dimmed
+   前 0 pill so all six counts stay readable.
+
+   Pill collision avoidance: when divisions bunch together (e.g.
+   前軍 and 中軍 marching as one) their pills would land on top of
+   each other and hide a count. Each pill therefore eases toward
+   its flag-side anchor (smoothed, so it glides instead of jumping)
+   and then all six pills are pushed apart until no two overlap,
+   staying inside the field — a pill pinned at an edge hands its
+   share of the push to the other pill. The resolved position is
+   kept on the division, so separation builds up gradually as
+   divisions converge and relaxes as they part. */
+function resolvePillOverlaps(pills,W,H){
+  var GAP=3;
+  function clampPill(p){
+    p.x=Math.max(p.pw/2+3,Math.min(W-p.pw/2-3,p.x));
+    p.y=Math.max(p.ph/2+3,Math.min(H-p.ph/2-3,p.y));
+  }
+  /* move a and b apart along one axis by `amount` in total
+     (a toward -dir, b toward +dir); whatever one cannot move
+     because of the field edge, the other makes up */
+  function pushApart(a,b,axis,amount,dir){
+    var half=amount/2;
+    var aRoom=axis==="x"
+      ?(dir>0?a.x-(a.pw/2+3):(W-a.pw/2-3)-a.x)
+      :(dir>0?a.y-(a.ph/2+3):(H-a.ph/2-3)-a.y);
+    var bRoom=axis==="x"
+      ?(dir>0?(W-b.pw/2-3)-b.x:b.x-(b.pw/2+3))
+      :(dir>0?(H-b.ph/2-3)-b.y:b.y-(b.ph/2+3));
+    var aMove=Math.min(half,Math.max(0,aRoom));
+    var bMove=Math.min(amount-aMove,Math.max(0,bRoom));
+    aMove=Math.min(amount-bMove,Math.max(0,aRoom));
+    a[axis]-=dir*aMove; b[axis]+=dir*bMove;
+  }
+  pills.forEach(clampPill);
+  for(var iter=0;iter<60;iter++){
+    var moved=false;
+    for(var i=0;i<pills.length;i++)for(var j=i+1;j<pills.length;j++){
+      var a=pills[i],c=pills[j];
+      var dx=c.x-a.x, dy=c.y-a.y;
+      var overlapX=(a.pw+c.pw)/2+GAP-Math.abs(dx);
+      var overlapY=(a.ph+c.ph)/2+GAP-Math.abs(dy);
+      if(overlapX<=0||overlapY<=0) continue;
+      moved=true;
+      if(overlapY<=overlapX){
+        /* stack vertically (the natural 前/中/後 order); on an exact
+           tie the pill whose home row is higher goes up */
+        var dirY=dy>0?1:dy<0?-1:(a.rank<c.rank?1:-1);
+        pushApart(a,c,"y",overlapY,dirY);
+      }else{
+        var dirX=dx>0?1:dx<0?-1:1;
+        pushApart(a,c,"x",overlapX,dirX);
+      }
+      clampPill(a); clampPill(c);
+    }
+    if(!moved) break;
+  }
+  pills.forEach(clampPill);
+  return pills;
+}
+function drawDivisionFlags(b,W,H){
+  var pills=[];
   [b.enemy,b.player].forEach(function(side){
     var color=side.isPlayer?"#25a8c4":"#ef4f47";
     side.divisions.forEach(function(div,i){
-      if(div.troops<=0||div.max<=0) return;
+      var alive=div.troops>0&&div.max>0;
       var vz=div.z;
       if(b.legacyTerrain) vz=div.z+(side.isPlayer?1:-1)*b.advance*[0.15,0.10,0.04][i];
       var c=proj(div.x||0,vz,W,H);
-      /* top-down banner: flat pennant beside the division centre,
-         pointing toward the enemy, with the division character */
-      var poleH=16;
-      ctx.fillStyle="rgba(0,0,0,0.30)";
-      ctx.beginPath(); ctx.arc(c.x+1,c.y+1,3.2,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle=color; ctx.strokeStyle="rgba(20,14,6,0.8)"; ctx.lineWidth=1;
-      ctx.beginPath();
-      ctx.moveTo(c.x-11,c.y+(side.isPlayer?6:-6));
-      ctx.lineTo(c.x+11,c.y+(side.isPlayer?6:-6));
-      ctx.lineTo(c.x,c.y+(side.isPlayer?-12:12));
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle="#ffffff";
-      ctx.font="700 10px 'Noto Serif TC',serif";
-      ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.fillText("前中後"[i],c.x,c.y+(side.isPlayer?1:-1));
-      ctx.textBaseline="alphabetic"; ctx.textAlign="left";
-      var text=div.label+"·"+div.troop.name+" "+Math.ceil(div.troops)
-        +(b.legacyTerrain?"":" "+ORDER_NAMES[div.order]+"·"+divStateText(div))
-        +(!b.legacyTerrain&&div.terrLabel&&div.terrLabel!=="plain"?"·"+TERR_NAMES[div.terrLabel]:"");
-      /* label travels sideways with the block, staggered left/right
-         of it so neighbouring divisions' labels do not stack */
-      var lxOff=(i%2===0?-1:1)*Math.min(86,W*0.24);
-      labels.push({text:text,x:c.x+lxOff,y:c.y+(side.isPlayer?22:-12),color:color,side:side});
+      if(alive){
+        /* top-down banner: flat pennant beside the division centre,
+           pointing toward the enemy, with the division character */
+        ctx.fillStyle="rgba(0,0,0,0.30)";
+        ctx.beginPath(); ctx.arc(c.x+1,c.y+1,3.2,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle=color; ctx.strokeStyle="rgba(20,14,6,0.8)"; ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(c.x-11,c.y+(side.isPlayer?6:-6));
+        ctx.lineTo(c.x+11,c.y+(side.isPlayer?6:-6));
+        ctx.lineTo(c.x,c.y+(side.isPlayer?-12:12));
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle="#ffffff";
+        ctx.font="700 10px 'Noto Serif TC',serif";
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.fillText("前中後"[i],c.x,c.y+(side.isPlayer?1:-1));
+        ctx.textBaseline="alphabetic"; ctx.textAlign="left";
+      }
+      /* troop-count pill anchor: hugging the flag, on the side away
+         from the nearest field edge so it never clips */
+      var label="前中後"[i]+" "+Math.max(0,Math.ceil(div.troops));
+      ctx.font="700 11px 'Noto Sans TC',sans-serif";
+      var pw=ctx.measureText(label).width+12, ph=16;
+      var dirX=c.x>W/2?-1:1;
+      var ax=c.x+dirX*(13+pw/2);
+      ax=Math.max(pw/2+3,Math.min(W-pw/2-3,ax));
+      var ay=Math.max(ph/2+3,Math.min(H-ph/2-3,c.y));
+      /* ease toward the anchor from last frame's resolved spot
+         (reset on first sight or a field resize) so the pill
+         glides with its division instead of snapping */
+      var px,py;
+      if(div._pillX==null||div._pillW!==W||div._pillH!==H){ px=ax; py=ay; }
+      else{
+        px=div._pillX+(ax-div._pillX)*0.45;
+        py=div._pillY+(ay-div._pillY)*0.45;
+      }
+      pills.push({div:div,side:side,alive:alive,label:label,
+        x:px,y:py,ax:ax,ay:ay,cx:c.x,cy:c.y,pw:pw,ph:ph,
+        /* home row top→bottom: 敵後 敵中 敵前 我前 我中 我後 */
+        rank:side.isPlayer?3+i:2-i});
     });
   });
-  /* keep labels from overlapping: push apart vertically per side */
-  labels.sort(function(a,c){ return a.y-c.y; });
-  for(var i=1;i<labels.length;i++){
-    if(labels[i].y-labels[i-1].y<24) labels[i].y=labels[i-1].y+24;
-  }
-  labels.forEach(function(L){
-    ctx.font="700 11.5px 'Noto Sans TC',sans-serif";
-    var tw=ctx.measureText(L.text).width;
-    var lx=Math.max(6,Math.min(W-tw-22,L.x-tw/2-8));
-    var ly=Math.max(4,Math.min(H-28,L.y-12));
-    ctx.fillStyle="rgba(8,8,8,0.84)";
+  resolvePillOverlaps(pills,W,H);
+  /* faint leader line for a pill pushed well away from its flag,
+     so it still reads as belonging to that division */
+  pills.forEach(function(p){
+    if(Math.hypot(p.x-p.ax,p.y-p.ay)>20){
+      ctx.save();
+      if(!p.alive) ctx.globalAlpha=0.45;
+      ctx.strokeStyle=p.side.isPlayer?"rgba(69,200,220,0.45)":"rgba(224,82,77,0.5)";
+      ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(p.cx,p.cy); ctx.lineTo(p.x,p.y); ctx.stroke();
+      ctx.restore();
+    }
+  });
+  pills.forEach(function(p){
+    p.div._pillX=p.x; p.div._pillY=p.y; p.div._pillW=W; p.div._pillH=H;
+    ctx.save();
+    if(!p.alive) ctx.globalAlpha=0.45;
+    ctx.fillStyle="rgba(8,10,12,0.55)";
     ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(lx,ly,tw+16,23,5);
-    else ctx.rect(lx,ly,tw+16,23);
+    if(ctx.roundRect) ctx.roundRect(p.x-p.pw/2,p.y-p.ph/2,p.pw,p.ph,8);
+    else ctx.rect(p.x-p.pw/2,p.y-p.ph/2,p.pw,p.ph);
     ctx.fill();
-    ctx.fillStyle=L.color;
-    ctx.fillRect(lx,ly,4,23);
-    ctx.fillStyle="#ffffff";
-    ctx.textBaseline="middle";
-    ctx.fillText(L.text,lx+10,ly+12);
-    ctx.textBaseline="alphabetic";
+    ctx.strokeStyle=p.side.isPlayer?"rgba(69,200,220,0.75)":"rgba(224,82,77,0.8)";
+    ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle=p.side.isPlayer?"#aeeef7":"#ffb3a8";
+    ctx.font="700 11px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(p.label,p.x,p.y+0.5);
+    ctx.restore();
+    ctx.textBaseline="alphabetic"; ctx.textAlign="left";
   });
 }
 function drawField(now){
@@ -6380,7 +6515,7 @@ function drawField(now){
   }
   drawTokens(b,now,W,H);
   drawProjectiles(b,W,H);
-  drawDivisionLabels(b,W,H);
+  drawDivisionFlags(b,W,H);
   /* stop-attack (re-forming) rings + label; legacy mode: defence-down */
   [[b.player,"#45c8dc"],[b.enemy,"#e0524d"]].forEach(function(t){
     var side=t[0];
