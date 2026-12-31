@@ -185,6 +185,10 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 .sel-troops{font-size:12.5px;color:var(--ink-dim)}
 .troop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:720px){.troop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.troop-group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin-top:6px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.troop-group-head:first-child{margin-top:0}
+.troop-group-head .tg-name{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:900;color:var(--gold-bright);letter-spacing:.06em}
+.troop-group-head .tg-note{font-size:11.5px;color:var(--ink-dim)}
 .troop-card{text-align:left;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .troop-card.selected{border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold) inset}
 .troop-card .tc-name{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900}
@@ -749,7 +753,7 @@ body.gen-picker-open{overflow:hidden}
           <div class="wb-name serif" id="wxName">—</div>
           <div class="wb-desc" id="wxDesc"></div>
           <div class="wb-effects" id="wxEffects"></div>
-          <div class="wb-note">天氣只會加成陣法，唔會削弱陣法（無加成即係無影響）。天氣對兵種嘅加減照計，例如大雨弱遠程、飛雪慢騎兵，配兵時會標示。</div>
+          <div class="wb-note">天氣只會加成陣法，唔會削弱陣法（無加成即係無影響）；同一類型陣法只有一個天氣增益，同類四個陣加成相同，唔會個別陣額外疊加。天氣對兵種嘅加減照計，例如大雨弱遠程、飛雪慢騎兵，配兵時會標示。</div>
         </div>
         <div class="wb-side">
           <div class="record" id="recordBox">戰績<br><b>0 勝 · 0 負</b><br>連勝 0</div>
@@ -1029,7 +1033,7 @@ body.gen-picker-open{overflow:hidden}
       <p><b>隱藏隨機地圖：</b>主頁同選陣版面唔會顯示地圖，地圖喺進入對戰嗰刻先由種子隨機生成同揭曉（戰場橫額同戰報會講明今場有邊啲地形；連線雙方用同一個房種子，同一地圖，入房選陣時都唔顯示）。每場由河流／山坡高地／森林／亂石障礙入面隨機抽 <b>0–2 種</b>地形：0 種（純平原）25%、1 種 50%、2 種 25%，唔會再三四種齊出。所有地形以戰場中心對稱生成（你嗰邊有咩地形，對方嗰邊就有對應地形），雙方機會均等，唔會一開局一方佔盡地利。邊軍進入地形時戰報會有提示，戰場上亦睇得到地形本身。地形效果按該軍企喺地形入面嘅比例計算，企一半就一半效果：</p>
       <ul>
         <li><b>河流</b>（橫貫戰場中間，有橋同淺灘）：渡河行軍減速 45%（騎兵減速 55%），渡河中受傷 +18%（騎兵 +25%）、攻擊 −10%；行<b>橋</b>過河無懲罰，行<b>淺灘</b>減速 25%、受傷 +8%。守住對岸等對方渡河，係河川地圖嘅關鍵。</li>
-        <li><b>山坡／高地</b>：企喺高地攻擊 +10%、受傷 −10%，遠程兵種攻擊再 +8%（同「佔據高地」隱藏事件互相呼應：後軍真係企上高地，事件更易觸發）；上落坡行軍減速 15%。</li>
+        <li><b>山坡／高地</b>：企喺高地攻擊 +10%、受傷 −10%，遠程兵種攻擊額外 +8%（同「佔據高地」隱藏事件互相呼應：後軍真係企上高地，事件更易觸發）；上落坡行軍減速 15%。</li>
         <li><b>森林</b>：林內受傷 −14%，被遠程攻擊再 −16%（好抗箭）；但林內遠程攻擊 −18%，騎兵攻擊 −15% 而且行軍減速 35%（其他兵種減速 20%）。濃霧加森林，機動陣同騎兵更易「大霧迷途」。</li>
         <li><b>亂石／障礙物</b>（岩石、拒馬）：有掩護，受傷 −10%；但行軍減速 35%，騎兵攻擊 −12%。</li>
       </ul>
@@ -1037,7 +1041,7 @@ body.gen-picker-open{overflow:hidden}
       <ul>
         <li><b>前進</b>：攻擊 +18%（但近戰未貼身之前傷害仍係 0，貼身先開始計），受傷 +2%。衝鋒接戰、壓迫對方遠程、追擊後退軍；衝過敵陣或者目標全滅會自動回頭索敵最近存活敵軍。近戰唔前進就可能全場無輸出。</li>
         <li><b>站定</b>：受傷 −5%，遠程攻擊 +5%（穩定輸出），近戰攻擊 −12%。守橋、守高地、護住後軍最啱。</li>
-        <li><b>後退</b>：拉開距離減少近戰接觸，但攻擊 −28%，被近戰追擊時受傷 +30%（遠程打後退軍就 −8%），而且後退軍會令全軍士氣微跌；退到戰場邊界無路可退，受傷再 +15% 兼士氣持續下跌。所以全軍後退／全軍站定拖唔到時間：對方前進追擊加遠程消耗，戰鬥後段「決戰時刻」雙方傷害逐步上升；如果兩軍久持不戰、無人造成傷害，雙方士氣會持續下跌直至一方崩潰，一場仍然約 45 秒完。</li>
+        <li><b>後退</b>：拉開距離減少近戰接觸，但攻擊 −28%，被近戰追擊時受傷 +30%（遠程打後退軍就 −8%），而且後退軍會令全軍士氣微跌；退到戰場邊界無路可退，受傷額外 +15% 兼士氣持續下跌。所以全軍後退／全軍站定拖唔到時間：對方前進追擊加遠程消耗，戰鬥後段「決戰時刻」雙方傷害逐步上升；如果兩軍久持不戰、無人造成傷害，雙方士氣會持續下跌直至一方崩潰，一場仍然約 45 秒完。</li>
         <li><b>左移／右移</b>：每撳一次，該軍橫向移一步（約戰場闊度一成半，移動需時約 2 秒真實時間，可連撳移更遠；有左右邊界，冷卻同其他指令一樣每軍 2 秒；站定／後退緊嘅軍都可以橫移，唔會改佢嘅前進／站定／後退指令）。橫向位置真係影響戰鬥：<b>對正</b>敵軍先全力接戰——近戰正面傷害按雙方橫向重疊比例計，完全錯開跌到 35%（錯開晒就唔算接戰）；企喺敵軍<b>側邊</b>近距離攻擊有側擊加成，<b>上限 +15%</b>（輕騎兵 +18%），唔會無限疊；遠程打橫向錯開嘅目標命中下降，<b>最多 −18%</b>，射程亦按橫向距離拉長。繞側可以避開敵前軍正面、直取中／後軍（前軍嘅近戰主要打同佢對正嗰軍）；企去高地／森林／橋面，地形效果按新位置即時計。代價：<b>橫移移動中受傷 +8%、攻擊 −8%</b>，地形亦會拖慢橫移（渡河、入林、亂石都慢），所以左右移係調動唔係無敵閃避——對方跟住橫移對正你，優勢即刻消失。</li>
       </ul>
       <p>中軍／後軍近戰俾自己前軍遮住時輸出打折（同以前一樣），但如果前軍後退到中軍後面，中軍就會變成第一線承受攻擊——調動三軍位置可以換邊軍捱打、邊軍輸出。敵軍 AI 會按難度操控三軍同左右移：簡單好少變指令、橫向嚴重錯位先對正，普通會對正接戰、後軍遠程俾近戰迫近會橫移避開、識移去高地／森林，困難仲會輕騎繞側打後軍、渡河移去橋面、有人正面牽制時偏移攞側擊加成，兼後退保遠程、劣勢時站定死守、優勢時全軍壓迫；AI 近戰未接戰會繼續前進（唔前進無輸出），遠程未入射程亦會前進到射程內。AI 任何一軍目標全滅、俾敵軍後退拉開距離、或者深入敵陣後無目標，都會即刻重新索敵接戰（輕騎殺光後排會回頭打中／前軍），唔會閒置到完場。連線模式指令即時同步俾對方（同變陣一樣有同步延遲同冷卻驗證）；對方係舊版本時，該場雙方跟舊規則（無地形、無指令、自動接戰），畫面會提示更新。</p>
@@ -1048,7 +1052,7 @@ body.gen-picker-open{overflow:hidden}
     <span><b>遠程脆弱</b> 弓兵／弩手被近戰貼身受傷約 +40%（長弓兵 +45%、投石兵 +50%）；近戰首次殺入遠程所在軍必定觸發「成功突破」（每軍每場一次），護好後軍</span>
     <span><b>後排屬性 +8%</b> 後軍攻擊同防禦各 +8%（前／中軍無呢個加成；無陣法時照計）</span>
     <span><b>無陣法</b> 任何一排少於 200 人即無陣法：陣法攻／守／機動、天氣陣法增益同相剋增益全部取消，兵種／將領／性格照計</span>
-    <span><b>地形</b> 地圖入戰先揭曉，每場隨機 0–2 種地形（河流／山坡高地／森林／亂石障礙，中心對稱公平）：渡河減速兼防禦下降（騎兵更甚，橋上無礙）；高地攻防 +10%、遠程再 +8%；森林受傷 −14%、抗遠程再 −16% 但林內遠程攻擊 −18%、騎兵減速減攻；亂石掩護受傷 −10% 但行軍減速。邊軍企入地形，效果按企入比例即時計，進入時戰報有提示</span>
+    <span><b>地形</b> 地圖入戰先揭曉，每場隨機 0–2 種地形（河流／山坡高地／森林／亂石障礙，中心對稱公平）：渡河減速兼防禦下降（騎兵更甚，橋上無礙）；高地攻防 +10%、遠程額外 +8%；森林受傷 −14%、抗遠程再 −16% 但林內遠程攻擊 −18%、騎兵減速減攻；亂石掩護受傷 −10% 但行軍減速。邊軍企入地形，效果按企入比例即時計，進入時戰報有提示</span>
     <span><b>近戰接戰</b> 近戰必須貼住敵方目標軍先有傷害，未接近之前嚴格 0 傷害（無隔空扣血）；遠程射程外同樣 0，未接戰唔會扣血</span>
     <span><b>三軍指令</b> 前進：拉近接戰、攻擊 +18% 但受傷 +2%；站定：受傷 −5%、遠程攻擊 +5%（近戰攻擊 −12%）；後退：拉開距離、攻擊 −28%，被近戰追擊受傷 +30%（遠程打後退軍 −8%），退到邊界無路可退會受傷 +15% 兼士氣下跌；左移／右移：每撳橫移一步，對正先全力接戰、錯開近戰傷害最低跌到 35%、側擊上限 +15%（輕騎 +18%）、遠程命中最多 −18%，橫移中受傷 +8%、攻擊 −8%。每軍切換冷卻 2 秒</span>
     <span><b>圖標</b> 兵種以武器／裝備圖像區分（下圖以我軍顏色示範，敵軍同圖標、紅色）：</span>
@@ -1071,7 +1075,7 @@ body.gen-picker-open{overflow:hidden}
         <li><b>騎兵繞襲</b>：中軍輕騎兵已繞到貼住敵後軍＋敵後軍係遠程兵種＋機動／包圍陣、濃霧／狂風掩護、或敵前軍已崩 → 繞襲敵後軍即時傷害，對方士氣 −5。輕騎未殺到後軍之前，呢個事件唔會觸發。</li>
         <li><b>主將奮戰</b>：武力 84+ 或威猛／激進／狂傲主將＋兵力落後但未崩潰＋已接戰 → 全軍攻擊 +18%、受傷 −15%（5 秒），士氣 +6。</li>
         <li><b>一鼓作氣</b>：激進／威猛／狂傲性格或武力 92+ 主將＋剛擊潰敵一軍，或士氣高昂而且敵軍已受損 → 全軍攻擊 +18%（4 秒），士氣 +5。</li>
-        <li><b>天時相助</b>：天氣明顯利於我方陣法＋主將智謀 88+／狡詐／謹慎性格，或該陣本身受天氣眷顧 → 全軍攻擊 +12%（5 秒），士氣 +5。</li>
+        <li><b>天時相助</b>：天氣對我方陣法類型加成達 +15% 或以上（大雨／飛雪防守陣 +20%、濃霧包圍陣 +25%、雷雨均衡陣 +15%；晴空／狂風最高 +10%，唔會觸發）＋主將智謀 88+／狡詐／謹慎性格 → 全軍攻擊 +12%（5 秒），士氣 +5。</li>
         <li><b>陣腳大亂</b>（負面）：被突破震撼或士氣崩潰＋無穩固屏障（前軍已潰／士氣極低／突破或機動陣）→ 全軍攻擊 −12%、受傷 +12%（3 秒）。</li>
         <li><b>軍心渙散</b>（負面）：士氣低落＋無主將、狂傲主將或統率 87 以下主將 → 全軍攻擊 −12%、受傷 +12%（3.5 秒），士氣 −4。高統率主將可避免。</li>
         <li><b>大霧迷途</b>（負面）：只限濃霧＋機動陣或騎兵佔比高 → 全軍攻擊 −14%、受傷 +6%（4 秒），士氣 −3。沉穩／謹慎性格或智謀 93+ 主將可大幅降低機會。</li>
@@ -1081,17 +1085,17 @@ body.gen-picker-open{overflow:hidden}
       <div class="cycle">
         <span>突破陣</span><i>剋 →</i><span>機動陣</span><i>剋 →</i><span>包圍陣</span><i>剋 →</i><span>防守陣</span><i>剋 →</i><span>突破陣</span>
       </div>
-      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。<b>無陣法例外：</b>任何一方有排少於 200 人即無陣法，相剋係陣法對陣法，所以只要有一方無陣法，雙方相剋倍率都係 ×1——有陣嗰方剋唔到無陣嗰方，無陣嗰方亦唔會被剋、亦剋唔到人。戰鬥畫面戰場上方有一條相剋資訊條，實時顯示雙方陣法／類型、邊方剋邊方、天氣加成，同埋而家接戰中真正生效緊嘅兵種相剋（青藍色我軍受益、紅色敵軍受益），變陣或接戰變化即時更新。</p>
+      <p>突破陣（鋒矢、鍥形、柱形、龍飛）衝散薄弱的機動陣；機動陣（長蛇、雁行、斜線、風揚）趕在包圍合攏前脫出反打；包圍陣（鶴翼、彎月、雲垂、蛇蟠）圍困笨重的防守陣；防守陣（魚鱗、方圓、大方、方陣）以厚重陣形擋住突破。均衡陣（衡軛、天覆）無明顯剋制、亦無明顯弱點。同類型四個陣嘅攻／守／機動分野拉闊：每類都有一陣偏攻、一陣偏守、一陣偏機動、一陣最均衡（例如突破陣鋒矢攻 12、柱形守 9、龍飛機動 8、鍥形 9／6／6 最均衡；防守陣大方 8／10／3、方圓守 11、魚鱗機動 8、方陣 7／9／5 最均衡），但每陣三圍總和都係 21、五類型平均總和相等，揀邊陣係取捨唔係必勝。兩個均衡陣亦有分野：衡軛 8／8／5 偏攻守、天覆 6／6／9 偏機動。<b>無陣法例外：</b>任何一方有排少於 200 人即無陣法，相剋係陣法對陣法，所以只要有一方無陣法，雙方相剋倍率都係 ×1——有陣嗰方剋唔到無陣嗰方，無陣嗰方亦唔會被剋、亦剋唔到人。戰鬥畫面戰場上方有一條相剋資訊條，實時顯示雙方陣法／類型、邊方剋邊方、天氣加成，同埋而家接戰中真正生效緊嘅兵種相剋（青藍色我軍受益、紅色敵軍受益），變陣或接戰變化即時更新。</p>
       <h3>三軍與兵力分配</h3>
       <p>總兵力 <b>2000</b>，預設前軍 800 人、中軍 700 人、後軍 500 人。前／中／後人數可以自訂：配兵區每排有滑桿同加減掣，步進 50，<b>每排上限 1500</b>，總和永遠 2000——調整一排會自動由其他排增減平衡（加人按其他排現有人數比例抽，減人按其他排餘額比例分），亦有「回復預設 800/700/500」掣。人數即該排兵力上限：人多嗰排打得耐啲、輸出亦高啲，但輸出按<b>平方根遞減比例</b>計，而且前排正面寬度有限、擠迫增益最少，中／後排縱深增益較多（例如滿員前軍 1500 人輸出約係預設 800 人嘅 1.12 倍，中軍 1500 人約 1.43 倍，後軍 1500 人約 1.78 倍），唔會線性碾壓；代價係其他排變薄、易潰敗同士氣受挫；前排人太多擠迫易受傷，後排人多則有縱深掩護、受傷較少。極端分配係賭博唔係必勝。</p>
       <p><b>後排屬性 +8%：</b>後軍兵種攻擊同防禦各 +8%（常規傷害輸出 +8%、受傷除以 1.08），前／中軍無呢個加成。呢個係位置加成，唔係陣法增益，所以<b>無陣法時照計</b>。</p>
       <p><b>無陣法：</b>任何一排少於 <b>200</b> 人（可以低到 0），該方即視為無陣法，<b>不享有任何陣法屬性增益</b>——陣法攻／守／機動、天氣對陣法增益、陣型相剋增益全部取消（相剋倍率雙方都係 ×1，見上面）；兵種、將領、性格、天氣對兵種嘅影響同後排 +8% 照計。配兵區會即時紅字警告，戰場 HUD 同戰報會顯示「無陣法」；需要陣法類型嘅隱藏事件唔會觸發。中途變陣如果分配仍有排少於 200 人，變咗都係無陣法增益（人數分配戰鬥中唔改得）。</p>
-      <p>前軍先接戰、承受最多傷害，適合刀盾兵、重裝步兵、長槍兵、勾鑲兵；中軍適合大戟士、長矛兵、輕步兵同騎兵衝鋒／繞襲；後軍適合弓兵、長弓兵、弩手、投石兵遠程先射（再加後排 +8%）。放啱位置有<b>適位加成</b>，遠程放前軍、騎兵放後軍等錯位會被削弱，配兵介面會即時標示。前軍潰敗後中軍接戰，後軍暴露、受傷加重。單人敵軍 AI 會按難度分配人數：簡單用預設 800/700/500，普通／困難會按陣法、配兵同天氣調整（每排至少 300 人，唔會無陣法），開戰揭曉。</p>
+      <p>配兵選單按<b>步兵</b>（刀盾兵、重裝步兵、輕步兵、勾鑲兵）、<b>長兵器兵</b>（大戟士、長槍兵、長矛兵）、<b>騎兵</b>（重騎兵、輕騎兵）、<b>遠攻兵</b>（弓兵、長弓兵、弩手、投石兵）四組分開顯示，單人同連線一樣。前軍先接戰、承受最多傷害，適合刀盾兵、重裝步兵、長槍兵、勾鑲兵；中軍適合大戟士、長矛兵、輕步兵同騎兵衝鋒／繞襲；後軍適合弓兵、長弓兵、弩手、投石兵遠程先射（再加後排 +8%）。放啱位置有<b>適位加成</b>，遠程放前軍、騎兵放後軍等錯位會被削弱，配兵介面會即時標示。前軍潰敗後中軍接戰，後軍暴露、受傷加重。單人敵軍 AI 會按難度分配人數：簡單用預設 800/700/500，普通／困難會按陣法、配兵同天氣調整（每排至少 300 人，唔會無陣法），開戰揭曉。</p>
       <div class="help-troops" id="helpTroops"></div>
       <p>兵種相剋：長槍／長矛克騎兵；重騎克步兵、輕騎克遠程；刀盾／勾鑲抗箭；勾鑲克長兵器；弩手破甲；投石克密集陣但最脆弱。</p>
       <p><b>遠程攻擊加強</b>：弓兵攻 9、長弓兵攻 10、弩手攻 10（實際傷害另有 +5% 遠程火力加成，總傷害約 +15%，弩手約 +10%）、投石兵攻 10（濺射改為前軍 45%／中軍 35%／後軍 20%，唔再咁易越過前軍炸後軍）。<b>但遠程被近戰貼身更易被殺</b>：弓兵／弩手被近戰兵種攻擊時受傷約 +40%、長弓兵 +45%、投石兵 +50%，前軍潰敗後後軍暴露、輕騎繞襲後軍時更嚴重；而且近戰首次貼身殺入遠程所在軍，攻擊方必定觸發「成功突破」（全軍攻擊 +20% 四秒、守方士氣 −5，每軍每場一次；隨機觸發嘅成功突破就係 +25%／−6）。遠程打遠程、近戰打近戰無呢啲加成，所以後軍遠程只要有前中軍護住，仍然好有用；俾近戰貼身就好危險。</p>
       <h3>天氣影響</h3>
-      <p><b>天氣只會加成陣法，唔會削弱陣法</b>：下面列嘅全部係陣法加成，唔喺名單嘅陣法喺該天氣即係無影響（+0%），唔會被扣。揀陣同變陣選單嘅天氣標記亦只會顯示「天氣加成」或者「天氣無影響」。<b>但天氣對兵種嘅影響照計</b>，同陣法加成分開：例如大雨弱遠程（弓兵 −20%、長弓 −25%、弩手 −15%、投石 −20%）、狂風／濃霧弱遠程、飛雪慢騎兵（重騎 −20%、輕騎 −25%）、雷雨弱遠程同騎兵；晴空就遠程同騎兵各 +8%。配兵介面會逐個兵種標示。雷雨每約 16 秒隨機一方士氣 ±6 係士氣波動，唔係陣法減益，照舊。</p>
+      <p><b>天氣只會加成陣法，唔會削弱陣法</b>：每種天氣對同一類型陣法只有一個增益，同一類型四個陣加成完全相同（例如大雨防守陣全部 +20%，方圓／大方唔會額外疊加），唔會個別陣法另有額外加成。下面列嘅全部係陣法加成，唔喺名單嘅陣法類型喺該天氣即係無影響（+0%），唔會被扣。揀陣同變陣選單嘅天氣標記亦只會顯示「天氣加成」或者「天氣無影響」。<b>但天氣對兵種嘅影響照計</b>，同陣法加成分開：例如大雨弱遠程（弓兵 −20%、長弓 −25%、弩手 −15%、投石 −20%）、狂風／濃霧弱遠程、飛雪慢騎兵（重騎 −20%、輕騎 −25%）、雷雨弱遠程同騎兵；晴空就遠程同騎兵各 +8%。配兵介面會逐個兵種標示。雷雨每約 16 秒隨機一方士氣 ±6 係士氣波動，唔係陣法減益，照舊。</p>
       <ul id="helpWeather"></ul>
       <h3>變陣（無限次 · 冷卻 15 秒 · 停攻 1.5 秒）</h3>
       <ul>
@@ -1107,7 +1111,7 @@ body.gen-picker-open{overflow:hidden}
       <ul>
         <li>撳「連線對戰」開房，將 6 位房號俾朋友；朋友入房號加入，雙方睇同一天氣秘密揀陣、配兵同分配兵力；地圖雙方同一張但選陣時隱藏，入戰先揭曉。戰鬥中三軍指令（左移／前進／站定／後退／右移）即時同步俾對方，每軍冷卻 2 秒；重播記錄亦包含左右移指令。</li>
         <li>雙方都撳「準備好」先倒數同步開戰，開戰先揭曉對方陣法、三軍配兵、兵力分配同主將。分配資料會驗證（每排 0–1500、總和 2000），非法資料會用預設 800/700/500。</li>
-        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 15 秒、停攻 1.5 秒。如果對方係舊版本，該場雙方會跟返對方版本嘅舊變陣規則同舊陣法屬性（包括已刪除嘅陣法）以保戰況一致；對方未有隱藏事件嘅版本，該場雙方會停用隱藏事件，遠程近戰脆弱亦跟舊規則；對方未有遠程加強嘅版本，該場雙方遠程攻擊力跟舊數值，近戰貼身打到遠程亦唔會必定觸發「成功突破」；對方未有新隱藏事件嘅版本，該場雙方跟舊 8 種事件同舊觸發頻率；對方未更新到兵力分配版本，該場雙方會跟返舊兵力同舊速度（前 640／中 560／後 400，總 1600，×2，固定分配，無後排 +8% 同無陣法規則；再舊嘅版本就係前 400／中 350／後 250，總 1000）；對方未更新到「天氣只加不減」版本，該場雙方天氣陣法修正會跟返舊版（包括舊減益），確保兩邊戰況一致；對方未更新到「隨機地圖同三軍指令」版本，該場雙方跟舊規則（平原自動接戰，無地形、無前進／站定／後退指令，指令掣會隱藏），確保兩邊戰況一致；對方係上一版（開戰前有地圖預覽、地形種類較多）時，該場雙方跟返舊地圖生成，確保兩邊戰況一致；對方未更新到「近戰接戰距離」版本，該場雙方跟返舊傷害模型（近戰接近途中已有部分傷害、遠程射程外仍有少量傷害），確保兩邊戰況一致；對方未更新到「左右移」版本，該場雙方跟舊規則（無左移／右移、左右掣隱藏、橫向位置唔影響接戰）。畫面會有提示，建議對方更新到最新版先用到總兵力 2000、速度 ×3、兵力分配、後排 +8%、天氣只加成陣法、18 陣新平衡、19 種隱藏事件、遠程新規則、隱藏地圖（入戰先揭曉、每場 0–2 種地形）、三軍五指令（連左右移）、近戰貼身先有傷害、完全俯視戰場同對戰一屏畫面。</li>
+        <li>連線變陣時戰鬥<b>唔會暫停</b>，揀陣期間戰況繼續，確認即同步俾對方，雙方都係無限次、冷卻 15 秒、停攻 1.5 秒。如果對方係舊版本，該場雙方會跟返對方版本嘅舊變陣規則同舊陣法屬性（包括已刪除嘅陣法）以保戰況一致；對方未有隱藏事件嘅版本，該場雙方會停用隱藏事件，遠程近戰脆弱亦跟舊規則；對方未有遠程加強嘅版本，該場雙方遠程攻擊力跟舊數值，近戰貼身打到遠程亦唔會必定觸發「成功突破」；對方未有新隱藏事件嘅版本，該場雙方跟舊 8 種事件同舊觸發頻率；對方未更新到兵力分配版本，該場雙方會跟返舊兵力同舊速度（前 640／中 560／後 400，總 1600，×2，固定分配，無後排 +8% 同無陣法規則；再舊嘅版本就係前 400／中 350／後 250，總 1000）；對方未更新到「天氣只加不減」版本，該場雙方天氣陣法修正會跟返舊版（包括舊減益），確保兩邊戰況一致；對方未更新到「隨機地圖同三軍指令」版本，該場雙方跟舊規則（平原自動接戰，無地形、無前進／站定／後退指令，指令掣會隱藏），確保兩邊戰況一致；對方係上一版（開戰前有地圖預覽、地形種類較多）時，該場雙方跟返舊地圖生成，確保兩邊戰況一致；對方未更新到「近戰接戰距離」版本，該場雙方跟返舊傷害模型（近戰接近途中已有部分傷害、遠程射程外仍有少量傷害），確保兩邊戰況一致；對方未更新到「左右移」版本，該場雙方跟舊規則（無左移／右移、左右掣隱藏、橫向位置唔影響接戰）；對方未更新到「天氣增益單一化／陣法分野」版本，該場雙方跟舊數值（舊陣法三圍同舊天氣增益，包括個別陣法額外天氣加成），選陣卡同戰報會標明同提示對方更新，重播舊記錄亦會跟舊數值重演。畫面會有提示，建議對方更新到最新版先用到總兵力 2000、速度 ×3、兵力分配、後排 +8%、天氣只加成陣法（同一類型只有一個增益）、18 陣新三圍分野、19 種隱藏事件、遠程新規則、隱藏地圖（入戰先揭曉、每場 0–2 種地形）、三軍五指令（連左右移）、近戰貼身先有傷害、完全俯視戰場同對戰一屏畫面。</li>
         <li><b>快速配對（陌生人）· 排位賽：</b>填暱稱撳「快速配對」入等候隊列，版面會顯示目前等候人數同已等時間；第二位玩家入隊就自動配對開房，之後同房號房一樣秘密揀陣、配兵、分配兵力同主將，雙方準備先開戰。等咗 <b>20 秒</b>未配到會提示繼續等定轉打電腦。配對要用同時有人在線先配到，無人時等候人數會顯示 0–1 人。</li>
         <li><b>排行榜（Elo）：</b>玩家身份跟裝置匿名登入綁定，暱稱可以改，分數跟身份走；起始 <b>1000 分</b>，K=32，贏強者加多啲、輸弱者扣多啲（例如同分贏 +16、輸 −16；1000 分贏 1200 分對手 +24）。<b>只計快速配對排位賽</b>，房號朋友房同打電腦唔計分；認輸／斷線判負照計。結算畫面顯示今場加減分同新分數，排行榜顯示頭 50 名同自己排名。分數由玩家裝置申報，防作弊只係基本功，排行榜當參考就好。</li>
         <li>對方斷線 20 秒未返嚟，判對方棄權（排位賽照計分）。</li>
@@ -1168,7 +1172,7 @@ body.gen-picker-open{overflow:hidden}
         </li>
         <li><b>上一場連線對戰重播：</b>每場連線對戰完結（包括認輸、斷線判負）會自動保存完整記錄到呢部裝置（日期、對手、勝負、雙方陣法／配兵／兵力分配／主將、天氣、地圖、雙方全部變陣同三軍指令），<b>只保留上一場</b>，新一場完結會覆蓋。喺「連線對戰」版面撳「重播上一場連線對戰」就可以用同一戰況完整重演：雙方變陣同指令按原時間自動發生，你唔可以操控，可以播放／暫停、切換重播速度（×1 原速／×2／×4）、重新播放或者退出；播完會顯示原結果。重播唔會影響戰績、「使用上一仗選擇」同連線房間（喺房入面時要離開房間先可以重播）。未有記錄時個掣會停用；記錄損壞或者版本唔支援會寫明，唔會出錯。</li>
       </ul>
-      <p>18 陣攻／守／機動三圍總點數全部相等（各 21 點），分別在於分佈性格：突破攻高、防守守高、機動機動高、包圍均衡偏攻、均衡三圍平均。機動唔係齋睇：機動每高於 7 一點，全軍傷害 +1.7%（側擊迂迴），每低一點 −1.7%，所以機動陣嘅高機動同防守陣嘅高防禦價值相若。</p>
+      <p>18 陣攻／守／機動三圍總點數全部相等（各 21 點），分別在於分佈性格：突破攻高、防守守高、機動機動高、包圍均衡偏攻；同類型四陣再分偏攻／偏守／偏機動／最均衡，兩個均衡陣就衡軛 8／8／5 偏攻守、天覆 6／6／9 偏機動。機動唔係齋睇：機動每高於 7 一點，全軍傷害 +1.7%（側擊迂迴），每低一點 −1.7%，所以機動陣嘅高機動同防守陣嘅高防禦價值相若。</p>
       <p>無必勝陣、無必勝分配、無必勝指令、無必勝地形：天氣適性、相剋關係、兵力分配、地形運用、三軍指令同變陣時機，加埋先決定勝負。</p>
     </div>
     <div class="modal-foot"><button type="button" class="btn-gold" id="helpClose">明白，返去選陣</button></div>
@@ -1211,32 +1215,56 @@ var BEATEN_BY = { "突破":"防守", "機動":"突破", "包圍":"機動", "防�
 /* 18 formations (鳥翔/地載/虎翼/線形 removed 2026-12-30).
    id = stable legacy index so old-version online opponents still map to the
    same formation; deleted ids 11/15/19/20 only occur in legacy battles.
-   Balance: every formation totals 21 (atk+def+mob), type averages equal;
-   character kept via distribution. Mob now deals damage too (see
-   divisionDamage), so a mob point is worth about an atk/def point. */
+   Balance (v18 spread, 2026-12-31): every formation totals 21
+   (atk+def+mob) and each type's atk/def/mob sums are unchanged from
+   the pre-v18 table, so type averages are identical -- only the
+   distribution inside each type is wider: one formation leans atk,
+   one def, one mob, one is the all-rounder (均衡： 衡軛 leans atk/def
+   8/8/5, 天覆 leans mob 6/6/9). Mob deals damage too (see
+   divisionDamage), so a mob point is worth about an atk/def point.
+   A pre-v18 online opponent / old replay mirrors the old table
+   (PRE_V18_FORMATIONS) on both sides. */
 /* id, name, type, atk, def, mob, shape, desc */
 var FORMATIONS = [
- [0,"魚鱗陣","防守",6,9,6,"scales","層層疊疊如魚鱗，中軍厚重，步步為營，難被衝散。"],
- [1,"鶴翼陣","包圍",8,6,7,"crane","兩翼如鶴翼展開，中軍稍後，合圍夾擊之勢。"],
- [2,"雁行陣","機動",7,6,8,"goose","如雁斜列而行，首尾呼應，轉向靈活，利於側擊。"],
- [3,"彎月陣","包圍",8,7,6,"crescent","陣形如彎月，兩端前伸，誘敵入凹處再兩面夾攻。"],
- [4,"鋒矢陣","突破",10,6,5,"arrow","前鋒如箭頭直指敵心，中央突破，勢不可擋，惟兩翼薄弱。"],
- [5,"衡軛陣","均衡",7,7,7,"yoke","前後兩列如衡軛相連，攻守兼備，穩紮穩打。"],
- [6,"長蛇陣","機動",9,5,7,"snake","一字長蛇，擊首尾應、擊尾首應，惟中段最弱，怕被截斷。"],
- [7,"方圓陣","防守",6,10,5,"round","外圓內方，密不透風，專守不攻，耗盡敵軍銳氣。"],
- [8,"斜線陣","機動",8,6,7,"diag","斜列一線，集中兵力攻敵一翼，以斜破正。"],
- [9,"鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，逐漸撕開缺口，後勁綿長。"],
- [10,"柱形陣","突破",9,7,5,"column","縱深如柱，波浪式輪番衝擊，衝擊力持久。"],
- [12,"大方陣","防守",6,10,5,"bigsquare","大軍方陣，堂堂正正，以勢壓人，移動遲緩。"],
- [13,"方陣","防守",7,9,5,"square","四面皆可迎敵，紀律嚴明，攻守一體。"],
- [14,"天覆陣","均衡",7,7,7,"canopy","如天幕覆蓋，四面張網，變化多端，攻守兼備。"],
- [16,"風揚陣","機動",8,5,8,"wind","如風揚塵，飄忽不定，忽聚忽散，令敵摸不著頭腦。"],
- [17,"雲垂陣","包圍",7,7,7,"cloud","如雲垂壓，層層疊疊，四面包抄，壓迫感十足。"],
- [18,"龍飛陣","突破",10,5,6,"dragon","如龍騰空，首尾翻騰，集中一點雷霆突破。"],
- [21,"蛇蟠陣","包圍",8,8,5,"coil","如蛇盤踞，首尾相連，內藏殺機，纏鬥不休。"]
+ [0,"魚鱗陣","防守",5,8,8,"scales","層層疊疊如魚鱗，防守陣入面最靈活，邊打邊移位補位，惟正面火力最弱。"],
+ [1,"鶴翼陣","包圍",8,5,8,"crane","兩翼如鶴翼展開，包圍陣入面機動最強，合圍夾擊快，惟陣身薄弱。"],
+ [2,"雁行陣","機動",6,5,10,"goose","如雁斜列而行，機動冠絕全場，轉向側擊最快，惟攻守都偏弱。"],
+ [3,"彎月陣","包圍",10,6,5,"crescent","陣形如彎月，誘敵入凹處再兩面夾攻，包圍陣入面殺傷最強，惟合圍較慢。"],
+ [4,"鋒矢陣","突破",12,5,4,"arrow","前鋒如箭頭直指敵心，全場攻擊最強，中央突破勢不可擋，惟兩翼薄弱、轉向最慢。"],
+ [5,"衡軛陣","均衡",8,8,5,"yoke","前後兩列如衡軛相連，均衡陣入面偏攻守，穩紮穩打正面硬碰，惟機動偏慢。"],
+ [6,"長蛇陣","機動",11,4,6,"snake","一字長蛇，機動陣入面攻擊最強，擊首尾應、擊尾首應，惟中段最弱、最怕被截斷。"],
+ [7,"方圓陣","防守",5,11,5,"round","外圓內方，密不透風，全場防禦最強，專守不攻，耗盡敵軍銳氣。"],
+ [8,"斜線陣","機動",8,8,5,"diag","斜列一線，集中兵力攻敵一翼，機動陣入面最硬淨，惟速度只屬中規中矩。"],
+ [9,"鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，突破陣入面最均衡，逐漸撕開缺口，後勁綿長。"],
+ [10,"柱形陣","突破",8,9,4,"column","縱深如柱，波浪式輪番衝擊，突破陣入面防禦最強、最持久，惟推進最慢。"],
+ [12,"大方陣","防守",8,10,3,"bigsquare","大軍方陣，堂堂正正，以勢壓人，防守陣入面攻守最強，惟移動全場最慢。"],
+ [13,"方陣","防守",7,9,5,"square","四面皆可迎敵，紀律嚴明，防守陣入面攻守最均衡，無明顯短板。"],
+ [14,"天覆陣","均衡",6,6,9,"canopy","如天幕覆蓋，四面張網，均衡陣入面偏機動，變化多端、調動最快，惟正面攻守偏弱。"],
+ [16,"風揚陣","機動",7,5,9,"wind","如風揚塵，飄忽不定，忽聚忽散，機動陣入面最均衡，攻守機動無明顯短板，令敵摸不著頭腦。"],
+ [17,"雲垂陣","包圍",6,8,7,"cloud","如雲垂壓，層層疊疊，四面包抄，包圍陣入面最均衡，壓迫感十足。"],
+ [18,"龍飛陣","突破",9,4,8,"dragon","如龍騰空，首尾翻騰，突破陣入面機動最強，集中一點雷霆突破，惟防禦最薄。"],
+ [21,"蛇蟠陣","包圍",7,9,5,"coil","如蛇盤踞，首尾相連，內藏殺機，包圍陣入面防禦最強，纏鬥不休。"]
 ].map(function(r){ return {id:r[0],name:r[1],type:r[2],atk:r[3],def:r[4],mob:r[5],shape:r[6],desc:r[7]}; });
 var FORMATION_BY_ID={};
 FORMATIONS.forEach(function(f){ FORMATION_BY_ID[f.id]=f; });
+/* Pre-v18 formation stats (narrower spread, both 均衡 at 7/7/7), used
+   only when an online opponent is on v<18 or replaying a pre-v18
+   record, so both clients simulate the identical battle. */
+var PRE_V18_FORMATIONS = [
+ [0,"魚鱗陣","防守",6,9,6,"scales","層層疊疊如魚鱗，中軍厚重，步步為營，難被衝散。"],[1,"鶴翼陣","包圍",8,6,7,"crane","兩翼如鶴翼展開，中軍稍後，合圍夾擊之勢。"],
+ [2,"雁行陣","機動",7,6,8,"goose","如雁斜列而行，首尾呼應，轉向靈活，利於側擊。"],[3,"彎月陣","包圍",8,7,6,"crescent","陣形如彎月，兩端前伸，誘敵入凹處再兩面夾攻。"],
+ [4,"鋒矢陣","突破",10,6,5,"arrow","前鋒如箭頭直指敵心，中央突破，勢不可擋，惟兩翼薄弱。"],[5,"衡軛陣","均衡",7,7,7,"yoke","前後兩列如衡軛相連，攻守兼備，穩紮穩打。"],
+ [6,"長蛇陣","機動",9,5,7,"snake","一字長蛇，擊首尾應、擊尾首應，惟中段最弱，怕被截斷。"],[7,"方圓陣","防守",6,10,5,"round","外圓內方，密不透風，專守不攻，耗盡敵軍銳氣。"],
+ [8,"斜線陣","機動",8,6,7,"diag","斜列一線，集中兵力攻敵一翼，以斜破正。"],[9,"鍥形陣","突破",9,6,6,"wedge","如楔子打入敵陣，逐漸撕開缺口，後勁綿長。"],
+ [10,"柱形陣","突破",9,7,5,"column","縱深如柱，波浪式輪番衝擊，衝擊力持久。"],[12,"大方陣","防守",6,10,5,"bigsquare","大軍方陣，堂堂正正，以勢壓人，移動遲緩。"],
+ [13,"方陣","防守",7,9,5,"square","四面皆可迎敵，紀律嚴明，攻守一體。"],[14,"天覆陣","均衡",7,7,7,"canopy","如天幕覆蓋，四面張網，變化多端，攻守兼備。"],
+ [16,"風揚陣","機動",8,5,8,"wind","如風揚塵，飄忽不定，忽聚忽散，令敵摸不著頭腦。"],[17,"雲垂陣","包圍",7,7,7,"cloud","如雲垂壓，層層疊疊，四面包抄，壓迫感十足。"],
+ [18,"龍飛陣","突破",10,5,6,"dragon","如龍騰空，首尾翻騰，集中一點雷霆突破。"],[21,"蛇蟠陣","包圍",8,8,5,"coil","如蛇盤踞，首尾相連，內藏殺機，纏鬥不休。"]
+].map(function(r){
+  return {id:r[0],name:r[1],type:r[2],atk:r[3],def:r[4],mob:r[5],shape:r[6],desc:r[7]||""};
+});
+var PRE_V18_FORMATION_BY_ID={};
+PRE_V18_FORMATIONS.forEach(function(f){ PRE_V18_FORMATION_BY_ID[f.id]=f; });
 /* deleted formation id -> same-type substitute (fallback only; legacy
    battles use the real old formation via LEGACY_FORMATIONS below) */
 var DELETED_FORMATION_SUB={11:8,15:7,19:1,20:16};
@@ -1267,40 +1295,60 @@ var LEGACY_WEATHER_MODS={
  storm:{typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":-.05,"機動":-.10},nameMod:{"天覆陣":.05,"地載陣":.05}}
 };
 
-/* Weather only buffs formations (v11, 2026-12-30): every negative
-   type/name modifier below was set to 0, positive bonuses kept exactly.
-   No weather debuffs any formation -- a formation with no bonus in this
-   weather simply gets +0%. Weather effects on TROOPS (troopWeatherMod:
-   rain weakens ranged, snow slows cavalry, etc.) are a separate system
-   and are unchanged. A pre-v11 online opponent mirrors the old mods
-   (PRE_V11_WEATHER_MODS, or LEGACY_WEATHER_MODS before v3) on both
-   sides so the deterministic simulations stay identical. */
+/* Weather only buffs formations (v11, 2026-12-30), and since v18
+   (2026-12-31) each weather gives a formation TYPE exactly one
+   bonus: all four formations of a type get the same value, with no
+   per-formation extra on top (the old nameMod stacking -- e.g.
+   大雨防守 +20% with 方圓/大方 extra +10% for +30% -- is deleted;
+   every such extra across all six weathers is gone, see
+   PRE_V18_WEATHER_MODS for the mirrored old table). No weather
+   debuffs any formation -- a formation whose type has no bonus in
+   this weather simply gets +0%. Weather effects on TROOPS
+   (troopWeatherMod: rain weakens ranged, snow slows cavalry, etc.)
+   are a separate system and are unchanged. A pre-v18 online
+   opponent mirrors the old stacked mods on both sides (pre-v11:
+   PRE_V11_WEATHER_MODS incl. debuffs; pre-v3: LEGACY_WEATHER_MODS)
+   so the deterministic simulations stay identical. */
 var WEATHERS = [
  {id:"sun",name:"晴空",desc:"萬里無雲，視野清晰，衝鋒與機動都暢通無阻。",
   typeMod:{"突破":.10,"機動":.05,"包圍":0,"防守":0,"均衡":0},
-  nameMod:{"龍飛陣":.05,"風揚陣":.05},
-  effects:[["突破陣 +10%","up"],["龍飛再 +5%","up"],["機動陣 +5%","up"],["風揚再 +5%","up"]]},
+  nameMod:{},
+  effects:[["突破陣 +10%","up"],["機動陣 +5%","up"]]},
  {id:"rain",name:"大雨",desc:"雨勢滂沱，地面泥濘，穩守者佔盡便宜。",
   typeMod:{"防守":.20,"均衡":.05,"包圍":0,"突破":0,"機動":0},
-  nameMod:{"方圓陣":.10,"大方陣":.10,"長蛇陣":0,"斜線陣":0,"鶴翼陣":0},
-  effects:[["防守陣 +20%","up"],["方圓／大方再 +10%","up"],["均衡陣 +5%","up"]]},
+  nameMod:{},
+  effects:[["防守陣 +20%","up"],["均衡陣 +5%","up"]]},
  {id:"wind",name:"狂風",desc:"狂風呼嘯，借風勢者如虎添翼。",
   typeMod:{"機動":.10,"包圍":.05,"突破":0,"均衡":0,"防守":0},
-  nameMod:{"風揚陣":.15,"鶴翼陣":.15,"雁行陣":0,"斜線陣":0,"長蛇陣":0},
-  effects:[["風揚 +25%","up"],["鶴翼 +20%","up"],["機動陣 +10%","up"],["包圍陣 +5%","up"]]},
+  nameMod:{},
+  effects:[["機動陣 +10%","up"],["包圍陣 +5%","up"]]},
  {id:"fog",name:"濃霧",desc:"濃霧鎖江，咫尺不辨，奇襲包圍如魚得水。",
   typeMod:{"包圍":.25,"均衡":.05,"防守":.05,"機動":0,"突破":0},
-  nameMod:{"蛇蟠陣":.10,"雲垂陣":.10,"彎月陣":.10,"鋒矢陣":0,"柱形陣":0},
-  effects:[["包圍陣 +25%","up"],["蛇蟠／雲垂／彎月再 +10%","up"],["均衡／防守陣 +5%","up"]]},
+  nameMod:{},
+  effects:[["包圍陣 +25%","up"],["均衡／防守陣 +5%","up"]]},
  {id:"snow",name:"飛雪",desc:"大雪紛飛，寒風刺骨，厚重方陣巋然不動。",
   typeMod:{"防守":.20,"均衡":.05,"包圍":0,"突破":0,"機動":0},
-  nameMod:{"方陣":.10,"大方陣":.10,"風揚陣":0,"雁行陣":0},
-  effects:[["防守陣 +20%","up"],["方陣／大方陣再 +10%","up"],["均衡陣 +5%","up"]]},
+  nameMod:{},
+  effects:[["防守陣 +20%","up"],["均衡陣 +5%","up"]]},
  {id:"storm",name:"雷雨",desc:"雷聲隆隆，軍心浮動。士氣隨雷聲起伏，均衡穩重之陣最得天時。",
   typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":0,"機動":0},
-  nameMod:{"天覆陣":.05,"衡軛陣":.05},
-  effects:[["均衡陣 +15%","up"],["天覆／衡軛再 +5%","up"],["包圍陣 +5%","up"],["每約 16 秒隨機一方士氣 ±6",""]]}
+  nameMod:{},
+  effects:[["均衡陣 +15%","up"],["包圍陣 +5%","up"],["每約 16 秒隨機一方士氣 ±6",""]]}
 ];
+/* pre-v18 weather formation mods (v11-v17): type bonus plus a
+   per-formation extra for named formations. Mirrored only when an
+   online opponent is on v11-v17 (see weatherMod), or replaying a
+   record from those versions. Deleted extras: 晴空龍飛/風揚 +5%,
+   大雨方圓/大方 +10%, 狂風風揚/鶴翼 +15%, 濃霧蛇蟠/雲垂/彎月 +10%,
+   飛雪方陣/大方 +10%, 雷雨天覆/衡軛 +5%. */
+var PRE_V18_WEATHER_MODS={
+ sun:{typeMod:{"突破":.10,"機動":.05,"包圍":0,"防守":0,"均衡":0},nameMod:{"龍飛陣":.05,"風揚陣":.05}},
+ rain:{typeMod:{"防守":.20,"均衡":.05,"包圍":0,"突破":0,"機動":0},nameMod:{"方圓陣":.10,"大方陣":.10}},
+ wind:{typeMod:{"機動":.10,"包圍":.05,"突破":0,"均衡":0,"防守":0},nameMod:{"風揚陣":.15,"鶴翼陣":.15}},
+ fog:{typeMod:{"包圍":.25,"均衡":.05,"防守":.05,"機動":0,"突破":0},nameMod:{"蛇蟠陣":.10,"雲垂陣":.10,"彎月陣":.10}},
+ snow:{typeMod:{"防守":.20,"均衡":.05,"包圍":0,"突破":0,"機動":0},nameMod:{"方陣":.10,"大方陣":.10}},
+ storm:{typeMod:{"均衡":.15,"包圍":.05,"防守":0,"突破":0,"機動":0},nameMod:{"天覆陣":.05,"衡軛陣":.05}}
+};
 /* pre-v11 weather formation mods (v3-v10), including the old debuffs,
    mirrored only when an online opponent is on v<11 (see weatherMod) */
 var PRE_V11_WEATHER_MODS={
@@ -1470,6 +1518,15 @@ var TROOPS = [
 ];
 var TROOP_BY_ID={};
 TROOPS.forEach(function(t){ TROOP_BY_ID[t.id]=t; });
+/* troop picker grouping (2026-12-31): 步兵 / 長兵器兵 / 騎兵 / 遠攻兵,
+   all 13 troops exactly once; the same picker serves single-player
+   and online deployment */
+var TROOP_GROUPS=[
+ {name:"步兵",note:"近身肉搏 · 守線抗箭",ids:["shield","heavyInf","lightInf","hook"]},
+ {name:"長兵器兵",note:"長兵接戰 · 克騎兵",ids:["halberd","longSpear","spear"]},
+ {name:"騎兵",note:"衝鋒繞襲 · 機動最強",ids:["heavyCav","lightCav"]},
+ {name:"遠攻兵",note:"遠程火力 · 怕近身",ids:["bow","longbow","crossbow","catapult"]}
+];
 function troopById(id){ return TROOP_BY_ID[id]||null; }
 function isRanged(t){ return t.cat==="ranged"||t.cat==="siege"; }
 /* v7 ranged rebalance (2026-12-30): bow 7->9, longbow 8->10, crossbow
@@ -1660,6 +1717,7 @@ function shapePoints(kind){
   return p;
 }
 FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
+PRE_V18_FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
 LEGACY_FORMATIONS.forEach(function(f){ f.points = shapePoints(f.shape); });
 
 function shapeSVG(f,color,size){
@@ -1678,22 +1736,36 @@ function esc(t){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
-function formationById(id,legacy){
+function formationById(id,legacy,legacyBalance){
   if(typeof id!=="number"||Math.floor(id)!==id) return null;
   if(legacy) return LEGACY_FORMATION_BY_ID[id]||null;
+  if(legacyBalance&&PRE_V18_FORMATION_BY_ID[id]) return PRE_V18_FORMATION_BY_ID[id];
   if(FORMATION_BY_ID[id]) return FORMATION_BY_ID[id];
   var sub=DELETED_FORMATION_SUB[id];
-  return sub!=null?FORMATION_BY_ID[sub]:null;
+  return sub!=null?(legacyBalance?PRE_V18_FORMATION_BY_ID[sub]:FORMATION_BY_ID[sub]):null;
 }
 /* legacyStats: pre-v3 opponent (old 22 formations + old weather).
    legacyWeather: pre-v11 opponent (old weather formation debuffs).
-   New battles: weather only buffs formations, never below 0. */
-function weatherMod(f,w,legacyStats,legacyWeather){
-  var mods=legacyStats?(LEGACY_WEATHER_MODS[w.id]||w)
-    :(legacyWeather?(PRE_V11_WEATHER_MODS[w.id]||w):w);
-  var m = (mods.typeMod[f.type]||0) + (mods.nameMod[f.name]||0);
+   legacyBalance: pre-v18 opponent / replay (old formation stats +
+   old per-formation weather extras stacked on the type bonus).
+   New battles: one bonus per formation type, never below 0. */
+function weatherModsFor(w,legacyStats,legacyWeather,legacyBalance){
+  if(legacyStats) return LEGACY_WEATHER_MODS[w.id]||w;
+  if(legacyWeather) return PRE_V11_WEATHER_MODS[w.id]||w;
+  if(legacyBalance) return PRE_V18_WEATHER_MODS[w.id]||w;
+  return w;
+}
+function weatherMod(f,w,legacyStats,legacyWeather,legacyBalance){
+  var mods=weatherModsFor(w,legacyStats,legacyWeather,legacyBalance);
+  var m = (mods.typeMod[f.type]||0) + ((mods.nameMod&&mods.nameMod[f.name])||0);
   if(!legacyStats&&!legacyWeather) return Math.max(0, Math.min(0.3, m));
   return Math.max(-0.3, Math.min(0.3, m));
+}
+/* per-formation weather extra: always 0 under the v18 unified
+   rules; only legacy battles (pre-v18 mirror) can return non-zero */
+function weatherNameMod(f,w,b){
+  var mods=weatherModsFor(w,b&&b.legacyStats,b&&b.legacyWeather,b&&b.legacyBalance);
+  return (mods.nameMod&&mods.nameMod[f.name])||0;
 }
 function counterFactor(att,def){
   if(BEATS[att.type]===def.type) return 1.25;
@@ -1712,7 +1784,7 @@ function counterFactorSides(att,def){
   return counterFactor(att.form,def.form);
 }
 function sideWeatherMod(side,b){
-  return side.noFormation?0:weatherMod(side.form,state.weather,b&&b.legacyStats,b&&b.legacyWeather);
+  return side.noFormation?0:weatherMod(side.form,state.weather,b&&b.legacyStats,b&&b.legacyWeather,b&&b.legacyBalance);
 }
 function formAtkOf(side){ return side.noFormation?0:side.form.atk; }
 function formDefOf(side){ return side.noFormation?0:side.form.def; }
@@ -1806,7 +1878,7 @@ var DIV_START_Z=[0.32,0.24,0.16];
 var TERR_NAMES={plain:"平原",river:"河流",bridge:"橋上",ford:"淺灘",hill:"高地",forest:"森林",rocks:"亂石"};
 var TERR_EFFECT_TEXT={
   river:"<b>河流</b> 渡河減速45%（騎兵55%）、受傷+18%（騎兵+25%）、攻擊−10%；橋上無懲罰，淺灘減速25%、受傷+8%",
-  hill:"<b>高地</b> 攻擊+10%、受傷−10%、遠程攻擊再+8%；行軍減速15%",
+  hill:"<b>高地</b> 攻擊+10%、受傷−10%、遠程攻擊額外+8%；行軍減速15%",
   forest:"<b>森林</b> 受傷−14%、抗遠程再−16%；林內遠程攻擊−18%、騎兵攻擊−15%兼減速35%",
   rocks:"<b>亂石</b> 掩護受傷−10%；行軍減速35%、騎兵攻擊−12%",
   plain:"<b>平原</b> 無地形修正，陣法同兵種正面交鋒"
@@ -2439,11 +2511,11 @@ function renderRecord(){
 
 /* ================= formation cards ================= */
 function statHTML(label,val,cls){
-  return '<div>'+label+' <b>'+val+'</b><div class="bar"><div class="fill '+cls+'" style="width:'+(val*10)+'%"></div></div></div>';
+  return '<div>'+label+' <b>'+val+'</b><div class="bar"><div class="fill '+cls+'" style="width:'+Math.min(100,val*10)+'%"></div></div></div>';
 }
 function cardHTML(f,opts){
   opts = opts||{};
-  var m = weatherMod(f,state.weather,opts.legacyStats,opts.legacyWeather);
+  var m = weatherMod(f,state.weather,opts.legacyStats,opts.legacyWeather,opts.legacyBalance);
   /* new rules: only a bonus or no effect; a negative can only appear
      in a legacy-weather online battle vs a pre-v11 opponent */
   var wxCls = m>0.005?"wx-up":(m<-0.005?"wx-down":"wx-flat");
@@ -2483,6 +2555,17 @@ function renderSelectedFormationTag(){
   tag.textContent="已選："+f.name+"（"+f.type+"陣）"+(f.type!==state.filter?" · 撳「"+f.type+"陣」查看":"");
   tag.className="fp-selected has";
 }
+/* online opponent on a pre-v18 client: this battle will mirror the
+   old formation stats + old stacked weather extras on both sides,
+   so the picking cards show those old values too */
+function onlineLegacyBalance(){
+  if(typeof OL==="undefined"||OL.mode!=="online"||!OL.code) return false;
+  var opp=olOpponent();
+  return !!(opp&&!(opp.v>=18));
+}
+function displayFormation(f){
+  return onlineLegacyBalance()?(PRE_V18_FORMATION_BY_ID[f.id]||f):f;
+}
 function renderGrid(){
   renderSelectedFormationTag();
   var grid = $("formationGrid");
@@ -2492,7 +2575,10 @@ function renderGrid(){
     var b = document.createElement("button");
     b.type="button"; b.className="card"+(state.selected===f?" selected":"");
     b.setAttribute("aria-pressed", state.selected===f?"true":"false");
-    b.innerHTML = cardHTML(f,{noFormation:!allocHasFormation(state.selectedAlloc)});
+    b.innerHTML = cardHTML(displayFormation(f),{noFormation:!allocHasFormation(state.selectedAlloc),
+      legacyBalance:onlineLegacyBalance(),
+      legacyWeather:onlineLegacyBalance()&&!!(olOpponent()&&!(olOpponent().v>=11)),
+      legacyStats:onlineLegacyBalance()&&!!(olOpponent()&&!(olOpponent().v>=3))});
     b.addEventListener("click",function(){
       state.selected=f;
       if(!state.troopsCustom) state.selectedTroops=recommendedTroops(f);
@@ -2514,10 +2600,14 @@ function renderSelInfo(){
       $("selInfo").textContent=(OL.code?"揀一個陣，再撳「準備好」。":"開房或入房後先揀陣。")+oppTxt+" · "+genSelText();
       btn.disabled=true; return;
     }
-    var mm=weatherMod(f,state.weather);
+    var oppLegacy=onlineLegacyBalance();
+    var df=displayFormation(f);
+    var mm=weatherMod(df,state.weather,!!(opp&&!(opp.v>=3)),!!(opp&&!(opp.v>=11)),oppLegacy);
     var noForm=!allocHasFormation(state.selectedAlloc);
     $("selInfo").innerHTML="已選 <b>"+f.name+"</b>（"+f.type+"）· "
-      +(noForm?"<b>無陣法</b>（無陣法增益）":(mm>0.005?state.weather.name+"天氣加成 "+pct(mm):state.weather.name+"天氣無影響"))
+      +(noForm?"<b>無陣法</b>（無陣法增益）":(mm>0.005?state.weather.name+"天氣加成 "+pct(mm):state.weather.name+"天氣無影響")
+        +" · 攻 "+df.atk+" 守 "+df.def+" 機動 "+df.mob
+        +(oppLegacy?" · <b>對方舊版，今場跟舊三圍同舊天氣增益</b>":""))
       +(OL.ready?" · <b>你已準備</b>，等對方":"")+oppTxt
       +'<br><span class="sel-troops">'+troopSummary(state.selectedTroops)+' · 分配 '+allocSummary(state.selectedAlloc)+' · '+genSelText()+'</span>';
     btn.disabled=!OL.code;
@@ -2658,7 +2748,14 @@ function openTroopPicker(posIndex){
     +(allocArray(state.selectedAlloc)[posIndex]<ALLOC_MIN_FORMATION?"<b>注意：呢排少於 200 人，全軍視為無陣法，無陣法增益。</b>":"")
     +"遠程兵種被近戰貼身更易被殺（受傷約 +40%），近戰首次殺入遠程所在軍更必定觸發「成功突破」，唔好俾近戰貼身。";
   var grid=$("troopGrid"); grid.innerHTML="";
-  TROOPS.forEach(function(troop){
+  TROOP_GROUPS.forEach(function(group){
+   var head=document.createElement("div");
+   head.className="troop-group-head";
+   head.innerHTML='<span class="tg-name">'+group.name+'</span>'
+     +'<span class="tg-note">'+group.note+'（'+group.ids.length+' 種）</span>';
+   grid.appendChild(head);
+   group.ids.forEach(function(tid){
+    var troop=TROOP_BY_ID[tid];
     var b=document.createElement("button");
     b.type="button";
     b.className="troop-card"+(troop.id===current?" selected":"");
@@ -2676,6 +2773,7 @@ function openTroopPicker(posIndex){
       if(OL.mode==="online"&&OL.code&&OL.ready) olSetReady(false);
     });
     grid.appendChild(b);
+   });
   });
   $("troopModal").classList.remove("hidden");
 }
@@ -3661,7 +3759,7 @@ function validateReplayRecord(rec){
   var sidesOk=["player","enemy"].every(function(k){
     var side=rec[k];
     if(!side||typeof side!=="object") return false;
-    if(!formationById(side.formation,!!rec.flags.legacyStats)) return false;
+    if(!formationById(side.formation,!!rec.flags.legacyStats,!!rec.flags.legacyBalance)) return false;
     if(!side.troops||!POSITIONS.every(function(pos){return !!TROOP_BY_ID[side.troops[pos.key]];})) return false;
     if(!validAlloc(side.alloc)&&!rec.flags.legacyAlloc) return false;
     if(side.general!=null){
@@ -3678,7 +3776,7 @@ function validateReplayRecord(rec){
     if(e.side!=="player"&&e.side!=="enemy") return false;
     if(!replayIsNum(e.atMs)||e.atMs<0||e.atMs>3600000) return false;
     if(e.type==="change")
-      return !!formationById(e.formation,!!rec.flags.legacyStats)
+      return !!formationById(e.formation,!!rec.flags.legacyStats,!!rec.flags.legacyBalance)
         &&(e.cooldownUntil==null||replayIsNum(e.cooldownUntil));
     if(e.type==="order")
       return (e.div===0||e.div===1||e.div===2)
@@ -3796,8 +3894,12 @@ function startReplay(rec,keepSession){
     online:true, replay:true, replayRecord:rec, replayEvents:rec.events,
     replaySpeed:REPLAY_SESSION.speed,
     role:rec.role, weather:weatherById(rec.weather), seed:rec.seed,
-    playerForm:formationById(rec.player.formation,!!flags.legacyStats),
-    enemyForm:formationById(rec.enemy.formation,!!flags.legacyStats),
+    playerForm:formationById(rec.player.formation,!!flags.legacyStats,
+      flags.legacyBalance!=null?!!flags.legacyBalance
+        :(typeof rec.protocolVersion==="number"&&rec.protocolVersion<18)),
+    enemyForm:formationById(rec.enemy.formation,!!flags.legacyStats,
+      flags.legacyBalance!=null?!!flags.legacyBalance
+        :(typeof rec.protocolVersion==="number"&&rec.protocolVersion<18)),
     playerTroops:rec.player.troops, enemyTroops:rec.enemy.troops,
     playerAlloc:rec.player.alloc, enemyAlloc:rec.enemy.alloc,
     /* stored star levels are part of the record: honour them exactly
@@ -3809,7 +3911,12 @@ function startReplay(rec,keepSession){
     oldChangeTiming:!!flags.oldChangeTiming, legacyEvents:!!flags.legacyEvents,
     legacyRanged:!!flags.legacyRanged, oldEventRules:!!flags.oldEventRules,
     legacyTroops:!!flags.legacyTroops, legacyAlloc:!!flags.legacyAlloc,
-    legacyWeather:!!flags.legacyWeather, legacyTerrain:!!flags.legacyTerrain,
+    legacyWeather:!!flags.legacyWeather,
+    /* records before v18 have no legacyBalance flag: those battles
+       ran the old stats + stacked weather extras, replay them so */
+    legacyBalance:flags.legacyBalance!=null?!!flags.legacyBalance
+      :(typeof rec.protocolVersion==="number"&&rec.protocolVersion<18),
+    legacyTerrain:!!flags.legacyTerrain,
     legacyMapV12:!!flags.legacyMapV12, legacyContact:!!flags.legacyContact,
     /* records written before v16 have no legacyReacquire flag: those
        battles ran the old movement, so replay them that way */
@@ -4191,6 +4298,9 @@ function startBattle(opts){
     legacyChange:!!opts.legacyChange, legacyStats:!!opts.legacyStats,
     /* pre-v11 opponent: old weather formation mods incl. debuffs */
     legacyWeather:!!opts.legacyWeather,
+    /* pre-v18 opponent / replay: old formation stats + old stacked
+       per-formation weather extras on both sides */
+    legacyBalance:!!opts.legacyBalance,
     oldChangeTiming:!!opts.oldChangeTiming,
     /* pre-v6 opponent: no hidden events, old ranged matchup (see
        maybeHiddenEvents / divisionDamage) */
@@ -4247,7 +4357,7 @@ function startBattle(opts){
         oldChangeTiming:b.oldChangeTiming, legacyEvents:b.legacyEvents,
         legacyRanged:b.legacyRanged, oldEventRules:b.oldEventRules,
         legacyTroops:b.legacyTroops, legacyAlloc:b.legacyAlloc,
-        legacyWeather:b.legacyWeather, legacyTerrain:b.legacyTerrain,
+        legacyWeather:b.legacyWeather, legacyBalance:b.legacyBalance, legacyTerrain:b.legacyTerrain,
         legacyMapV12:b.legacyMapV12, legacyContact:b.legacyContact,
         legacyReacquire:b.legacyReacquire, legacyLateral:b.legacyLateral,
         legacyStars:!!opts.legacyStars, generalsDisabled:!!opts.generalsDisabled
@@ -4263,7 +4373,7 @@ function startBattle(opts){
     opts.replayEvents.forEach(function(e){
       var side=e.side==="player"?b.player:b.enemy;
       if(e.type==="change"){
-        var form=formationById(e.formation,b.legacyStats);
+        var form=formationById(e.formation,b.legacyStats,b.legacyBalance);
         if(form) b.pendingChanges.push({side:side,form:form,atMs:e.atMs,
           cooldownUntil:(e.cooldownUntil!=null?e.cooldownUntil
             :e.atMs/1000-onlineChangeLeadBattle(b)+battleCooldownBattle(b))});
@@ -4348,7 +4458,8 @@ function startBattle(opts){
   if(opts.generalsDisabledNote) logMsg(opts.generalsDisabledNote,"bad");
   if(opts.oldGeneralStarsNote) logMsg(opts.oldGeneralStarsNote,"bad");
   if(b.legacyStats) logMsg("對方版本較舊（18 陣更新之前），今場雙方用<b>舊陣法屬性同舊天氣適性</b>，確保兩邊戰況一致。請對方更新到最新版，先用到新平衡。","bad");
-  else if(b.legacyWeather) logMsg("對方版本較舊（天氣只加不減更新之前），今場雙方天氣陣法修正跟<b>舊版</b>（包括舊減益），確保兩邊戰況一致。請對方更新到最新版，先用到天氣只會加成陣法、唔會削弱。","bad");
+  else if(b.legacyWeather) logMsg("對方版本較舊（天氣只加不減更新之前），今場雙方陣法三圍同天氣陣法修正跟<b>舊版</b>（包括舊減益同個別陣額外加成），確保兩邊戰況一致。請對方更新到最新版，先用到天氣只會加成陣法、唔會削弱。","bad");
+  else if(b.legacyBalance) logMsg("對方版本較舊（天氣增益單一化／陣法分野更新之前），今場雙方跟<b>舊數值</b>：舊陣法三圍同舊天氣增益（包括個別陣法額外天氣加成），確保兩邊戰況一致。請對方更新到最新版，先用到同一類型陣法只有一個天氣增益同新三圍分野。","bad");
   if(b.legacyChange) logMsg("對方版本較舊（只識一次變陣），今場雙方跟<b>舊規則</b>：每人一次變陣，變陣後防禦大減。請對方更新到最新版，先用到無限變陣。","bad");
   else if(b.oldChangeTiming) logMsg("對方版本較舊（15 秒冷卻更新之前），今場雙方跟<b>舊變陣時間</b>：無限次，每次確認後冷卻 "+OLD_CHANGE_COOLDOWN_REAL+" 秒、停攻 "+OLD_STOP_ATTACK_REAL+" 秒，確保兩邊戰況一致。請對方更新到最新版，先用到冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒。","bad");
   else logMsg("變陣規則：<b>無限次</b>，每次確認後冷卻 "+CHANGE_COOLDOWN_REAL+" 秒、停攻 "+STOP_ATTACK_REAL+" 秒（防守照常）。");
@@ -4901,13 +5012,14 @@ function evCandidates(b,side,foe){
      &&(t-side.evMoralePendingAt<16
         ||(side.morale>=80&&side.troops>=foe.troops*0.95&&foe.troops<=820*S)))
     list.push({id:"momentum",name:"一鼓作氣",weight:2});
-  /* 天時相助： weather strongly favours this formation (bonus >=15%;
-     weather never debuffs formations now, and no formation newly
-     crosses this threshold -- the eligible set is unchanged) AND the
-     general can read it （智謀 88+ / 狡詐/謹慎） or the named formation
-     itself is weather-blessed */
+  /* 天時相助： weather strongly favours this formation type
+     (unified type bonus >=15%: 大雨/飛雪防守 +20%, 濃霧包圍 +25%,
+     雷雨均衡 +15%; 晴空/狂風 top out at +10% and never qualify)
+     AND the general can read it （智謀 88+ / 狡詐/謹慎）. Legacy
+     pre-v18 battles keep the old alternative: a named formation
+     with a per-formation weather extra also qualifies. */
   if(t>10&&side.troops>250*S&&sideWeatherMod(side,b)>=0.15
-     &&((state.weather.nameMod[side.form.name]||0)>0
+     &&(weatherNameMod(side.form,state.weather,b)>0
         ||(side.general&&(evWisdom(side)>=88||pers==="cunning"||pers==="cautious"))))
     list.push({id:"weather",name:"天時相助",weight:1.4});
   return list.filter(function(c){ return c.id!==side.evLastId; });
@@ -4991,7 +5103,7 @@ function evCandidatesOld(b,side,foe){
     list.push({id:"flank",name:"騎兵繞襲",weight:2.6});
   if(side.general&&side.troops<foe.troops*0.88&&side.troops>160)
     list.push({id:"general",name:"主將奮戰",weight:3});
-  if(t>6&&weatherMod(side.form,state.weather,b.legacyStats,b.legacyWeather)>=0.15)
+  if(t>6&&weatherMod(side.form,state.weather,b.legacyStats,b.legacyWeather,b.legacyBalance)>=0.15)
     list.push({id:"weather",name:"天時相助",weight:1.8});
   return list.filter(function(c){ return c.id!==side.evLastId; });
 }
@@ -5961,13 +6073,14 @@ function renderChangeTabs(){
 function renderChangeGrid(){
   var b=state.battle; if(!b)return;
   var grid=$("changeGrid"); grid.innerHTML="";
-  FORMATIONS.filter(function(f){return f.type===changeTab;}).forEach(function(f){
+  var changeList=b.legacyBalance&&!b.legacyStats?PRE_V18_FORMATIONS:FORMATIONS;
+  changeList.filter(function(f){return f.type===changeTab;}).forEach(function(f){
     var btn=document.createElement("button");
     btn.type="button";
     var isCurrent=f.id===b.player.form.id;
     btn.className="card"+(isCurrent?" current":"");
     btn.disabled=isCurrent;
-    btn.innerHTML=cardHTML(f,{predictAgainst:b.enemy.form,legacyStats:b.legacyStats,legacyWeather:b.legacyWeather,noFormation:b.player.noFormation,predictNoFormation:b.enemy.noFormation})
+    btn.innerHTML=cardHTML(f,{predictAgainst:b.enemy.form,legacyStats:b.legacyStats,legacyWeather:b.legacyWeather,legacyBalance:b.legacyBalance,noFormation:b.player.noFormation,predictNoFormation:b.enemy.noFormation})
       +(isCurrent?'<div class="counter">使用中</div>':"");
     btn.addEventListener("click",function(){ doPlayerChange(f); });
     grid.appendChild(btn);
@@ -6009,7 +6122,7 @@ function syncPauseBtn(){
 }
 function doPlayerChange(f){
   var b=state.battle; if(!canPlayerChange(b))return;
-  if(b.legacyStats) f=formationById(f.id,true)||f;
+  if(b.legacyStats||b.legacyBalance) f=formationById(f.id,b.legacyStats,b.legacyBalance)||f;
   $("changeModal").classList.add("hidden");
   if(b.online){
     /* schedule ahead (2 real-s sync lead = 6 battle-s at 3x, 4 at
@@ -6910,8 +7023,14 @@ var FIREBASE_CONFIG = {
    sampled at the division's actual x. A pre-v17 opponent mirrors the
    old centred rules on both sides (legacyLateral, buttons hidden);
    left/right orders sync through the same orders/<seq> channel and
-   replay records carry them as order events. */
-var OL_VERSION=17;
+   replay records carry them as order events.
+   v18: weather formation bonus unified per type (per-formation
+   extras deleted) + wider atk/def/mob spread inside each type
+   (every formation still totals 21). A pre-v18 opponent mirrors
+   the old stats and old stacked weather extras on both sides
+   (legacyBalance) and is prompted to update; pre-v18 replay
+   records re-run on the old values. */
+var OL_VERSION=18;
 var OL = {
   mode:"single", db:null, uid:null, authPromise:null,
   code:null, role:null, roomRef:null, room:null, ready:false,
@@ -7193,6 +7312,7 @@ function olOnRoom(snap){
     if($("battleScreen").classList.contains("hidden")) renderGrid();
   }
   renderOnlinePanel();
+  if($("battleScreen").classList.contains("hidden")) renderGrid();
   renderSelInfo();
   olWatchOpponentPresence(room);
 
@@ -7283,7 +7403,7 @@ function olScheduleBattleStart(room){
 function olStartOnlineBattle(room){
   if(!OL.code) return;
   var me=room[OL.role], opp=room[olOtherRole()];
-  if(!me||!opp||!formationById(me.formation,!(opp.v>=3))||!formationById(opp.formation,!(opp.v>=3))){
+  if(!me||!opp||!formationById(me.formation,!(opp.v>=3),!(opp.v>=18))||!formationById(opp.formation,!(opp.v>=3),!(opp.v>=18))){
     olError("開戰資料不齊（陣法未齊），請離開房間重新開房。");
     return;
   }
@@ -7365,6 +7485,11 @@ function olStartOnlineBattle(room){
   /* Opponents before v17 have no lateral left/right movement; mirror
      centred divisions with no lateral combat factors on BOTH sides. */
   var oppLegacyLateral=!(opp.v>=17);
+  /* Opponents before v18 use the old formation stats and the old
+     stacked weather extras (type bonus + per-formation extra);
+     mirror those values on BOTH sides so simulations stay identical,
+     and prompt them to update (battle log + picking cards). */
+  var oppLegacyBalance=!(opp.v>=18);
   var playerGeneral=oppOldVersion?null:resolveGeneral(me.general,!oppFreeRoster);
   var enemyGeneral=oppOldVersion?null:resolveGeneral(opp.general,!oppFreeRoster);
   var roomRatings=(room.ratings&&typeof room.ratings==="object")?room.ratings:{};
@@ -7389,15 +7514,16 @@ function olStartOnlineBattle(room){
     legacyWeather:oppLegacyWeather, legacyTerrain:oppLegacyTerrain,
     legacyMapV12:oppLegacyMapV12, legacyContact:oppLegacyContact,
     legacyReacquire:oppLegacyReacquire, legacyLateral:oppLegacyLateral,
+    legacyBalance:oppLegacyBalance,
     legacyStars:oppLegacyStars, generalsDisabled:oppOldVersion,
     protocolVersion:OL_VERSION, opponentVersion:(typeof opp.v==="number"?opp.v:0),
     playerAlloc:normalizeAlloc(me.alloc), enemyAlloc:normalizeAlloc(opp.alloc),
     weather:weatherById(room.weather), seed:room.seed,
-    playerForm:formationById(me.formation,oppLegacyStats),
-    enemyForm:formationById(opp.formation,oppLegacyStats),
+    playerForm:formationById(me.formation,oppLegacyStats,oppLegacyBalance),
+    enemyForm:formationById(opp.formation,oppLegacyStats,oppLegacyBalance),
     /* old rooms without troops fall back to recommended deployment */
-    playerTroops:normalizeTroops(me.troops,formationById(me.formation,oppLegacyStats)),
-    enemyTroops:normalizeTroops(opp.troops,formationById(opp.formation,oppLegacyStats)),
+    playerTroops:normalizeTroops(me.troops,formationById(me.formation,oppLegacyStats,oppLegacyBalance)),
+    enemyTroops:normalizeTroops(opp.troops,formationById(opp.formation,oppLegacyStats,oppLegacyBalance)),
     playerName:String(me.name||"我軍").slice(0,24), enemyName:String(opp.name||"對手").slice(0,24)
   });
   if(OL.room){ olMaybeQueueRemoteChange(OL.room); olMaybeQueueRemoteOrders(OL.room); }
@@ -7444,7 +7570,7 @@ function olMaybeQueueRemoteChange(room){
   events.forEach(function(e){
     if(!isFinite(e.seq)||e.seq<=b.remoteSeqSeen||e.seq>500) return;
     b.remoteSeqSeen=e.seq; /* consume even if invalid: never reprocess */
-    var form=formationById(e.formation,b.legacyStats);
+    var form=formationById(e.formation,b.legacyStats,b.legacyBalance);
     var atMs=(typeof e.atBattleMs==="number"&&isFinite(e.atBattleMs))?e.atBattleMs:-1;
     if(!form||atMs<0||atMs>b.time*1000+120000) return;
     if(b.legacyChange){
