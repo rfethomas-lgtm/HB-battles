@@ -1101,7 +1101,7 @@ body.gen-picker-open{overflow:hidden}
         <li><b>快速配對（陌生人）· 排位賽：</b>填暱稱撳「快速配對」入等候隊列，版面會顯示目前等候人數同已等時間；第二位玩家入隊就自動配對開房，之後同房號房一樣秘密揀陣、配兵、分配兵力同主將，雙方準備先開戰。等咗 <b>20 秒</b>未配到會提示繼續等定轉打電腦。配對要用同時有人在線先配到，無人時等候人數會顯示 0–1 人。</li>
         <li><b>排行榜（Elo）：</b>玩家身份跟裝置匿名登入綁定，暱稱可以改，分數跟身份走；起始 <b>1000 分</b>，K=32，贏強者加多啲、輸弱者扣多啲（例如同分贏 +16、輸 −16；1000 分贏 1200 分對手 +24）。<b>只計快速配對排位賽</b>，房號朋友房同打電腦唔計分；認輸／斷線判負照計。結算畫面顯示今場加減分同新分數，排行榜顯示頭 50 名同自己排名。分數由玩家裝置申報，防作弊只係基本功，排行榜當參考就好。</li>
         <li>對方斷線 20 秒未返嚟，判對方棄權（排位賽照計分）。</li>
-        <li><b>管理員注意（Firebase 規則）：</b>快速配對同排行榜要用新嘅 Realtime Database 規則，未更新之前會顯示「配對／排行榜未啟用」，房號對戰不受影響。去 Firebase Console → Realtime Database → Rules，貼上下面完整規則再 Publish：
+        <li><b>管理員注意（Firebase 規則）：</b>快速配對同排行榜要用下面最新版 Realtime Database 規則；未更新／用緊舊版規則會顯示未啟用同實際錯誤碼（舊版規則嘅 $other 寫法會擋住 queue／players／leaderboard 寫入，之前貼過舊版都要重新貼下面新版再 Publish），房號對戰不受影響。去 Firebase Console → Realtime Database → Rules，貼上下面完整規則再 Publish：
           <details><summary>完整 Firebase 規則 JSON（撳開複製）</summary>
           <pre style="white-space:pre-wrap;word-break:break-all;font-size:11.5px;line-height:1.5;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:10px">{
   "rules": {
@@ -1113,6 +1113,10 @@ body.gen-picker-open{overflow:hidden}
       "$uid": {
         ".write": "auth != null &amp;&amp; (auth.uid === $uid || (data.exists() &amp;&amp; !data.hasChild('match') &amp;&amp; newData.hasChild('match') &amp;&amp; newData.child('match/by').val() === auth.uid &amp;&amp; newData.child('name').val() === data.child('name').val() &amp;&amp; newData.child('joinedAt').val() === data.child('joinedAt').val() &amp;&amp; newData.child('seenAt').val() === data.child('seenAt').val() &amp;&amp; newData.child('v').val() === data.child('v').val()))",
         ".validate": "newData.hasChildren(['name','joinedAt','seenAt','v']) &amp;&amp; newData.child('name').isString() &amp;&amp; newData.child('name').val().length &gt;= 1 &amp;&amp; newData.child('name').val().length &lt;= 12 &amp;&amp; newData.child('joinedAt').isNumber() &amp;&amp; newData.child('seenAt').isNumber() &amp;&amp; newData.child('v').isNumber()",
+        "name": { ".validate": "newData.isString() &amp;&amp; newData.val().length &gt;= 1 &amp;&amp; newData.val().length &lt;= 12" },
+        "joinedAt": { ".validate": "newData.isNumber()" },
+        "seenAt": { ".validate": "newData.isNumber()" },
+        "v": { ".validate": "newData.isNumber()" },
         "match": {
           ".validate": "newData.hasChildren(['code','by','byName','at']) &amp;&amp; newData.child('code').isString() &amp;&amp; newData.child('code').val().length &gt;= 6 &amp;&amp; newData.child('code').val().length &lt;= 10 &amp;&amp; newData.child('by').isString() &amp;&amp; newData.child('byName').isString() &amp;&amp; newData.child('byName').val().length &lt;= 12 &amp;&amp; newData.child('at').isNumber()"
         },
@@ -1124,6 +1128,12 @@ body.gen-picker-open{overflow:hidden}
       "$uid": {
         ".write": "auth != null &amp;&amp; auth.uid === $uid",
         ".validate": "newData.hasChildren(['name','rating','wins','losses','games','updatedAt']) &amp;&amp; newData.child('name').isString() &amp;&amp; newData.child('name').val().length &gt;= 1 &amp;&amp; newData.child('name').val().length &lt;= 12 &amp;&amp; newData.child('rating').isNumber() &amp;&amp; newData.child('rating').val() &gt;= 0 &amp;&amp; newData.child('rating').val() &lt;= 4000 &amp;&amp; newData.child('wins').isNumber() &amp;&amp; newData.child('wins').val() &gt;= 0 &amp;&amp; newData.child('losses').isNumber() &amp;&amp; newData.child('losses').val() &gt;= 0 &amp;&amp; newData.child('games').isNumber() &amp;&amp; newData.child('games').val() &gt;= 0 &amp;&amp; newData.child('updatedAt').isNumber()",
+        "name": { ".validate": "newData.isString() &amp;&amp; newData.val().length &gt;= 1 &amp;&amp; newData.val().length &lt;= 12" },
+        "rating": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 4000" },
+        "wins": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "losses": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "games": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
         "lastMatchId": { ".validate": "newData.isString() &amp;&amp; newData.val().length &lt;= 40" },
         "$other": { ".validate": false }
       }
@@ -1134,6 +1144,12 @@ body.gen-picker-open{overflow:hidden}
       "$uid": {
         ".write": "auth != null &amp;&amp; auth.uid === $uid",
         ".validate": "newData.hasChildren(['name','rating','wins','losses','games','updatedAt']) &amp;&amp; newData.child('name').isString() &amp;&amp; newData.child('name').val().length &gt;= 1 &amp;&amp; newData.child('name').val().length &lt;= 12 &amp;&amp; newData.child('rating').isNumber() &amp;&amp; newData.child('rating').val() &gt;= 0 &amp;&amp; newData.child('rating').val() &lt;= 4000 &amp;&amp; newData.child('wins').isNumber() &amp;&amp; newData.child('wins').val() &gt;= 0 &amp;&amp; newData.child('losses').isNumber() &amp;&amp; newData.child('losses').val() &gt;= 0 &amp;&amp; newData.child('games').isNumber() &amp;&amp; newData.child('games').val() &gt;= 0 &amp;&amp; newData.child('updatedAt').isNumber()",
+        "name": { ".validate": "newData.isString() &amp;&amp; newData.val().length &gt;= 1 &amp;&amp; newData.val().length &lt;= 12" },
+        "rating": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 4000" },
+        "wins": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "losses": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "games": { ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
         "$other": { ".validate": false }
       }
     }
@@ -6513,6 +6529,7 @@ var OL = {
   queueScanTimer:null, queueHeartbeatTimer:null, queueClaiming:false,
   queueLongWaitNextAt:0, matchedCode:null, expectingRoomUntil:0,
   queueCount:null, queueWatched:false, rankedAvailable:null,
+  rankedError:null, rankedErrorContext:null, rankedCheckSeq:0,
   myProfile:null
 };
 
@@ -6536,7 +6553,7 @@ function olError(msg){
 }
 function olIsPermissionDenied(e){
   var code=(e&&e.code)||"", msg=(e&&e.message)||String(e||"");
-  return code==="PERMISSION_DENIED"||/permission[_ ]denied/i.test(msg);
+  return code==="PERMISSION_DENIED"||code==="permission-denied"||/permission[_ ]denied/i.test(msg);
 }
 function olDescribeError(e,context){
   var code=(e&&e.code)||"";
@@ -6545,7 +6562,7 @@ function olDescribeError(e,context){
   if(code==="auth/operation-not-allowed"||/operation-not-allowed/.test(msg)){
     friendly="匿名登入未開啟：請喺 Firebase Console → Authentication → Sign-in method，開啟「Anonymous」之後再試。";
   }else if(olIsPermissionDenied(e)&&context==="ranked"){
-    friendly="配對／排行榜未啟用：請管理員去 Firebase Console 更新 Realtime Database 規則（加入 queue／players／leaderboard 路徑，完整規則喺玩法說明「連線對戰」入面）。房號對戰同單人模式不受影響。";
+    friendly="配對／排行榜未啟用或權限不足：請管理員確認 Firebase Realtime Database 規則已更新到最新版（完整規則喺玩法說明「連線對戰」入面；舊版規則會擋住寫入，貼過舊版都要重新貼新版再 Publish）。房號對戰同單人模式不受影響。";
   }else if(olIsPermissionDenied(e)){
     friendly="資料庫權限不足：請檢查 Realtime Database 規則，rooms/$room 需要 auth != null 先可以讀寫。";
   }else if(/not found|404|database.*does not exist|Failed to get/i.test(msg)){
@@ -6559,7 +6576,10 @@ function olDescribeError(e,context){
   }else{
     friendly="連線出錯，請稍後再試。";
   }
-  return friendly+(code?"（錯誤碼："+code+"）":"");
+  var detail=code?"錯誤碼："+code:"";
+  if(context==="ranked"&&msg&&msg!==code)
+    detail+=(detail?"；":"")+"訊息："+msg.slice(0,180);
+  return friendly+(detail?"（"+detail+"）":"");
 }
 function olFail(e,context){
   olError(olDescribeError(e,context));
@@ -7316,9 +7336,14 @@ function renderOnlinePanel(){
    the nickname can change, the rating follows the uid. Only ranked
    quick-match games score -- friend rooms and vs-CPU never do.
    Data: queue/<uid> waiting entries, players/<uid> profile+stats,
-   leaderboard/<uid> public ranking mirror. These paths need updated
-   RTDB rules (see help text); until then every ranked call fails
-   with a friendly "未啟用" message and friend rooms keep working.
+   leaderboard/<uid> public ranking mirror. These paths need the
+   RTDB rules in the help text. NOTE the rules pitfall that bit us:
+   "$other": {".validate": false} also matches every required field
+   (name/rating/...) unless each allowed field has its own explicit
+   child .validate entry -- with only $other, reads succeed but
+   every ranked write is PERMISSION_DENIED. Empty (null) paths are
+   enabled, just no data yet; only a real error shows the banner,
+   with the actual error code/message for diagnosis.
    Anti-cheat is basic by design: scoring is client-reported, so a
    determined cheater can forge their own record; transactions, the
    per-match marker and the Elo delta cap only stop accidents and
@@ -7357,12 +7382,24 @@ function renderMyRating(){
 function renderRankedWarn(){
   var box=$("rankedWarn"); if(!box) return;
   if(OL.rankedAvailable===false){
-    box.textContent="配對／排行榜未啟用：請管理員更新 Firebase 規則（完整規則喺玩法說明「連線對戰」入面）。房號對戰同單人模式不受影響。";
+    box.textContent=OL.rankedError
+      ||"配對／排行榜未啟用：請管理員更新 Firebase 規則（完整規則喺玩法說明「連線對戰」入面）。房號對戰同單人模式不受影響。";
     box.classList.remove("hidden");
   }else{
     box.classList.add("hidden");
     box.textContent="";
   }
+}
+function olRankedOk(){
+  OL.rankedAvailable=true;
+  OL.rankedError=null; OL.rankedErrorContext=null;
+  renderRankedWarn();
+}
+function olRankedFail(e,context){
+  OL.rankedAvailable=false;
+  OL.rankedErrorContext=context||"ranked";
+  OL.rankedError=olDescribeError(e,"ranked");
+  renderRankedWarn();
 }
 function olMirrorLeaderboard(profile){
   if(!OL.db||!OL.uid||!profile) return Promise.resolve();
@@ -7377,24 +7414,34 @@ function olEnsureProfile(name){
   return olEnsureFirebase().then(function(){
     var ref=OL.db.ref("players/"+OL.uid);
     return olWithTimeout(ref.transaction(function(cur){
-      var p=validProfile(cur);
+      /* write exactly the fields the rules validate; omit
+         lastMatchId entirely instead of writing null */
+      var p=validProfile(cur), out;
       if(!p){
-        return {name:name,rating:ELO_START,wins:0,losses:0,games:0,
-                updatedAt:serverNow(),lastMatchId:null};
+        out={name:name,rating:ELO_START,wins:0,losses:0,games:0,
+             updatedAt:serverNow()};
+      }else{
+        out={name:name,rating:p.rating,wins:p.wins,losses:p.losses,
+             games:p.games,
+             updatedAt:(cur&&typeof cur.updatedAt==="number"&&p.name===name)
+               ?cur.updatedAt:serverNow()};
+        if(p.lastMatchId) out.lastMatchId=p.lastMatchId;
       }
-      if(p.name!==name){
-        return {name:name,rating:p.rating,wins:p.wins,losses:p.losses,
-                games:p.games,updatedAt:serverNow(),lastMatchId:p.lastMatchId};
-      }
-      return cur;
+      return out;
     })).then(function(res){
       var profile=validProfile(res.snapshot.val())
         ||{name:name,rating:ELO_START,wins:0,losses:0,games:0,lastMatchId:null};
       OL.myProfile=profile;
-      OL.rankedAvailable=true;
-      renderMyRating(); renderRankedWarn();
-      return olMirrorLeaderboard(profile).catch(function(){})
-        .then(function(){ return profile; });
+      renderMyRating();
+      return olMirrorLeaderboard(profile).then(function(){
+        olRankedOk();
+        return profile;
+      }).catch(function(e){
+        /* profile saved but leaderboard mirror denied: surface the
+           real error, still let matchmaking proceed */
+        olRankedFail(e,"leaderboard-write");
+        return profile;
+      });
     });
   });
 }
@@ -7404,20 +7451,46 @@ function olReadProfile(uid){
     return validProfile(snap.val());
   });
 }
-function olLoadMyProfile(){
-  olEnsureFirebase().then(function(){
-    return olReadProfile(OL.uid);
-  }).then(function(profile){
-    OL.myProfile=profile;
-    if(OL.rankedAvailable===null) OL.rankedAvailable=true;
-    renderMyRating(); renderRankedWarn();
-  }).catch(function(e){
-    if(olIsPermissionDenied(e)){
-      OL.rankedAvailable=false;
-      renderRankedWarn();
-    }
-    renderMyRating();
-  });
+/* Ranked availability check, re-run every time the online panel is
+   entered (never sticky): waits for anonymous auth, then reads
+   queue + own profile + leaderboard. A null/empty snapshot means
+   the path is enabled with no data yet, NOT "not enabled" -- only
+   a rejected read/write shows the banner, with the real error. */
+function olCheckRanked(){
+  var seq=++OL.rankedCheckSeq;
+  OL.rankedAvailable=null; OL.rankedError=null; OL.rankedErrorContext=null;
+  renderRankedWarn(); /* clear any stale banner while re-checking */
+  function attempt(n){
+    return olEnsureFirebase().then(function(){
+      return Promise.all([
+        olOnce(OL.db.ref("queue")),
+        olOnce(OL.db.ref("players/"+OL.uid)),
+        olOnce(OL.db.ref("leaderboard").orderByChild("rating").limitToLast(1))
+      ]);
+    }).then(function(results){
+      if(seq!==OL.rankedCheckSeq) return;
+      var now=serverNow(), val=results[0].val()||{}, count=0;
+      Object.keys(val).forEach(function(uid){
+        if(queueEntryFresh(val[uid],now)) count++;
+      });
+      OL.queueCount=count;
+      renderQueueCount();
+      OL.myProfile=validProfile(results[1].val());
+      renderMyRating();
+      olRankedOk();
+    }).catch(function(e){
+      if(seq!==OL.rankedCheckSeq) return;
+      /* auth token / freshly published rules can lag a moment:
+         retry once before declaring it not enabled */
+      if(n===0&&olIsPermissionDenied(e)){
+        return new Promise(function(res){ setTimeout(res,900); })
+          .then(function(){ return attempt(1); });
+      }
+      olRankedFail(e,"check");
+      renderMyRating();
+    });
+  }
+  return attempt(0);
 }
 /* waiting count, watched while in online mode so players can judge
    whether anyone is around before queueing */
@@ -7445,13 +7518,16 @@ function olWatchQueueCount(){
         if(queueEntryFresh(val[uid],now)) count++;
       });
       OL.queueCount=count;
-      OL.rankedAvailable=true;
-      renderQueueCount(); renderRankedWarn();
+      renderQueueCount();
+      if(OL.rankedAvailable!==true
+         &&(!OL.rankedErrorContext||OL.rankedErrorContext==="check"
+            ||OL.rankedErrorContext==="queue-read"))
+        olRankedOk();
     },function(e){
       OL.queueWatched=false;
       OL.queueCount=null;
-      if(olIsPermissionDenied(e)) OL.rankedAvailable=false;
-      renderQueueCount(); renderRankedWarn();
+      renderQueueCount();
+      if(olIsPermissionDenied(e)) olRankedFail(e,"queue-read");
     });
   }).catch(function(){ /* warm-up error already surfaced elsewhere */ });
 }
@@ -7493,9 +7569,10 @@ function olQuickMatch(){
     OL.queueRef=OL.db.ref("queue/"+OL.uid);
     OL.queueRef.onDisconnect().remove(); /* zombie cleanup on drop */
     return olWithTimeout(OL.queueRef.set({
-      name:name,joinedAt:joinedAt,seenAt:joinedAt,v:OL_VERSION,match:null
+      name:name,joinedAt:joinedAt,seenAt:joinedAt,v:OL_VERSION
     })).then(function(){
       OL.queueing=true;
+      olRankedOk(); /* queue write accepted: ranked is enabled */
       OL.queueJoinedAt=joinedAt;
       OL.matchedCode=null;
       OL.queueLongWaitNextAt=QUEUE_LONG_WAIT_MS;
@@ -7511,19 +7588,21 @@ function olQuickMatch(){
         if(entry.match&&typeof entry.match.code==="string"&&entry.match.by!==OL.uid){
           olOnMatchedAsGuest(entry.match);
         }
-      },function(e){ olFail(e,"ranked"); });
+      },function(e){ olRankedFail(e,"queue-read"); olFail(e,"ranked"); });
       OL.queueWaitTimer=setInterval(olQueueWaitTick,500);
       olQueueWaitTick();
       OL.queueScanTimer=setInterval(olQueueScan,3000);
       olQueueScan();
       OL.queueHeartbeatTimer=setInterval(function(){
         if(OL.queueing&&OL.queueRef&&!OL.matchedCode)
-          OL.queueRef.update({seenAt:serverNow()}).catch(function(){});
+          OL.queueRef.update({seenAt:serverNow()}).catch(function(e){
+            if(olIsPermissionDenied(e)) olRankedFail(e,"queue-heartbeat");
+          });
       },25000);
     });
   }).catch(function(e){
     olSetBusy(false);
-    if(olIsPermissionDenied(e)){ OL.rankedAvailable=false; renderRankedWarn(); }
+    olRankedFail(e,"quick-match");
     olQueueCleanup(true);
     renderMode();
     olFail(e,"ranked");
@@ -7573,7 +7652,7 @@ function olQueueScan(){
     });
   }).catch(function(e){
     OL.queueClaiming=false;
-    if(olIsPermissionDenied(e)){ OL.rankedAvailable=false; renderRankedWarn(); }
+    if(olIsPermissionDenied(e)) olRankedFail(e,"queue-scan");
   });
 }
 function olRankedRoom(code,hostUid,hostName,guestUid,guestName,hostRating,guestRating){
@@ -7653,17 +7732,21 @@ function olScoreRanked(b,won){
       p.rating=Math.max(0,Math.min(4000,p.rating+delta));
       if(won) p.wins++; else p.losses++;
       p.games++;
-      p.lastMatchId=b.matchId;
+      if(b.matchId) p.lastMatchId=b.matchId;
       p.name=sanitizeNickname(b.playerName);
-      return {name:p.name,rating:p.rating,wins:p.wins,losses:p.losses,
-              games:p.games,updatedAt:serverNow(),lastMatchId:p.lastMatchId};
+      var out={name:p.name,rating:p.rating,wins:p.wins,losses:p.losses,
+               games:p.games,updatedAt:serverNow()};
+      if(p.lastMatchId) out.lastMatchId=p.lastMatchId;
+      return out;
     }));
   }).then(function(res){
     var profile=validProfile(res.snapshot.val());
     if(profile){
       OL.myProfile=profile;
       renderMyRating();
-      olMirrorLeaderboard(profile).catch(function(){});
+      olMirrorLeaderboard(profile).catch(function(e){
+        if(olIsPermissionDenied(e)) olRankedFail(e,"leaderboard-write");
+      });
     }
     if(!res.committed){
       setRow("今場已計分（現 "+(profile?profile.rating:b.myRating)+" 分）");
@@ -7684,12 +7767,8 @@ function olScoreRanked(b,won){
     markRoom();
     setTimeout(markRoom,3000);
   }).catch(function(e){
-    if(olIsPermissionDenied(e)){
-      OL.rankedAvailable=false; renderRankedWarn();
-      setRow("未計分（配對／排行榜未啟用，請管理員更新 Firebase 規則）");
-    }else{
-      setRow("計分失敗（網絡問題），今場分數未記錄");
-    }
+    olRankedFail(e,"score");
+    setRow("未計分："+olDescribeError(e,"ranked"));
   });
 }
 
@@ -7713,7 +7792,7 @@ function olLoadLeaderboard(){
       olReadProfile(OL.uid).catch(function(){ return null; })
     ]);
   }).then(function(results){
-    OL.rankedAvailable=true; renderRankedWarn();
+    olRankedOk();
     var val=results[0].val()||{};
     var rows=Object.keys(val).map(function(uid){
       var p=validProfile(val[uid]);
@@ -7754,12 +7833,9 @@ function olLoadLeaderboard(){
         +myProfile.wins+" 勝 "+myProfile.losses+" 負（共 "+myProfile.games+" 場）";
     });
   }).catch(function(e){
-    if(olIsPermissionDenied(e)){
-      OL.rankedAvailable=false; renderRankedWarn();
-      list.innerHTML='<div class="lb-empty">排行榜未啟用：請管理員更新 Firebase 規則（完整規則喺玩法說明「連線對戰」入面）之後再試。房號對戰不受影響。</div>';
-    }else{
-      list.innerHTML='<div class="lb-empty">排行榜載入失敗，請檢查網絡後再試。</div>';
-    }
+    olRankedFail(e,"leaderboard");
+    list.innerHTML='<div class="lb-empty">排行榜載入失敗：'
+      +esc(olDescribeError(e,"ranked"))+'</div>';
     me.innerHTML="";
   });
 }
@@ -7796,7 +7872,10 @@ function renderMode(){
   renderReplayBtn();
 }
 function setMode(mode){
-  if(OL.mode===mode) return;
+  if(OL.mode===mode){
+    if(mode==="online"){ olWatchQueueCount(); olCheckRanked(); }
+    return;
+  }
   if(mode==="single"&&OL.code){
     olError("你仲喺房入面，請先離開房間先轉返單人模式。");
     return;
@@ -7809,11 +7888,12 @@ function setMode(mode){
   olError("");
   if(mode==="online"){
     olStatus("快速配對同陌生人打排位，或者開房俾朋友。");
-    /* warm up connection so errors surface early; also start the
-       waiting-count watch and load our rating for the lobby */
+    /* warm up connection so errors surface early; start the
+       waiting-count watch and re-check ranked availability +
+       our rating fresh on every entry to this panel */
     olEnsureFirebase().then(function(){
       olWatchQueueCount();
-      olLoadMyProfile();
+      olCheckRanked();
     }).catch(function(e){ olFail(e); });
   }else{
     newWeather();
